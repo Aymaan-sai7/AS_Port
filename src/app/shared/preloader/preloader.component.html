@@ -1,0 +1,70 @@
+<div class="preloader" role="status" aria-label="Loading portfolio" #preloader>
+
+  <!-- Ambient Shapes -->
+  <div class="preloader__ambient preloader__ambient--one"></div>
+  <div class="preloader__ambient preloader__ambient--two"></div>
+
+
+  <!-- Technical Fragments -->
+  <span class="preloader__fragment preloader__fragment--one">&lt;/&gt;</span>
+  <span class="preloader__fragment preloader__fragment--two">&#123; &#125;</span>
+  <span class="preloader__fragment preloader__fragment--three">.NET</span>
+  <span class="preloader__fragment preloader__fragment--four">01</span>
+
+
+  <!-- Main Content -->
+  <div class="preloader__content" #content>
+
+    <!-- Logo -->
+    <div class="preloader__logo-wrap" #logoWrap>
+      <img class="preloader__logo" src="/image-small.png" alt="AS" #logoImg>
+    </div>
+
+
+    <!-- Name -->
+    <div class="preloader__name-wrap" aria-hidden="true" #nameWrap>
+      <span class="preloader__name">
+        @for (letter of nameLetters; track $index) {
+          <span class="preloader__name-letter">{{ letter }}</span>
+        }
+      </span>
+
+      <span class="preloader__scan" #scan></span>
+    </div>
+
+
+    <!-- Technologies -->
+    <div class="preloader__techs" aria-hidden="true" #techs>
+      <span>Angular</span>
+      <i></i>
+      <span>TypeScript</span>
+      <i></i>
+      <span>.NET</span>
+    </div>
+
+
+    <!-- Status + live percentage -->
+    <div class="preloader__status" aria-hidden="true" #status>
+      
+      <span class="preloader__counter" #counter>0%</span>
+    </div>
+
+
+    <!-- Progress -->
+    <div class="preloader__progress" aria-hidden="true" #progress>
+      <span #progressBar=""></span>
+    </div>
+
+  </div>
+
+
+  <!-- Exit -->
+  <div class="preloader__exit-line" #exitLine></div>
+
+
+  <!-- Skip -->
+  <button class="preloader__skip" type="button" aria-label="Skip intro" #skipBtn (click)="skip()">
+    SKIP
+  </button>
+
+</div>

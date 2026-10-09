@@ -1,0 +1,337 @@
+<section class="relative isolate w-full overflow-hidden border-t border-border-subtle" id="contact" #sectionRoot>
+  <app-animated-background variant="contact"></app-animated-background>
+
+  <div class="relative z-10 mx-auto w-full max-w-content px-6 py-24 sm:px-8 lg:py-28">
+
+    <!-- Header -->
+    <div class="mx-auto mb-14 max-w-3xl text-center" #headerBlock style="opacity: 0">
+      <div class="mb-6 flex items-center justify-center gap-3">
+        <span class="h-px w-8 bg-[#3B82F6]" aria-hidden="true"></span>
+
+        <p class="text-xs font-oswald uppercase tracking-[0.22em] text-text-tertiary">
+          Contact
+        </p>
+
+        <span class="h-px w-8 bg-[#3B82F6]" aria-hidden="true"></span>
+      </div>
+
+      <h2 class="mb-5 font-display text-4xl font-black leading-[1.05] text-text-primary md:text-5xl lg:text-6xl">
+        Let's Build
+        <span class="text-[#60A5FA]">Something Real.</span>
+      </h2>
+
+      <p class="mx-auto max-w-2xl text-base leading-relaxed text-text-secondary md:text-lg">
+        Have a project in mind, an opportunity to work together?
+        Choose a channel below or send me a message directly.
+      </p>
+
+      <p class="mt-4 text-xs font-mono text-text-tertiary">
+        Usually replying within 24 hours.
+      </p>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+
+      <!-- Communication -->
+      <div class="min-w-0" #tabsBlock style="opacity: 0">
+        <div class="mb-4 flex items-center justify-between gap-4">
+          <div>
+            <p class="mb-1 text-xs font-oswald uppercase tracking-[0.18em] text-text-tertiary">
+              Communication
+            </p>
+
+            <h3 class="font-display text-2xl font-bold text-text-primary md:text-3xl">
+              Choose a channel
+            </h3>
+          </div>
+
+          <span class="hidden rounded-full border border-blue-400/15 bg-blue-400/5 px-3 py-1 text-[10px] font-mono text-blue-300/70 backdrop-blur-sm sm:inline-flex">
+            DIRECT
+          </span>
+        </div>
+
+        <!-- Channel Tabs -->
+        <div class="relative mb-6 grid grid-cols-3 gap-1.5 rounded-2xl border border-blue-400/10 bg-bg-raised/45 p-1.5 backdrop-blur-md">
+          <div class="pointer-events-none absolute bottom-1.5 left-1.5 top-1.5 rounded-xl border border-blue-400/25 bg-blue-500/[0.08] shadow-[0_0_24px_rgba(59,130,246,0.08)]" #activeIndicator style="width: 0"></div>
+
+          @for (
+            channel of channels;
+            track channel.id;
+            let i = $index
+          ) {
+            <button class="group relative z-10 flex min-h-[82px] flex-col items-center justify-center gap-1.5 rounded-xl px-2 py-3 font-oswald text-sm text-text-tertiary transition-colors duration-300 hover:text-text-primary sm:min-h-[88px] sm:px-3 sm:py-4" type="button" #channelTabBtn [class.text-blue-300]="activeChannel === channel.id" (click)="setChannel(channel.id, i)" (mouseenter)="onTabEnter($any($event.currentTarget))" (mouseleave)="onTabLeave($any($event.currentTarget))">
+              <span class="inline-flex items-center justify-center transition-colors duration-300" #tabIcon [class.text-blue-400]="activeChannel === channel.id">
+                @switch (channel.id) {
+
+                  @case ('email') {
+                    <app-icon name="email" [size]="20" [strokeWidth]="1.8"></app-icon>
+                  }
+
+                  @case ('phone') {
+                    <app-icon name="phone" [size]="20" [strokeWidth]="1.8"></app-icon>
+                  }
+
+                  @case ('location') {
+                    <app-icon name="location" [size]="20" [strokeWidth]="1.8"></app-icon>
+                  }
+
+                }
+              </span>
+
+              <span>
+                {{ channel.label }}
+              </span>
+
+              <span class="text-[8px] uppercase tracking-[0.15em] text-text-tertiary sm:text-[9px]">
+                @switch (channel.id) {
+
+                  @case ('email') {
+                    Direct
+                  }
+
+                  @case ('phone') {
+                    Fast
+                  }
+
+                  @case ('location') {
+                    Remote
+                  }
+
+                }
+              </span>
+            </button>
+          }
+        </div>
+
+        <!-- Channel Information -->
+        <div class="relative min-h-[178px]">
+
+          @if (activeChannel === 'email') {
+            <div class="rounded-2xl border border-blue-400/10 bg-bg-raised/55 p-6 backdrop-blur-md transition-colors duration-300 md:p-7" #channelPanel>
+              <div class="mb-6 flex items-start justify-between gap-5">
+                <div>
+                  <p class="mb-2 text-xs font-oswald uppercase tracking-[0.18em] text-text-tertiary">
+                    Email
+                  </p>
+
+                  <h4 class="font-display text-xl font-bold text-text-primary">
+                    Let's start a conversation.
+                  </h4>
+                </div>
+
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-blue-400/15 bg-blue-400/5 text-blue-300">
+                  <app-icon name="email" [size]="18" [strokeWidth]="1.8"></app-icon>
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <a class="break-all font-mono text-sm text-text-primary transition-colors hover:text-blue-300 md:text-base" [href]="mailtoLink">
+                  {{ email }}
+                </a>
+
+                <a class="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-border-subtle px-4 py-2 text-xs font-oswald text-text-secondary transition-all duration-300 hover:border-blue-400/40 hover:bg-blue-400/5 hover:text-blue-300" aria-label="Open email" [href]="mailtoLink">
+                  Open email
+
+                  <app-icon name="externalLink" [size]="13"></app-icon>
+                </a>
+              </div>
+            </div>
+          }
+
+          @if (activeChannel === 'phone') {
+            <div class="rounded-2xl border border-blue-400/10 bg-bg-raised/55 p-6 backdrop-blur-md md:p-7" #channelPanel>
+              <div class="mb-6 flex items-start justify-between gap-5">
+                <div>
+                  <p class="mb-2 text-xs font-oswald uppercase tracking-[0.18em] text-text-tertiary">
+                    Phone
+                  </p>
+
+                  <h4 class="font-display text-xl font-bold text-text-primary">
+                    Prefer a quick conversation?
+                  </h4>
+                </div>
+
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-blue-400/15 bg-blue-400/5 text-blue-300">
+                  <app-icon name="phone" [size]="18" [strokeWidth]="1.8"></app-icon>
+                </span>
+              </div>
+
+              <p class="mb-5 font-mono text-lg text-text-primary">
+                {{ phoneDisplay }}
+              </p>
+
+              <a class="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-text-primary px-5 py-2.5 text-sm font-oswald text-bg-base" [href]="whatsappLink" target="_blank" rel="noopener noreferrer">
+                <span class="absolute inset-0 origin-left scale-x-0 bg-[#25D366] transition-transform duration-500 ease-out group-hover:scale-x-100"></span>
+
+                <span class="relative z-10 flex items-center gap-2">
+                  <app-icon name="whatsapp" [size]="16"></app-icon>
+
+                  Chat on WhatsApp
+                </span>
+              </a>
+            </div>
+          }
+
+          @if (activeChannel === 'location') {
+            <div class="rounded-2xl border border-blue-400/10 bg-bg-raised/55 p-6 backdrop-blur-md md:p-7" #channelPanel>
+              <div class="mb-6 flex items-start justify-between gap-5">
+                <div>
+                  <p class="mb-2 text-xs font-oswald uppercase tracking-[0.18em] text-text-tertiary">
+                    Location
+                  </p>
+
+                  <h4 class="font-display text-xl font-bold text-text-primary">
+                    Working remotely from Egypt.
+                  </h4>
+                </div>
+
+                <span class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-blue-400/15 bg-blue-400/5">
+                  <span class="absolute h-2 w-2 animate-ping rounded-full bg-blue-400 opacity-50"></span>
+
+                  <span class="relative h-2 w-2 rounded-full bg-blue-400"></span>
+                </span>
+              </div>
+
+              <p class="mb-2 flex items-center gap-2 text-sm text-text-primary">
+                Based in Egypt
+              </p>
+
+              <p class="font-mono text-sm text-text-secondary">
+                {{ localTime }} local time
+              </p>
+            </div>
+          }
+
+        </div>
+      </div>
+
+      <!-- Message Console -->
+      <div class="relative" #envelopeWrap style="opacity: 0">
+        <form class="relative overflow-hidden rounded-2xl border border-blue-400/10 bg-bg-raised/55 backdrop-blur-md" #envelopeForm (ngSubmit)="onSubmit()">
+          <div class="flex items-center justify-between border-b border-border-subtle px-6 py-4 md:px-8">
+            <div>
+              <p class="text-xs font-oswald uppercase tracking-[0.18em] text-text-tertiary">
+                Message Console
+              </p>
+
+              <h3 class="mt-1 font-display text-xl font-bold text-text-primary">
+                Send me a message
+              </h3>
+            </div>
+
+            <span class="font-mono text-[10px] text-text-tertiary">
+              01 — 03
+            </span>
+          </div>
+
+          <div class="space-y-7 p-6 md:p-8">
+
+            <!-- Name -->
+            <div class="relative" #formField>
+              <div class="mb-2 flex items-center justify-between">
+                <label class="text-xs font-oswald uppercase tracking-[0.14em] text-text-tertiary" for="contact-name">
+                  Name
+                </label>
+
+                <span class="font-mono text-[10px] text-text-tertiary">
+                  required
+                </span>
+              </div>
+
+              <input class="w-full border-b border-border-subtle bg-transparent px-0 py-3 text-sm text-text-primary outline-none transition-colors duration-300 placeholder:text-text-tertiary focus:border-blue-500" id="contact-name" name="name" type="text" autocomplete="name" required [(ngModel)]="formData.name" (ngModelChange)="saveDraft()" (focus)="onFieldFocus($any($event.currentTarget))" (blur)="onFieldBlur($any($event.currentTarget))" placeholder="Your name">
+            </div>
+
+            <!-- Email -->
+            <div class="relative" #formField>
+              <div class="mb-2 flex items-center justify-between">
+                <label class="text-xs font-oswald uppercase tracking-[0.14em] text-text-tertiary" for="contact-email">
+                  Email
+                </label>
+
+                <span class="font-mono text-[10px] text-text-tertiary">
+                  required
+                </span>
+              </div>
+
+              <input class="w-full border-b border-border-subtle bg-transparent px-0 py-3 text-sm text-text-primary outline-none transition-colors duration-300 placeholder:text-text-tertiary focus:border-blue-500" id="contact-email" name="email" type="email" autocomplete="email" required [(ngModel)]="formData.email" (ngModelChange)="saveDraft()" (focus)="onFieldFocus($any($event.currentTarget))" (blur)="onFieldBlur($any($event.currentTarget))" placeholder="you@gmail.com">
+            </div>
+
+            <!-- Message -->
+            <div class="relative" #formField>
+              <div class="mb-2 flex items-center justify-between">
+                <label class="text-xs font-oswald uppercase tracking-[0.14em] text-text-tertiary" for="contact-message">
+                Message
+                </label>
+
+                <span class="font-mono text-[10px] text-text-tertiary">
+                  required
+                </span>
+              </div>
+
+              <textarea class="w-full resize-none border-b border-border-subtle bg-transparent px-0 py-3 text-sm leading-relaxed text-text-primary outline-none transition-colors duration-300 placeholder:text-text-tertiary focus:border-blue-500" id="contact-message" name="message" rows="5" required [(ngModel)]="formData.message" (ngModelChange)="saveDraft()" (focus)="onFieldFocus($any($event.currentTarget))" (blur)="onFieldBlur($any($event.currentTarget))" placeholder="Tell me a little about your project , opportunity..."></textarea>
+            </div>
+
+            @if (errorMessage) {
+              <div class="rounded-xl border border-red-400/20 bg-red-400/5 px-4 py-3">
+                <p class="text-sm leading-relaxed text-red-400">
+                  {{ errorMessage }}
+                </p>
+              </div>
+            }
+
+            <div class="flex flex-col gap-4 pt-1 sm:flex-row sm:items-center sm:justify-between">
+              <p class="max-w-xs text-xs leading-relaxed text-text-tertiary">
+                Your message is sent directly to my inbox.
+                Drafts are saved in this tab and cleared when it closes.
+              </p>
+
+              <button class="group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-text-primary px-7 py-3.5 text-sm font-oswald text-bg-base transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(59,130,246,0.16)] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto" type="submit" [disabled]="sending">
+                <span class="absolute inset-0 origin-left scale-x-0 bg-[#2563EB] transition-transform duration-500 ease-out group-hover:scale-x-100"></span>
+
+                <span class="relative z-10 flex items-center gap-2 transition-colors duration-500 group-hover:text-white">
+                  {{ sending ? 'Sending…' : 'Send Message' }}
+
+                  <span class="inline-flex" #planeIcon>
+                    <app-icon name="send" [size]="16"></app-icon>
+                  </span>
+                </span>
+              </button>
+            </div>
+
+          </div>
+        </form>
+
+        <!-- Success -->
+        <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-blue-400/15 bg-bg-raised/95 p-8 text-center opacity-0 backdrop-blur-md" #successPanel>
+          <div class="relative mb-5">
+
+            <div class="flex h-16 w-16 items-center justify-center rounded-full border border-blue-400/30 bg-blue-500/10 shadow-[0_0_30px_rgba(59,130,246,0.14)]" data-success-circle>
+              <app-icon class="text-[#60A5FA]" name="check" [size]="28"></app-icon>
+            </div>
+
+            @for (i of sparkIndices; track i) {
+              <span class="absolute left-1/2 top-1/2 -ml-[3px] -mt-[3px] h-1.5 w-1.5 rounded-full bg-blue-400" data-success-spark></span>
+            }
+
+          </div>
+
+          <h3 class="mb-3 font-display text-2xl font-bold text-text-primary" data-success-heading>
+            Message sent!
+          </h3>
+
+          <p class="max-w-sm text-sm leading-relaxed text-text-secondary" data-success-text>
+            Thank you for reaching out — I'd genuinely love the chance
+            to work with you. I'll get back to you soon.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Flying paper plane -->
+<div class="pointer-events-none fixed left-0 top-0 z-50 opacity-0" #flyingPlane>
+  <app-icon class="text-[#60A5FA]" name="send" [size]="28"></app-icon>
+</div>

@@ -1,0 +1,113 @@
+@if (project) {
+  <article class="relative" #articleRoot>
+
+    <!-- خلفية حيّة: كرات ضبابية مونوكروم بتتحرك مع بعضها ومع الماوس -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+      <div class="absolute inset-0" #orbLayer>
+        <div class="absolute top-[8%] left-[-10%] w-80 h-80 rounded-full bg-bg-raised-2 opacity-60 blur-3xl" #bgOrb></div>
+      </div>
+      <div class="absolute inset-0" #orbLayer>
+        <div class="absolute top-[45%] right-[-8%] w-96 h-96 rounded-full bg-bg-raised opacity-70 blur-3xl" #bgOrb></div>
+      </div>
+      <div class="absolute inset-0" #orbLayer>
+        <div class="absolute bottom-[5%] left-[20%] w-72 h-72 rounded-full bg-border-subtle opacity-40 blur-3xl" #bgOrb></div>
+      </div>
+      <!-- توهج بيتبع الماوس مباشرة عشان يحس المستخدم إن الخلفية "حيّة" فعلاً -->
+      <div class="absolute top-0 left-0 w-[520px] h-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-bg-raised-2 opacity-0 blur-3xl" #cursorGlow></div>
+    </div>
+
+    <div class="max-w-content mx-auto px-8 py-16 lg:grid lg:grid-cols-2 lg:gap-14 lg:items-start">
+
+      <!-- العمود الشمال: ثابت (sticky) أثناء سكرول العمود اليمين -->
+      <div class="lg:sticky lg:top-20">
+        <a class="inline-flex items-center gap-2 text-text-secondary hover:text-text-primary transition-colors text-sm mb-5" routerLink="/projects" fragment="projects">
+          <app-icon name="arrowLeft" [size]="16"></app-icon>
+          All projects
+        </a>
+
+        <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-bg-raised">
+          <img class="absolute inset-0 w-full h-full object-cover scale-125 blur-2xl opacity-40" alt aria-hidden="true" [src]="project.coverImage" loading="lazy" decoding="async">
+          <img class="relative w-full h-full object-contain" #heroImage [src]="project.coverImage" [alt]="project.title" decoding="async">
+        </div>
+
+        <h1 class="font-display font-bold text-2xl md:text-4xl mt-5 mb-3" #heroTitle>{{ project.title }}</h1>
+
+        <div class="flex flex-wrap items-center gap-3 mb-6" #heroMeta>
+          @if (project.liveUrl) {
+            <a class="group relative overflow-hidden flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-oswald bg-text-primary text-bg-base" [href]="project.liveUrl" target="_blank" rel="noopener">
+              <span class="absolute inset-0 bg-[#7a1230] origin-left scale-x-0 transition-transform duration-500 ease-out group-hover:scale-x-100"></span>
+              <span class="relative z-10 flex items-center gap-2 transition-colors duration-500 group-hover:text-text-primary">
+                <app-icon name="externalLink" [size]="16"></app-icon>
+                Live Demo
+              </span>
+            </a>
+          }
+          @if (project.githubUrl) {
+            <a class="group relative overflow-hidden flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-oswald border border-border-subtle" [href]="project.githubUrl" target="_blank" rel="noopener">
+              <span class="absolute inset-0 bg-text-primary origin-left scale-x-0 transition-transform duration-500 ease-out group-hover:scale-x-100"></span>
+              <span class="relative z-10 flex items-center gap-2 transition-colors duration-500 group-hover:text-bg-base">
+                <app-icon name="github" [size]="16"></app-icon>
+                View Code
+              </span>
+            </a>
+          }
+        </div>
+
+        <div #stackSection="">
+          <h3 class="font-oswald text-sm text-text-tertiary mb-2 uppercase tracking-wide inline-block">
+            Tech Stack
+            <span class="block h-px bg-border-subtle mt-1" #accentLine></span>
+          </h3>
+          <div class="flex flex-wrap gap-2 mt-3">
+            @for (tech of project.stack; track tech) {
+              <span class="px-3 py-1.5 rounded-full border border-border-subtle text-xs font-mono text-text-secondary" #stackBadge>
+                {{ tech }}
+              </span>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- العمود اليمين: المحتوى القابل للسكرول -->
+      <div class="mt-10 lg:mt-0">
+        <p class="text-text-secondary text-base leading-relaxed mb-8">{{ project.summary }}</p>
+
+        <div class="border-t border-border-subtle pt-8" #featuresSection>
+          <h2 class="font-display font-bold text-lg mb-1 inline-block">
+            Key Features
+            <span class="block h-px bg-border-subtle mt-2" #accentLine></span>
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
+            @for (feature of project.keyFeatures; track feature) {
+              <div class="flex items-start gap-3 p-3.5 rounded-lg border border-border-subtle bg-bg-raised" #featureItem>
+                <app-icon class="text-text-secondary shrink-0 mt-0.5" name="check" [size]="18"></app-icon>
+                <p class="text-text-secondary text-sm leading-relaxed">{{ feature }}</p>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="border-t border-border-subtle pt-8 mt-8 space-y-6">
+          <div #problemBlock="">
+            <h2 class="font-oswald text-xs text-text-tertiary uppercase tracking-wide mb-1.5">Problem</h2>
+            <p class="text-text-secondary text-sm leading-relaxed">{{ project.problem }}</p>
+          </div>
+          <div #approachBlock="">
+            <h2 class="font-oswald text-xs text-text-tertiary uppercase tracking-wide mb-1.5">Approach</h2>
+            <p class="text-text-secondary text-sm leading-relaxed">{{ project.approach }}</p>
+          </div>
+          <div #outcomeBlock="">
+            <h2 class="font-oswald text-xs text-text-tertiary uppercase tracking-wide mb-1.5">Outcome</h2>
+            <p class="text-text-secondary text-sm leading-relaxed">{{ project.outcome }}</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </article>
+} @else {
+  <div class="max-w-content mx-auto px-8 py-32 text-center">
+    <p class="text-text-secondary mb-4">Project not found.</p>
+    <a class="text-text-primary underline underline-offset-4" routerLink="/projects" fragment="projects">Back to projects</a>
+  </div>
+}

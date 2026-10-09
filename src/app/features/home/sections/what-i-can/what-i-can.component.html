@@ -1,0 +1,522 @@
+<section
+  #sectionRoot
+  class="what-build-section"
+  aria-labelledby="what-build-title"
+>
+  <app-animated-background variant="build"></app-animated-background>
+
+  <div class="what-build-inner">
+
+    <!-- Header -->
+    <header #headerBlock class="section-header">
+      <div class="section-eyebrow">
+        <span class="section-divider-line" aria-hidden="true"></span>
+        <span class="section-kicker">PROOF OF EXECUTION</span>
+        <span class="section-divider-line" aria-hidden="true"></span>
+      </div>
+
+      <h2 id="what-build-title" class="section-title">
+        What I Can Build
+      </h2>
+
+      <p class="section-description">
+        Real projects, real implementation, and the technical
+        decisions behind how I built them.
+      </p>
+    </header>
+
+
+    <!-- Main -->
+    <div class="build-layout">
+
+      <!-- Project selector -->
+      <aside #projectList class="project-list" aria-label="Projects">
+        <div class="project-list-header">
+          <span>SELECT PROJECT</span>
+          <span>{{ projects.length.toString().padStart(2, '0') }}</span>
+        </div>
+
+        <div class="project-list-items">
+          @for (project of projects; track project.id; let i = $index) {
+            <button
+              #projectTab
+              type="button"
+              class="project-tab"
+              [class.active]="activeProjectIndex === i"
+              [attr.data-active]="activeProjectIndex === i"
+              [attr.aria-pressed]="activeProjectIndex === i"
+              (click)="switchProject(i)"
+              (mouseenter)="onProjectEnter($any($event.currentTarget))"
+              (mouseleave)="onProjectLeave($any($event.currentTarget))"
+            >
+              <span class="project-tab-number">
+                {{ (i + 1).toString().padStart(2, '0') }}
+              </span>
+
+              <span class="project-tab-content">
+                <span class="project-tab-name">{{ project.name }}</span>
+
+                <span class="project-tab-tagline">{{ project.tagline }}</span>
+
+                <span class="project-tab-tech">
+                  @for (
+                    tech of sidebarTech(project);
+                    track tech;
+                    let techIndex = $index
+                  ) {
+                    <span>{{ tech }}</span>
+
+                    @if (techIndex < sidebarTech(project).length - 1) {
+                      <i>·</i>
+                    }
+                  }
+                </span>
+              </span>
+
+              <span class="project-tab-arrow" aria-hidden="true">↗</span>
+            </button>
+          }
+        </div>
+      </aside>
+
+
+      <!-- Case study -->
+      <div #detailPanel class="case-panel">
+
+        <!-- Case header -->
+        <header class="case-header">
+
+          <div class="case-header-top">
+            <span class="case-number">
+              {{ (activeProjectIndex + 1).toString().padStart(2, '0') }}
+              <span>/</span>
+              {{ projects.length.toString().padStart(2, '0') }}
+            </span>
+
+            <div class="case-meta">
+              <span>{{ activeProject.context }}</span>
+              <span class="case-meta-separator">/</span>
+              <span class="case-role">{{ activeProject.role }}</span>
+            </div>
+          </div>
+
+          <h3 class="case-title">{{ activeProject.name }}</h3>
+
+          <p class="case-tagline">{{ activeProject.tagline }}</p>
+
+          <div class="case-tech">
+            @for (tech of activeProject.topTech; track tech) {
+              <span>{{ tech }}</span>
+            }
+          </div>
+
+          @if (activeProject.liveDemo || activeProject.repoUrl) {
+            <div class="case-actions">
+              @if (activeProject.liveDemo) {
+                <a
+                  class="case-live"
+                  [href]="activeProject.liveDemo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i class="live-dot" aria-hidden="true"></i>
+                  Live Demo
+                  <span aria-hidden="true">↗</span>
+                </a>
+              }
+
+              @if (activeProject.repoUrl) {
+                <a
+                  class="case-repo"
+                  [href]="activeProject.repoUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M16 18l6-6-6-6M8 6l-6 6 6 6" />
+                  </svg>
+                  Source Code
+                  <span aria-hidden="true">↗</span>
+                </a>
+              }
+            </div>
+          }
+
+        </header>
+
+
+        <!-- Tabs -->
+        <nav class="case-tabs" role="tablist" aria-label="Project details">
+          @for (tab of detailTabs; track tab.id) {
+            <button
+              type="button"
+              role="tab"
+              class="case-tab"
+              [class.active]="activeDetailTab === tab.id"
+              [attr.aria-selected]="activeDetailTab === tab.id"
+              [attr.tabindex]="activeDetailTab === tab.id ? 0 : -1"
+              (click)="selectDetailTab(tab.id)"
+            >
+              {{ tab.label }}
+            </button>
+          }
+        </nav>
+
+
+        <!-- BUILD -->
+        @if (activeDetailTab === 'implementation') {
+          <section class="case-content" role="tabpanel">
+
+            <div class="content-heading">
+              <span>{{ sectionNumber('implementation') }}</span>
+
+              <div>
+                <h4>What I Actually Built</h4>
+                <p>
+                  The parts I personally implemented and the technical
+                  decisions behind them.
+                </p>
+              </div>
+            </div>
+
+            @if (activeProject.overview) {
+              <div class="info-block">
+                <span class="block-label">OVERVIEW</span>
+                <p>{{ activeProject.overview }}</p>
+              </div>
+            }
+
+            @if (activeProject.features?.length) {
+              <div class="info-block">
+                <span class="block-label">KEY FEATURES</span>
+                <ul class="features-grid">
+                  @for (feature of activeProject.features; track feature) {
+                    <li>{{ feature }}</li>
+                  }
+                </ul>
+              </div>
+            }
+
+            <div class="implementation-list">
+              @for (
+                item of activeProject.implementation;
+                track item.label;
+                let i = $index
+              ) {
+                <article class="implementation-item">
+
+                  <div class="implementation-index">
+                    {{ (i + 1).toString().padStart(2, '0') }}
+                  </div>
+
+                  <div class="implementation-copy">
+                    <div class="implementation-label">IMPLEMENTATION</div>
+                    <h5>{{ item.label }}</h5>
+                    <p>{{ item.description }}</p>
+                  </div>
+
+                  <div class="implementation-proof">
+                    @if (item.codeSnippet) {
+                      <app-code-card
+                        [code]="item.codeSnippet"
+                        [filename]="item.codeFilename ?? 'snippet.ts'"
+                        [language]="item.codeLanguage ?? 'typescript'"
+                      />
+                    } @else if (item.screenshot) {
+                      <img
+                        [src]="item.screenshot"
+                        [alt]="item.label + ' implementation'"
+                        class="proof-image"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    }
+                  </div>
+
+                </article>
+              }
+            </div>
+
+            @if (activeProject.architectureNote) {
+              <div class="architecture-note">
+                <span>ARCHITECTURE</span>
+                <code>{{ activeProject.architectureNote }}</code>
+              </div>
+            }
+
+          </section>
+        }
+
+
+        <!-- CHALLENGES -->
+        @if (activeDetailTab === 'challenges') {
+          <section class="case-content" role="tabpanel">
+
+            <div class="content-heading">
+              <span>{{ sectionNumber('challenges') }}</span>
+
+              <div>
+                <h4>Engineering Challenges</h4>
+                <p>Problems I had to solve while building the project.</p>
+              </div>
+            </div>
+
+            <p class="challenge-intro">{{ activeProject.challengesIntro }}</p>
+
+            <div class="challenge-layout">
+
+              <div
+                class="challenge-list"
+                role="tablist"
+                aria-label="Project challenges"
+              >
+                @for (challenge of activeProject.challengeItems; track challenge.id) {
+                  <button
+                    type="button"
+                    class="challenge-chip"
+                    [class.active]="activeChallengeId === challenge.id"
+                    [attr.aria-selected]="activeChallengeId === challenge.id"
+                    (click)="setChallenge(challenge.id)"
+                  >
+                    <span>{{ challenge.label }}</span>
+                    <span aria-hidden="true">↗</span>
+                  </button>
+                }
+              </div>
+
+              @if (activeChallenge) {
+                <article class="challenge-content">
+
+                  <div class="challenge-content-top">
+                    <span class="challenge-content-label">SELECTED CHALLENGE</span>
+                    <span class="challenge-content-number">
+                      {{ activeChallengeNumber }}
+                    </span>
+                  </div>
+
+                  <h5>{{ activeChallenge.label }}</h5>
+
+                  <div class="challenge-block">
+                    <span>THE PROBLEM</span>
+                    <p>{{ activeChallenge.problem }}</p>
+                  </div>
+
+                  <div class="challenge-block">
+                    <span>MY APPROACH</span>
+                    <p>{{ activeChallenge.approach }}</p>
+                  </div>
+
+                  @if (activeChallenge.technologies?.length) {
+                    <div class="challenge-technologies">
+                      <span>USED</span>
+                      <div>
+                        @for (tech of activeChallenge.technologies; track tech) {
+                          <span>{{ tech }}</span>
+                        }
+                      </div>
+                    </div>
+                  }
+
+                </article>
+              }
+
+            </div>
+
+          </section>
+        }
+
+
+        <!-- DEMO -->
+        @if (activeDetailTab === 'demo' && videoId) {
+          <section class="case-content" role="tabpanel">
+
+            <div class="content-heading">
+              <span>{{ sectionNumber('demo') }}</span>
+
+              <div>
+                <h4>Project Walkthrough</h4>
+                <p>
+                  A full walkthrough of the project, from the main flows
+                  to the details.
+                </p>
+              </div>
+            </div>
+
+            <div class="video-stage">
+              @if (videoEmbedUrl) {
+                <iframe
+                  class="video-frame"
+                  [src]="videoEmbedUrl"
+                  [title]="activeProject.name + ' walkthrough video'"
+                  allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                  allowfullscreen
+                  referrerpolicy="strict-origin-when-cross-origin"
+                ></iframe>
+              } @else {
+                <button
+                  type="button"
+                  class="video-poster"
+                  [attr.aria-label]="'Play ' + activeProject.name + ' walkthrough'"
+                  (click)="playVideo()"
+                >
+                  <img [src]="videoThumb" alt="" loading="lazy" decoding="async" />
+
+                  <span class="video-play">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </span>
+                </button>
+              }
+            </div>
+
+          </section>
+        }
+
+
+        <!-- RESPONSIVE -->
+        @if (activeDetailTab === 'responsive') {
+          <section class="case-content" role="tabpanel">
+
+            <div class="content-heading">
+              <span>{{ sectionNumber('responsive') }}</span>
+
+              <div>
+                <h4>Responsive Across Devices</h4>
+                <p>The same interface, adapted for different screen sizes.</p>
+              </div>
+            </div>
+
+            <div class="device-switcher" role="group" aria-label="Device preview">
+              @for (device of availableDevices; track device) {
+                <button
+                  type="button"
+                  class="device-button"
+                  [class.active]="activeDevice === device"
+                  [attr.aria-pressed]="activeDevice === device"
+                  (click)="selectDevice(device)"
+                >
+                  @switch (device) {
+                    @case ('mobile') {
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="7" y="2" width="10" height="20" rx="2" />
+                        <path d="M11 18h2" />
+                      </svg>
+                    }
+
+                    @case ('tablet') {
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="4" y="2" width="16" height="20" rx="2" />
+                        <path d="M11 18h2" />
+                      </svg>
+                    }
+
+                    @case ('desktop') {
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="2" y="4" width="20" height="14" rx="2" />
+                        <path d="M8 21h8M12 18v3" />
+                      </svg>
+                    }
+                  }
+
+                  <span>{{ device }}</span>
+                </button>
+              }
+            </div>
+
+            <div class="responsive-stage">
+              @if (currentResponsiveShot) {
+                <div
+                  class="responsive-frame"
+                  [class.mobile]="activeDevice === 'mobile'"
+                  [class.tablet]="activeDevice === 'tablet'"
+                  [class.desktop]="activeDevice === 'desktop'"
+                >
+                  <img
+                    [src]="currentResponsiveShot"
+                    [alt]="activeProject.name + ' ' + activeDevice + ' responsive preview'"
+                    class="responsive-image"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              } @else {
+                <div class="empty-proof">
+                  <span>NO PREVIEW YET</span>
+                  <p>Screenshot coming soon.</p>
+                </div>
+              }
+            </div>
+
+            @if (deviceImages.length > 1) {
+              <div class="shot-thumbs" role="group" aria-label="Screenshots">
+                @for (img of deviceImages; track img; let si = $index) {
+                  <button
+                    type="button"
+                    class="shot-thumb"
+                    [class.active]="activeShotIndex === si"
+                    [attr.aria-pressed]="activeShotIndex === si"
+                    (click)="selectShot(si)"
+                  >
+                    <span>{{ (si + 1).toString().padStart(2, '0') }}</span>
+                    Screen {{ si + 1 }}
+                  </button>
+                }
+              </div>
+            }
+
+          </section>
+        }
+
+
+        <!-- QUESTIONS -->
+        @if (activeDetailTab === 'questions') {
+          <section class="case-content" role="tabpanel">
+
+            <div class="content-heading">
+              <span>{{ sectionNumber('questions') }}</span>
+
+              <div>
+                <h4>Questions You Might Have</h4>
+                <p>Practical questions about the implementation.</p>
+              </div>
+            </div>
+
+            <div class="qa-list">
+              @for (item of activeProject.qa; track item.question; let qi = $index) {
+                <div class="qa-item">
+
+                  <button
+                    type="button"
+                    class="qa-question"
+                    [class.active]="expandedQAIndex === qi"
+                    [attr.aria-expanded]="expandedQAIndex === qi"
+                    (click)="toggleQA(qi)"
+                  >
+                    <span>{{ item.question }}</span>
+
+                    <span
+                      class="qa-icon"
+                      [class.open]="expandedQAIndex === qi"
+                      aria-hidden="true"
+                    >+</span>
+                  </button>
+
+                  @if (expandedQAIndex === qi) {
+                    <div class="qa-answer">{{ item.answer }}</div>
+                  }
+
+                </div>
+              }
+            </div>
+
+          </section>
+        }
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

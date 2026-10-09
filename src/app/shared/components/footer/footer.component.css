@@ -1,0 +1,217 @@
+:host {
+  display: block;
+  position: relative;
+}
+
+.footer {
+  position: relative;
+  isolation: isolate;
+}
+
+.footer>app-animated-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* بين الباكجروند والمحتوى: عشان النص ما يضيعش فوق خطوط الـgrid */
+.footer-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background: linear-gradient(to bottom,
+      rgba(2, 4, 6, 0) 0%,
+      rgba(2, 4, 6, 0.55) 60%,
+      rgba(2, 4, 6, 0.75) 100%);
+}
+
+.footer a:focus-visible {
+  outline: 2px solid rgba(96, 165, 250, 0.7);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* ---------- Top line ---------- */
+
+.footer-line {
+  position: relative;
+
+  width: 100%;
+  height: 1px;
+
+  margin-bottom: 28px;
+
+  transform-origin: left center;
+
+  background: linear-gradient(90deg,
+      rgba(59, 130, 246, 0.8),
+      rgba(96, 165, 250, 0.3),
+      transparent 75%);
+
+  box-shadow: 0 0 12px rgba(37, 99, 235, 0.18);
+}
+
+/* ---------- Main: brand + links ---------- */
+
+.footer-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px 32px;
+}
+
+.footer-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.footer-link {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  color: rgba(226, 232, 240, 0.62);
+
+  font-family: 'Oswald', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+
+  text-decoration: none;
+
+  transition: color 0.25s ease;
+}
+
+.footer-link::after {
+  content: '';
+
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+
+  width: 0;
+  height: 1px;
+
+  background: #60a5fa;
+
+  transition: width 0.25s ease;
+}
+
+.footer-link:hover {
+  color: #f1f5f9;
+}
+
+.footer-link:hover::after {
+  width: 100%;
+}
+
+.footer-link-arrow {
+  color: rgba(96, 165, 250, 0.6);
+  transition: transform 0.25s ease;
+}
+
+.footer-link:hover .footer-link-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* ---------- Brand ---------- */
+
+.footer-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  text-decoration: none;
+}
+
+.footer-logo {
+  display: block;
+
+  width: auto;
+  height: 32px;
+
+  object-fit: contain;
+}
+
+.footer-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.footer-brand-name {
+  color: rgba(241, 245, 249, 0.92);
+
+  font-family: 'Oswald', sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.1em;
+}
+
+.footer-brand-role {
+  color: rgba(148, 163, 184, 0.65);
+
+  font-family: 'Oswald', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+}
+
+/* ---------- Bottom ---------- */
+
+.footer-bottom {
+  margin-top: 28px;
+  /* padding متماثل على الجنبين: النص في النص فعلًا، ومسافة كفاية لزرار "اطلع لفوق" العايم */
+  padding: 14px 56px 0;
+
+  color: rgba(148, 163, 184, 0.62);
+
+  font-family: 'Oswald', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-align: center;
+
+  border-top: 1px solid rgba(148, 163, 184, 0.08);
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 640px) {
+  .footer-line {
+    margin-bottom: 24px;
+  }
+
+  /* موبايل: البراند فوق في النص، واللينكات تحته جنب بعض (2×2) */
+  .footer-main {
+    flex-direction: column;
+    justify-content: center;
+    gap: 22px;
+  }
+
+  .footer-list {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    justify-content: center;
+    gap: 14px 40px;
+  }
+}
+
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

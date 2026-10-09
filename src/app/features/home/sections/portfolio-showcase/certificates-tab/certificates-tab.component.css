@@ -1,0 +1,8 @@
+.certificate-description {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.certificate-description::-webkit-scrollbar {
+  display: none;
+}

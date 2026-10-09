@@ -1,0 +1,174 @@
+<div class="bg" aria-hidden="true" #backgroundRoot>
+  @switch (variant) {
+
+    <!-- HERO: مدارات حوالين الصورة -->
+    @case ('hero') {
+      <div class="hero-stage">
+        <div class="glow hero-core"></div>
+
+        @for (o of [1, 2, 3]; track o) {
+          <svg class="orbit" [class.rev]="o === 2" [style.--i]="o" viewBox="0 0 100 100">
+            <circle class="ring" [class.dashed]="o === 2" cx="50" cy="50" r="49.5" />
+            <path class="arc" pathLength="100" d="M50 .5A49.5 49.5 0 0 1 50 99.5A49.5 49.5 0 0 1 50 .5" />
+            <circle class="halo" cx="50" cy="0.5" r="1.7" />
+            <circle class="planet" cx="50" cy="0.5" r="0.7" />
+          </svg>
+        }
+
+        @for (s of stars; track $index) {
+          <span class="star" [style.left.%]="s.x" [style.top.%]="s.y" [style.--d]="s.d"></span>
+        }
+      </div>
+    }
+
+    <!-- ABOUT: موجات عليها نقط بتجري + spotlight عند الكارت -->
+    @case ('about') {
+      <div class="glow" style="--w:30rem;--a:.08;left:20%;top:50%;translate:-50% -50%"></div>
+      <div class="glow slow" style="--w:40rem;--a:.2;left:76%;top:50%;translate:-50% -50%"></div>
+
+      <svg class="waves" viewBox="0 0 1200 700" preserveAspectRatio="none">
+        @for (w of waves; track $index) {
+          <path class="wave" [attr.d]="w.d" [style.--i]="$index + 1" [style.--o]="w.o" />
+          @if ($index % 2 === 0) {
+            <path class="wave packets" [attr.d]="w.d" [style.--i]="$index + 1" [style.--s]="14 + $index * 3" />
+          }
+        }
+      </svg>
+    }
+
+    <!-- PROJECTS: طبقات 3D -->
+    @case ('projects') {
+      <div class="glow" style="--w:32rem;--a:.13;left:-10rem;top:20%"></div>
+      <div class="glow slow" style="--w:30rem;--a:.1;right:-12rem;bottom:0"></div>
+
+      <div class="scene">
+        @for (side of ['a', 'b']; track side) {
+          <div class="stack" [class.stack-b]="side === 'b'">
+            @for (p of [1, 2, 3, 4]; track p) {
+              <span class="pane" [style.--i]="p"></span>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    <!-- CERTIFICATES: بادجات سداسية -->
+    @case ('certificates') {
+      <div class="glow center" style="--w:34rem;--a:.12"></div>
+
+      @for (b of [1, 2]; track b) {
+        <svg class="badge" [class.big]="b === 1" [class.small]="b === 2" viewBox="0 0 100 100">
+          <polygon class="hex-fill" points="50,3 91,26.5 91,73.5 50,97 9,73.5 9,26.5" />
+          <polygon class="hex" pathLength="1" style="--i:1" points="50,3 91,26.5 91,73.5 50,97 9,73.5 9,26.5" />
+          <polygon class="hex" pathLength="1" style="--i:2" points="50,16.2 79.5,33.1 79.5,66.9 50,83.8 20.5,66.9 20.5,33.1" />
+          <polygon class="hex" pathLength="1" style="--i:3" points="50,28.4 68.9,39.2 68.9,60.8 50,71.6 31.1,60.8 31.1,39.2" />
+          <path class="hex" pathLength="1" style="--i:4" d="M39 50 L47 58 L62 41" />
+        </svg>
+      }
+    }
+
+    <!-- SKILLS: مصفوفة نقط -->
+    @case ('skills') {
+      <div class="matrix">
+        @for (c of cells; track $index) {
+          <span
+            class="cell"
+            [style.--c]="c.c"
+            [style.--r]="c.r"
+            [style.--d]="c.d"
+            [style.--t]="c.t"
+          ></span>
+        }
+      </div>
+    }
+
+    <!-- CONTACT: رادار -->
+    @case ('contact') {
+      <div class="radar center">
+        <span class="r-ring" style="--k:.33"></span>
+        <span class="r-ring" style="--k:.66"></span>
+        <span class="r-ring" style="--k:1"></span>
+        <span class="r-line"></span>
+        <span class="r-line v"></span>
+
+        @for (i of [1, 2, 3, 4]; track i) {
+          <span class="ripple" [style.--i]="i"></span>
+        }
+
+        <span class="sweep"></span>
+        <span class="sig hub"></span>
+        <span class="sig blip" style="left:68%;top:34%;--d:-1.2s"></span>
+        <span class="sig blip" style="left:30%;top:62%;--d:-4.1s"></span>
+        <span class="sig blip" style="left:58%;top:76%;--d:-6.4s"></span>
+      </div>
+    }
+
+    <!-- TIMELINE: لولب -->
+    @case ('timeline') {
+      <div class="glow" style="--w:28rem;--a:.12;left:-8rem;top:15%"></div>
+      <div class="glow slow" style="--w:26rem;--a:.1;right:-8rem;bottom:0"></div>
+
+      <svg class="helix" viewBox="0 0 400 1000" preserveAspectRatio="xMidYMid meet">
+        <path class="strand helix-a" d="M200 0 C330 110 70 223 200 333 C330 443 70 557 200 667 C330 777 70 890 200 1000" />
+        <path class="strand b helix-b" d="M200 0 C70 110 330 223 200 333 C70 443 330 557 200 667 C70 777 330 890 200 1000" />
+
+        @for (y of [0, 333, 667, 1000]; track y) {
+          <circle class="node" cx="200" [attr.cy]="y" r="4" />
+        }
+
+        @for (t of travelers; track $index) {
+          <g class="traveler" [attr.data-path]="t.p" [attr.data-dur]="t.dur" [attr.data-off]="t.off">
+            <circle class="t-halo" r="9" />
+            <circle class="t-core" r="3" />
+          </g>
+        }
+      </svg>
+    }
+
+    <!-- FOOTER: أرضية بمنظور -->
+    @case ('footer') {
+      <div class="horizon"></div>
+      <div class="floor"><div class="floor-grid"></div></div>
+
+      @for (s of sparks; track $index) {
+        <span class="spark" [style.left.%]="s.x" [style.--d]="s.d" [style.--t]="s.t"></span>
+      }
+    }
+
+    <!-- BUILD: wireframe بيترسم -->
+    @case ('build') {
+      <div class="glow center" style="--w:40rem;--a:.12"></div>
+
+      <div class="stage">
+        <svg class="wire" viewBox="0 0 600 400">
+          <rect class="d hi" pathLength="1" style="--i:1" x="2" y="2" width="596" height="396" rx="10" />
+          <path class="d" pathLength="1" style="--i:2" d="M2 44H598" />
+          <circle class="d" pathLength="1" style="--i:3" cx="22" cy="23" r="4" />
+          <circle class="d" pathLength="1" style="--i:3.5" cx="38" cy="23" r="4" />
+          <circle class="d" pathLength="1" style="--i:4" cx="54" cy="23" r="4" />
+          <rect class="d" pathLength="1" style="--i:5" x="18" y="62" width="120" height="318" rx="6" />
+          <path class="d" pathLength="1" style="--i:6" d="M34 92H112" />
+          <path class="d" pathLength="1" style="--i:6.5" d="M34 118H96" />
+          <path class="d" pathLength="1" style="--i:7" d="M34 144H104" />
+          <rect class="d" pathLength="1" style="--i:8" x="160" y="62" width="130" height="90" rx="6" />
+          <rect class="d" pathLength="1" style="--i:9" x="306" y="62" width="130" height="90" rx="6" />
+          <rect class="d" pathLength="1" style="--i:10" x="452" y="62" width="130" height="90" rx="6" />
+          <rect class="d" pathLength="1" style="--i:11" x="160" y="172" width="422" height="120" rx="6" />
+          <path class="d hi" pathLength="1" style="--i:12" d="M176 270 L230 232 L280 250 L340 198 L400 226 L470 190 L560 210" />
+          <path class="d" pathLength="1" style="--i:13" d="M160 322H460" />
+          <path class="d" pathLength="1" style="--i:14" d="M160 342H400" />
+          <path class="d" pathLength="1" style="--i:15" d="M160 362H320" />
+        </svg>
+      </div>
+
+      <span class="frag" style="--i:1;left:8%;top:26%">&lt;/&gt;</span>
+      <span class="frag" style="--i:2;left:20%;top:70%">{{ '{ }' }}</span>
+      <span class="frag" style="--i:3;left:34%;top:18%">API</span>
+      <span class="frag" style="--i:4;left:12%;top:48%">01</span>
+      <span class="cursor"></span>
+    }
+  }
+
+  <span class="vignette"></span>
+  <span class="grain"></span>
+</div>

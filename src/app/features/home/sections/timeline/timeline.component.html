@@ -1,0 +1,253 @@
+<section class="relative isolate w-full overflow-hidden border-t border-border-subtle" id="journey" #sectionRoot>
+  <!-- Animated background -->
+  <app-animated-background variant="timeline"></app-animated-background>
+
+  <div class="relative z-10 mx-auto w-full max-w-content px-5 py-24 sm:px-8 md:py-28">
+  <!-- Heading -->
+  <div class="relative z-10 text-center mb-16 md:mb-20" #heading>
+    <div class="flex items-center justify-center gap-3 mb-4">
+      <span class="w-8 h-px bg-[#1D4ED8]"></span>
+
+      <span class="font-oswald text-[10px] sm:text-xs uppercase tracking-[0.28em] text-[#EDE9E3]/40">
+        The path so far
+      </span>
+
+      <span class="w-8 h-px bg-[#1D4ED8]"></span>
+    </div>
+
+    <h2 class="font-display font-bold text-4xl md:text-5xl lg:text-6xl text-[#EDE9E3] tracking-tight">
+      My Journey
+    </h2>
+
+    <p class="mt-4 max-w-xl mx-auto text-sm md:text-[15px] leading-relaxed text-[#EDE9E3]/45">
+      From learning the fundamentals to building real-world applications and
+      moving toward Full-Stack .NET development.
+    </p>
+  </div>
+
+  <!-- Timeline -->
+  <div class="relative z-10">
+    <!-- Main connector -->
+    <div class="absolute left-[19px] md:left-[31px] top-0 bottom-0 w-px bg-[#EDE9E3]/10">
+      <div class="absolute left-0 top-0 w-full h-full origin-top bg-gradient-to-b from-[#1D4ED8] via-[#3B82F6] to-[#1D4ED8]" #connectorLine style="transform: scaleY(0)"></div>
+
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-[#1D4ED8] shadow-[0_0_16px_rgba(29,78,216,0.8)]"></div>
+
+      <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full border border-[#1D4ED8]/60 bg-[#0a0a0b]"></div>
+    </div>
+
+    <div class="flex flex-col gap-7 md:gap-9">
+      @for (item of items; track item.id; let i = $index) {
+        <article class="group relative pl-12 md:pl-20" #card [attr.data-index]="i">
+          <!-- Timeline node -->
+          <span class="absolute left-[12px] md:left-[24px] top-9 z-30 flex items-center justify-center w-[15px] h-[15px] rounded-full border border-[#EDE9E3]/20 bg-[#09090a] transition-colors duration-300" #node>
+            <span class="w-1.5 h-1.5 rounded-full bg-[#EDE9E3]/20 transition-all duration-300"></span>
+          </span>
+
+          <!-- Card -->
+          <div class="journey-card relative overflow-hidden rounded-2xl border border-black/[0.06] bg-[#EDE9E3] text-[#1a1a1a] shadow-[0_12px_40px_rgba(0,0,0,0.18)] transition-shadow duration-500 group-hover:shadow-[0_28px_70px_rgba(0,0,0,0.38)]">
+            <!-- Background number -->
+            <span class="absolute -right-4 -bottom-10 z-0 font-display font-bold leading-none text-black/[0.045] select-none pointer-events-none" style="font-size: clamp(10rem, 25vw, 18rem);">
+              {{ formatStep(i) }}
+            </span>
+
+            <!-- Accent line -->
+            <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#1D4ED8]/60 to-transparent opacity-50"></div>
+
+            <!-- Hover glow -->
+            <div class="card-glow absolute -top-24 -right-24 w-52 h-52 rounded-full bg-[#1D4ED8]/10 blur-[55px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+
+            <!-- Step badge -->
+            <div class="absolute top-5 right-5 z-20 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-400 pointer-events-none">
+              <span class="inline-flex items-center gap-2 rounded-full bg-[#1D4ED8] px-3 py-1.5 text-[9px] uppercase tracking-[0.16em] text-[#EDE9E3] font-oswald shadow-[0_0_22px_rgba(29,78,216,0.35)]">
+                <span class="w-1 h-1 rounded-full bg-[#EDE9E3]"></span>
+                Step {{ formatStep(i) }}
+              </span>
+            </div>
+
+            <!-- Blue wipe transition -->
+            <div class="absolute inset-0 z-40 bg-[#1D4ED8] pointer-events-none" #wipeOverlay style="transform: scaleY(0); transform-origin: top"></div>
+
+            <!-- Click layer -->
+            <button class="absolute inset-0 z-30 w-full h-full cursor-pointer" type="button" (click)="toggleCard(i)" [attr.aria-label]="
+                expandedIndex === i
+                  ? 'Collapse ' + item.name
+                  : 'Expand ' + item.name + ' for details'
+              "></button>
+
+            @if (expandedIndex !== i) {
+              <!-- Collapsed -->
+              <div class="relative z-10 grid grid-cols-1 sm:grid-cols-[auto_1fr_auto] md:grid-cols-[auto_1fr_auto_auto] items-center gap-4 md:gap-6 p-5 md:p-7 min-h-[116px]" #cardBody>
+                <!-- Logo -->
+                <div class="relative h-14 w-14 md:h-[68px] md:w-[68px] rounded-xl overflow-hidden border border-black/10 shrink-0 bg-white/40 shadow-sm" data-logo>
+                  @if (item.logo) {
+                    <img class="h-full w-full object-cover" [src]="item.logo" [alt]="item.name" loading="lazy" decoding="async">
+                  } @else {
+                    <span class="flex h-full w-full items-center justify-center font-display font-bold text-xl text-black/45" aria-hidden="true">{{ item.name.charAt(0) }}</span>
+                  }
+                </div>
+
+                <!-- Content -->
+                <div class="min-w-0">
+                  <div class="flex items-center gap-3 flex-wrap">
+                    <h3 class="font-display font-bold text-lg md:text-xl">
+                      {{ item.name }}
+                    </h3>
+
+                    @if (item.role) {
+                      <span class="font-oswald text-xs md:text-sm text-black/50">
+                        {{ item.role }}
+                      </span>
+                    }
+                  </div>
+
+                  <p class="text-black/55 text-sm mt-1.5 line-clamp-2 md:line-clamp-1 max-w-2xl">
+                    {{ item.description }}
+                  </p>
+                </div>
+
+                <!-- Period -->
+                <div class="flex sm:flex md:flex-col items-start md:items-end shrink-0 sm:col-start-2 md:col-auto">
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-black/35">
+                    Period
+                  </span>
+
+                  <span class="font-mono text-xs text-black/55 mt-0 md:mt-1 ml-2 md:ml-0 whitespace-nowrap">
+                    {{ item.period }}
+                  </span>
+                </div>
+
+                <!-- Arrow -->
+                <span class="flex shrink-0 h-8 w-8 items-center justify-center rounded-full border border-black/10 text-black/35 transition-all duration-400 group-hover:border-[#1D4ED8]/30 group-hover:text-[#1D4ED8] group-hover:translate-x-1" data-arrow>
+                  <app-icon name="arrowRight" [size]="15" [strokeWidth]="1.8"></app-icon>
+                </span>
+              </div>
+            } @else {
+              <!-- Expanded -->
+              <div class="relative z-10 grid grid-cols-1 md:grid-cols-[220px_1fr] gap-8 md:gap-10 p-7 md:p-9" #cardBody>
+                <!-- Left -->
+                <div class="flex flex-col items-start pointer-events-none" data-reveal>
+                  <div class="relative h-24 w-24 rounded-2xl overflow-hidden border border-black/10 bg-white/40 shadow-sm mb-5">
+                    @if (item.logo) {
+                      <img class="h-full w-full object-cover" [src]="item.logo" [alt]="item.name" loading="lazy" decoding="async">
+                    } @else {
+                      <span class="flex h-full w-full items-center justify-center font-display font-bold text-3xl text-black/45" aria-hidden="true">{{ item.name.charAt(0) }}</span>
+                    }
+
+                    <div class="absolute inset-0 bg-gradient-to-tr from-[#1D4ED8]/10 to-transparent"></div>
+                  </div>
+
+                  <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-black/35 mb-2">
+                    {{ formatStep(i) }}
+                  </span>
+
+                  <h3 class="font-display font-bold text-xl md:text-2xl">
+                    {{ item.name }}
+                  </h3>
+
+                  @if (item.role) {
+                    <p class="font-oswald text-black/55 text-sm mt-1">
+                      {{ item.role }}
+                    </p>
+                  }
+
+                  <span class="inline-flex mt-4 px-3 py-1.5 rounded-full bg-black/[0.045] text-black/50 text-[10px] font-mono">
+                    {{ item.period }}
+                  </span>
+                </div>
+
+                <!-- Right -->
+                <div class="flex flex-col pointer-events-none">
+                  <p class="text-black/70 text-[15px] md:text-base leading-relaxed mb-7 max-w-3xl" data-reveal>
+                    {{ item.description }}
+                  </p>
+
+                  <div class="flex items-center gap-3 pt-4 border-t border-black/10 mb-4" data-reveal>
+                    <span class="font-oswald text-[10px] uppercase tracking-[0.2em] text-black/40">
+                      Key highlights
+                    </span>
+
+                    <span class="flex-1 h-px bg-black/[0.07]"></span>
+
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#1D4ED8]"></span>
+                  </div>
+
+                  <ul class="flex flex-col gap-3">
+                    @for (point of item.highlights; track point) {
+                      <li class="flex items-start gap-3 text-sm text-black/70 leading-relaxed" data-reveal>
+                        <span class="flex items-center justify-center shrink-0 mt-0.5 w-5 h-5 rounded-full bg-[#1D4ED8]/10">
+                          <app-icon class="text-[#1D4ED8]" name="check" [size]="11" [strokeWidth]="3"></app-icon>
+                        </span>
+
+                        <span>{{ point }}</span>
+                      </li>
+                    }
+                  </ul>
+                </div>
+
+                <!-- Collapse indicator -->
+                <div class="absolute bottom-4 right-6 flex items-center gap-2 text-black/30">
+                  <span class="font-oswald text-[9px] uppercase tracking-[0.18em]">
+                    Collapse
+                  </span>
+
+                  <app-icon name="chevronUp" [size]="13"></app-icon>
+                </div>
+              </div>
+            }
+          </div>
+        </article>
+      }
+
+      <!-- NOW -->
+      <article class="relative pl-12 md:pl-20 pt-2" #nowCard>
+        <span class="absolute left-[12px] md:left-[24px] top-9 z-30 flex items-center justify-center w-[15px] h-[15px] rounded-full border border-[#1D4ED8] bg-[#09090a] shadow-[0_0_24px_rgba(29,78,216,0.55)]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#1D4ED8] animate-pulse"></span>
+        </span>
+
+        <div class="relative overflow-hidden rounded-2xl border border-[#1D4ED8]/30 bg-[#EDE9E3] text-[#1a1a1a] shadow-[0_20px_60px_rgba(0,0,0,0.22)]">
+          <div class="absolute inset-0 bg-gradient-to-br from-[#1D4ED8]/[0.08] via-transparent to-transparent pointer-events-none"></div>
+
+          <div class="absolute -right-20 -top-20 w-64 h-64 rounded-full bg-[#1D4ED8]/10 blur-[70px] pointer-events-none"></div>
+
+          <div class="relative z-10 flex flex-col md:flex-row md:items-center gap-6 md:gap-10 p-7 md:p-9">
+            <div class="shrink-0">
+              <span class="inline-flex items-center gap-2 rounded-full bg-[#1D4ED8] px-3 py-1.5 text-[9px] uppercase tracking-[0.2em] text-[#EDE9E3] font-oswald shadow-[0_0_22px_rgba(29,78,216,0.3)]">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#EDE9E3] animate-pulse"></span>
+                NOW
+              </span>
+            </div>
+
+            <div class="flex-1">
+              <p class="font-oswald text-[10px] uppercase tracking-[0.2em] text-black/35 mb-2">
+                The next chapter
+              </p>
+
+              <h3 class="font-display font-bold text-2xl md:text-3xl">
+                Full-Stack Development
+              </h3>
+
+              <p class="text-black/55 text-sm md:text-[15px] mt-2 max-w-2xl">
+                Building on my Angular background while expanding into C#,
+                .NET, databases, APIs, and full-stack application development.
+              </p>
+            </div>
+
+            <div class="shrink-0 flex items-center gap-2">
+              <span class="px-3 py-1.5 rounded-full bg-black/[0.045] text-black/55 text-[10px] font-mono">
+                Angular
+              </span>
+
+              <span class="text-black/25">→</span>
+
+              <span class="px-3 py-1.5 rounded-full bg-[#1D4ED8]/10 text-[#1D4ED8] text-[10px] font-mono">
+                C# / .NET
+              </span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+  </div>
+</section>

@@ -1,0 +1,182 @@
+<section
+  #heroRoot
+  class="relative h-screen min-h-[600px] overflow-hidden
+         [--gap:clamp(2rem,6vw,6rem)]
+         [--img:clamp(190px,min(30vh,62vw),300px)]
+         md:[--img:clamp(260px,min(40vh,50vw),420px)]
+         lg:[--img:clamp(300px,min(58vh,34vw),500px)]
+         [--fs:clamp(2rem,6vw,3.25rem)]
+         lg:[--fs:clamp(1.9rem,3.6vw,3.5rem)]
+         [--clear:calc(var(--img)_/_2_+_var(--gap))]"
+>
+
+  <!-- =========================================================
+       Animated Background
+       (بيقرأ --img و --clear من السكشن،
+        و --cy بيتكتب من الـTS حسب مركز الصورة الفعلي)
+       ========================================================= -->
+
+  <app-animated-background variant="hero"></app-animated-background>
+
+
+  <!-- =========================================================
+       Hero Content
+       ========================================================= -->
+
+  <div class="absolute inset-0 z-10 flex items-center justify-center px-4 pt-20 sm:px-8 sm:pt-24 lg:pt-20">
+
+    <div #heroContent class="flex w-full max-w-[1400px] flex-col items-center justify-center gap-5 lg:flex-row lg:gap-[var(--gap)]">
+
+
+      <!-- =====================================================
+           LEFT SIDE
+           Hello + Name
+           (أول حاجة على الموبايل، شمال على lg+)
+           ===================================================== -->
+
+      <div class="order-1 flex min-w-0 flex-col items-center text-center lg:flex-1 lg:items-end lg:text-right">
+
+        <p class="mb-2 block w-full whitespace-nowrap font-fraunces italic text-text-secondary" #helloText style="
+            font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+            opacity: 0;
+          ">
+          Hallo, I'm
+        </p>
+
+        <h1 class="w-full font-fraunces font-bold leading-tight text-text-primary lg:leading-[0.95]" #headline style="font-size: var(--fs);">
+          {{ name }}
+        </h1>
+
+      </div>
+
+
+      <!-- =====================================================
+           CENTER
+           Profile Image + Rings
+           (تاني حاجة على الموبايل، في النص على lg+)
+           ===================================================== -->
+
+      <div class="relative isolate order-2 h-[var(--img)] shrink-0" #imageWrap style="opacity: 0">
+
+        <div class="pointer-events-none absolute inset-0 z-0 flex items-center justify-center">
+
+          <!-- Ring 1 -->
+          <span class="absolute rounded-full" #ring style="
+              width: 68%;
+              height: 68%;
+              border: 1px solid rgba(96, 165, 250, 0.42);
+              box-shadow: 0 0 18px rgba(59, 130, 246, 0.08);
+              opacity: 0;
+            "></span>
+
+          <!-- Ring 2 -->
+          <span class="absolute rounded-full" #ring style="
+              width: 82%;
+              height: 82%;
+              border: 1px solid rgba(96, 165, 250, 0.22);
+              box-shadow: 0 0 24px rgba(59, 130, 246, 0.06);
+              opacity: 0;
+            "></span>
+
+          <!-- Ring 3 -->
+          <span class="absolute rounded-full" #ring style="
+              width: 98%;
+              height: 98%;
+              border: 1px solid rgba(245, 245, 240, 0.12);
+              box-shadow: 0 0 30px rgba(59, 130, 246, 0.04);
+              opacity: 0;
+            "></span>
+
+        </div>
+
+        <img
+          class="relative z-10 h-full w-auto object-contain"
+          ngSrc="portfolio2.webp"
+          width="600"
+          height="600"
+          priority
+          alt="Ayman Said"
+        >
+
+      </div>
+
+
+      <!-- =====================================================
+           RIGHT SIDE
+           Creative + Role + Stack
+           (التخصص: تالت حاجة على الموبايل، يمين على lg+)
+           ===================================================== -->
+
+      <div class="order-3 min-w-0 text-center lg:flex-1 lg:text-left">
+
+        <p class="mb-2 font-fraunces italic text-text-secondary" #creativeText style="
+            font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+            opacity: 0;
+          ">
+          Creative
+        </p>
+
+        <p class="font-fraunces font-bold leading-tight text-text-primary lg:leading-[0.95]" #roleText style="font-size: var(--fs);">
+          {{ roleLine }}
+        </p>
+
+        <p class="mt-3 font-oswald tracking-[0.08em] text-text-secondary" #techText style="
+            font-size: clamp(0.75rem, 1.4vw, 0.95rem);
+            opacity: 0;
+          ">
+          {{ techLine }}
+        </p>
+
+      </div>
+
+
+      <!-- =====================================================
+           Social Row (موبايل وتابلت فقط، تحت lg)
+           ===================================================== -->
+
+      <div class="order-4 mt-1 flex items-center gap-1.5 lg:hidden" #socialRow style="opacity: 0">
+
+        @for (social of socials; track social.label) {
+
+          <a class="flex h-9 w-9 items-center justify-center rounded-full border border-border-subtle bg-bg-raised/60 text-text-secondary transition-colors duration-300 hover:text-[var(--brand)]" [href]="social.url" target="_blank" rel="noopener noreferrer" [style.--brand]="social.brandColor" [attr.aria-label]="social.label">
+            <app-icon [name]="social.icon" [size]="15"></app-icon>
+          </a>
+
+        }
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================================================
+       Social Dock (lg+ فقط)
+       fixed: بيفضل ثابت على الشاشة وانت بتعمل scroll
+       ========================================================= -->
+
+  <div class="pointer-events-none fixed inset-y-0 right-3 z-40 hidden items-center lg:flex" #socialDock style="opacity: 0">
+
+    <div class="pointer-events-auto flex flex-col items-center gap-0.5 rounded-full border border-border-subtle bg-bg-raised/70 px-1.5 py-2.5 backdrop-blur-md">
+
+      @for (social of socials; track social.label) {
+
+        <a class="group relative flex h-8 w-8 items-center justify-center rounded-full text-text-secondary transition-all duration-300 hover:scale-110 hover:text-[var(--brand)]" [href]="social.url" target="_blank" rel="noopener noreferrer" [style.--brand]="social.brandColor" [attr.aria-label]="social.label">
+
+          <app-icon [name]="social.icon" [size]="15"></app-icon>
+
+          <!-- Tooltip -->
+          <span class="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-full border border-border-subtle bg-bg-raised px-3 py-1.5 text-xs font-oswald opacity-0 scale-95 translate-x-1 transition-all duration-300 group-hover:translate-x-0 group-hover:scale-100 group-hover:opacity-100">
+            {{ social.label }}
+          </span>
+
+        </a>
+
+      }
+
+    </div>
+
+  </div>
+
+</section>

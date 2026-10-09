@@ -1,0 +1,28 @@
+import { Skill } from '../models/skill.model';
+
+export const SKILLS: Skill[] = [
+  { name: 'Angular' },
+  { name: 'React' },
+  { name: 'TypeScript' },
+  { name: 'JavaScript' },
+  { name: 'HTML5' },
+  { name: 'CSS3' },
+  { name: 'Tailwind CSS' },
+  { name: 'Bootstrap' },
+  { name: 'RxJS' },
+  { name: 'Node.js' },
+  { name: 'Express.js' },
+  { name: 'MongoDB' },
+  { name: 'Socket.IO' },
+  { name: 'Git' },
+  { name: 'GitHub' },
+  { name: 'Figma' },
+  { name: 'Angular Material' },
+  { name: 'Angular Routing' },
+  { name: 'Reactive Forms' },
+  { name: 'REST APIs' },
+  { name: 'UI Design' },
+  { name: 'UX Design' },
+  { name: 'Design Thinking' },
+  { name: 'Prototyping' },
+];

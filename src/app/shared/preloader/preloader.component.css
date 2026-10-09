@@ -1,0 +1,408 @@
+:host {
+  display: block;
+}
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: grid;
+  place-items: center;
+
+  overflow: hidden;
+
+  background: #030507;
+  color: #f5f5f0;
+
+  isolation: isolate;
+}
+
+.preloader::before {
+  content: '';
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(circle at 50% 45%,
+      rgba(59, 130, 246, 0.075),
+      transparent 30%),
+    linear-gradient(180deg,
+      rgba(255, 255, 255, 0.012),
+      transparent 35%);
+
+  pointer-events: none;
+}
+
+
+/* Ambient */
+
+.preloader__ambient {
+  position: absolute;
+
+  pointer-events: none;
+
+  border: 1px solid rgba(96, 165, 250, 0.08);
+
+  transform: rotate(18deg);
+}
+
+.preloader__ambient--one {
+  width: 52vw;
+  height: 18vw;
+
+  top: 12%;
+  left: -14%;
+}
+
+.preloader__ambient--two {
+  width: 48vw;
+  height: 16vw;
+
+  right: -12%;
+  bottom: 10%;
+
+  transform: rotate(-18deg);
+}
+
+
+/* Main */
+
+.preloader__content {
+  position: relative;
+  z-index: 2;
+
+  width: min(88vw, 720px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+}
+
+
+/* Logo */
+
+.preloader__logo-wrap {
+  width: clamp(64px, 9vw, 88px);
+  height: clamp(64px, 9vw, 88px);
+
+  display: grid;
+  place-items: center;
+
+  margin-bottom: clamp(18px, 3vw, 28px);
+
+  border-radius: 22%;
+
+  background: rgba(255, 255, 255, 0.025);
+
+  border: 1px solid rgba(96, 165, 250, 0.14);
+
+  box-shadow:
+    0 0 45px rgba(59, 130, 246, 0.09),
+    inset 0 0 24px rgba(96, 165, 250, 0.025);
+}
+
+.preloader__logo {
+  width: 72%;
+  height: 72%;
+
+  object-fit: contain;
+
+  /* الزوم بيتعمل على الصورة نفسها، فنجهّزها للـGPU */
+  will-change: transform, opacity;
+  transform-origin: 50% 50%;
+}
+
+
+/* Name */
+
+.preloader__name-wrap {
+  position: relative;
+
+  overflow: hidden;
+
+  max-width: 100%;
+}
+
+.preloader__name {
+  display: block;
+
+  font-family: Oswald, sans-serif;
+
+  font-size: clamp(32px, 7vw, 76px);
+
+  font-weight: 500;
+
+  line-height: 0.95;
+
+  letter-spacing: clamp(0.08em, 0.035em + 0.3vw, 0.18em);
+}
+
+/* الـgradient على الحرف نفسه (مش على الأب)،
+   عشان الـtransform والـfilter ما يبوّظوش background-clip: text */
+.preloader__name-letter {
+  display: inline-block;
+  white-space: pre;
+
+  color: transparent;
+
+  background-image: repeating-linear-gradient(135deg,
+      #f5f5f0 0,
+      #f5f5f0 2px,
+      rgba(96, 165, 250, 0.72) 2px,
+      rgba(96, 165, 250, 0.72) 4px,
+      #f5f5f0 4px,
+      #f5f5f0 7px);
+
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+
+/* Scan */
+
+.preloader__scan {
+  position: absolute;
+
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+
+  width: 22%;
+
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(96, 165, 250, 0.05),
+      rgba(147, 197, 253, 0.8),
+      rgba(96, 165, 250, 0.05),
+      transparent);
+
+  filter: blur(2px);
+
+  pointer-events: none;
+}
+
+
+/* Technologies */
+
+.preloader__techs {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  margin-top: 18px;
+
+  color: rgba(161, 161, 170, 0.75);
+
+  font-family: Oswald, sans-serif;
+
+  font-size: 11px;
+
+  letter-spacing: 0.13em;
+
+  text-transform: uppercase;
+}
+
+.preloader__techs i {
+  width: 3px;
+  height: 3px;
+
+  border-radius: 50%;
+
+  background: rgba(96, 165, 250, 0.65);
+}
+
+
+/* Status */
+
+.preloader__status {
+  width: min(360px, 72vw);
+
+  display: flex;
+  justify-content: space-between;
+
+  margin-top: 30px;
+
+  color: rgba(161, 161, 170, 0.65);
+
+  font-family: Oswald, sans-serif;
+
+  font-size: 11px;
+
+  letter-spacing: 0.18em;
+}
+
+.preloader__counter {
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* Progress */
+
+.preloader__progress {
+  width: min(360px, 72vw);
+
+  height: 1px;
+
+  margin-top: 8px;
+
+  overflow: hidden;
+
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.preloader__progress span {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  background: linear-gradient(90deg, #2563eb, #60a5fa, #93c5fd);
+
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.5);
+}
+
+
+/* Technical fragments */
+
+.preloader__fragment {
+  position: absolute;
+
+  z-index: 1;
+
+  color: rgba(96, 165, 250, 0.18);
+
+  font-family: 'JetBrains Mono', Consolas, monospace;
+
+  font-size: 11px;
+
+  letter-spacing: 0.12em;
+
+  pointer-events: none;
+}
+
+.preloader__fragment--one {
+  top: 25%;
+  left: 13%;
+}
+
+.preloader__fragment--two {
+  right: 14%;
+  top: 29%;
+}
+
+.preloader__fragment--three {
+  left: 17%;
+  bottom: 24%;
+}
+
+.preloader__fragment--four {
+  right: 16%;
+  bottom: 28%;
+}
+
+
+/* Exit */
+
+.preloader__exit-line {
+  position: absolute;
+
+  z-index: 4;
+
+  width: 72vw;
+  max-width: 900px;
+
+  height: 1px;
+
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(96, 165, 250, 0.95),
+      transparent);
+
+  box-shadow: 0 0 18px rgba(59, 130, 246, 0.28);
+
+  pointer-events: none;
+}
+
+
+/* Skip */
+
+.preloader__skip {
+  position: absolute;
+  z-index: 5;
+
+  left: 50%;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  translate: -50% 0;
+
+  padding: 10px 16px;
+
+  color: rgba(161, 161, 170, 0.7);
+
+  background: transparent;
+
+  border: 0;
+  border-bottom: 1px solid rgba(96, 165, 250, 0.25);
+
+  cursor: pointer;
+
+  font-family: Oswald, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.preloader__skip:hover {
+  color: #93c5fd;
+  border-color: rgba(147, 197, 253, 0.6);
+}
+
+.preloader__skip:focus-visible {
+  outline: 2px solid rgba(96, 165, 250, 0.7);
+  outline-offset: 4px;
+}
+
+
+/* Mobile */
+
+@media (max-width: 640px) {
+  .preloader__fragment--one {
+    left: 8%;
+  }
+
+  .preloader__fragment--two {
+    right: 8%;
+  }
+
+  .preloader__fragment--three {
+    left: 10%;
+    bottom: 18%;
+  }
+
+  .preloader__fragment--four {
+    right: 10%;
+    bottom: 21%;
+  }
+
+  .preloader__techs {
+    gap: 7px;
+    font-size: 9px;
+  }
+}
+
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

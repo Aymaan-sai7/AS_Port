@@ -1,0 +1,63 @@
+<section class="relative isolate overflow-hidden border-t border-border-subtle" id="projects" #sectionRoot>
+  <span id="certificates" class="absolute top-0" aria-hidden="true"></span>
+  <span id="skills" class="absolute top-0" aria-hidden="true"></span>
+  <app-animated-background variant="projects"></app-animated-background>
+
+  <div class="relative z-10 max-w-content mx-auto px-8 py-24">
+    <header class="relative z-10 text-center mb-12 md:mb-16" aria-labelledby="portfolio-showcase-title">
+      <div class="flex items-center justify-center gap-3 mb-4">
+        <span class="w-8 h-px bg-[#1D4ED8]" aria-hidden="true"></span>
+        <span class="font-oswald text-[10px] sm:text-xs uppercase tracking-[0.28em] text-[#EDE9E3]/40">
+          A closer look
+        </span>
+        <span class="w-8 h-px bg-[#1D4ED8]" aria-hidden="true"></span>
+      </div>
+
+      <h2 id="portfolio-showcase-title" class="font-display font-bold text-4xl md:text-5xl lg:text-6xl text-[#EDE9E3] tracking-tight">
+        Portfolio Showcase
+      </h2>
+
+      <p class="mt-4 max-w-xl mx-auto text-sm md:text-[15px] leading-relaxed text-[#EDE9E3]/45">
+        Explore the projects, credentials, and technologies behind my journey as a developer.
+      </p>
+    </header>
+
+    <div class="flex justify-center mb-12" #tabsContainer>
+      <div class="relative flex items-center gap-1.5 p-1.5 rounded-full border border-border-subtle bg-bg-base/70 backdrop-blur-md" data-tabs-inner>
+        <div class="absolute top-1.5 bottom-1.5 left-0 rounded-full bg-blue-500/10 border border-blue-400/30 shadow-[0_0_22px_rgba(37,99,235,0.18)] pointer-events-none" #tabIndicator></div>
+
+        <button class="relative z-10 flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-sm font-oswald border border-transparent transition-colors duration-300" type="button" aria-label="Show projects" #tabButton (click)="setTab('projects')" [class.text-text-primary]="activeTab === 'projects'" [class.text-text-secondary]="activeTab !== 'projects'" [class.hover:text-text-primary]="activeTab !== 'projects'">
+          <app-icon name="grid" [size]="16"></app-icon>
+          Projects
+        </button>
+
+        <button class="relative z-10 flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-sm font-oswald border border-transparent transition-colors duration-300" type="button" aria-label="Show certificates" #tabButton (click)="setTab('certificates')" [class.text-text-primary]="activeTab === 'certificates'" [class.text-text-secondary]="activeTab !== 'certificates'" [class.hover:text-text-primary]="activeTab !== 'certificates'">
+          <app-icon name="badgeCheck" [size]="16"></app-icon>
+          Certificates
+        </button>
+
+        <button class="relative z-10 flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-sm font-oswald border border-transparent transition-colors duration-300" type="button" aria-label="Show technical skills" #tabButton (click)="setTab('skills')" [class.text-text-primary]="activeTab === 'skills'" [class.text-text-secondary]="activeTab !== 'skills'" [class.hover:text-text-primary]="activeTab !== 'skills'">
+          <app-icon name="chevronsHorizontal" [size]="16"></app-icon>
+          Tech Skills
+        </button>
+      </div>
+    </div>
+
+    <div class="relative min-h-[420px]" #contentStage>
+      @if (activeTab === 'projects') {
+        <app-projects-tab
+          [reduceMotion]="reduceMotion"
+          [shuffleOnInit]="shuffleProjectsOnInit"
+        ></app-projects-tab>
+      }
+
+      @if (activeTab === 'certificates') {
+        <app-certificates-tab [reduceMotion]="reduceMotion"></app-certificates-tab>
+      }
+
+      @if (activeTab === 'skills') {
+        <app-skills-tab [reduceMotion]="reduceMotion"></app-skills-tab>
+      }
+    </div>
+  </div>
+</section>

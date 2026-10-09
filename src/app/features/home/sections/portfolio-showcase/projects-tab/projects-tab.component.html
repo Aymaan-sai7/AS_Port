@@ -1,0 +1,93 @@
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+  @for (project of visibleProjects; track project.slug) {
+    <article
+      class="group relative overflow-hidden rounded-2xl border border-border-subtle bg-bg-raised/85 backdrop-blur-sm flex flex-col transform-gpu"
+      #animatedCard
+      (mouseenter)="onProjectEnter($any($event.currentTarget), project)"
+      (mousemove)="onProjectMove($event, $any($event.currentTarget))"
+      (mouseleave)="onProjectLeave($any($event.currentTarget), project)"
+    >
+      <div class="relative aspect-video overflow-hidden bg-bg-raised-2" data-project-image-wrap>
+        <img
+          class="absolute inset-0 w-full h-full object-cover will-change-transform"
+          data-gallery-front
+          [src]="getGalleryImage(project, 'front')"
+          [alt]="project.title"
+          loading="lazy"
+          decoding="async"
+          [style.opacity]="isGallerySlotVisible(project, 'front') ? 1 : 0"
+        >
+        <img
+          class="absolute inset-0 w-full h-full object-cover will-change-transform"
+          data-gallery-back
+          [src]="getGalleryImage(project, 'back')"
+          [alt]="project.title"
+          loading="lazy"
+          decoding="async"
+          [style.opacity]="isGallerySlotVisible(project, 'back') ? 1 : 0"
+        >
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none"></div>
+        <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/10 text-[10px] font-oswald text-white/80">
+          Project
+        </div>
+        <div class="absolute bottom-3 right-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/10 text-[10px] font-oswald text-white/80 opacity-0 translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+          View details
+        </div>
+      </div>
+
+      <div class="relative p-5 flex flex-col flex-1">
+        <div class="absolute top-0 left-5 right-5 h-px bg-gradient-to-r from-transparent via-blue-500/40 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
+        <h3 class="font-display font-bold text-lg mb-1 origin-left" data-project-title>
+          {{ project.title }}
+        </h3>
+        <p class="text-text-secondary text-sm leading-relaxed mb-5 flex-1" data-project-summary>
+          {{ project.summary }}
+        </p>
+
+        <div class="flex items-center justify-between mt-auto">
+          @if (project.liveUrl) {
+            <a
+              class="flex items-center justify-center w-9 h-9 rounded-full border border-border-subtle text-text-secondary hover:text-text-primary hover:border-text-secondary transition-colors"
+              title="Live Demo"
+              aria-label="Open live demo"
+              [href]="project.liveUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <app-icon name="externalLink" [size]="17"></app-icon>
+            </a>
+          } @else {
+            <span></span>
+          }
+
+          <a
+            class="group/button relative overflow-hidden flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-oswald border border-border-subtle"
+            [routerLink]="['/projects', project.slug]"
+          >
+            <span class="absolute inset-0 bg-text-primary origin-left scale-x-0 transition-transform duration-500 ease-out group-hover/button:scale-x-100"></span>
+            <span class="relative z-10 flex items-center gap-1.5 transition-colors duration-500 group-hover/button:text-bg-base">
+              Details
+              <app-icon name="chevronRight" [size]="12" [strokeWidth]="2.5"></app-icon>
+            </span>
+          </a>
+        </div>
+      </div>
+    </article>
+  }
+</div>
+
+@if (hasMoreProjects) {
+  <div class="flex justify-center mt-12">
+    <button
+      class="group relative overflow-hidden flex items-center gap-2 px-6 py-3 border border-border-subtle rounded-full text-sm font-oswald"
+      type="button"
+      (click)="showMoreProjects()"
+    >
+      <span class="absolute inset-0 bg-text-primary origin-left scale-x-0 transition-transform duration-500 ease-out group-hover:scale-x-100"></span>
+      <span class="relative z-10 transition-colors duration-500 group-hover:text-bg-base">
+        Show more
+      </span>
+      <app-icon class="relative z-10 transition-transform duration-500 group-hover:translate-y-0.5" name="chevronRight" [size]="15"></app-icon>
+    </button>
+  </div>
+}

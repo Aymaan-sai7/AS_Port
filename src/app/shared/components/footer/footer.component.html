@@ -1,0 +1,42 @@
+<footer class="footer relative w-full overflow-hidden" #footerRoot>
+  <app-animated-background variant="footer"></app-animated-background>
+
+  <div class="footer-scrim" aria-hidden="true"></div>
+
+  <div class="relative z-10 mx-auto w-full max-w-content px-6 pb-5 pt-8 sm:px-8">
+
+    <!-- Animated top line -->
+    <div class="footer-line" #footerLine></div>
+
+    <div class="footer-main">
+
+      <a class="footer-brand-link" data-reveal aria-label="Ayman Said home" routerLink="/">
+        <img class="footer-logo" src="/image-small.png" alt width="80" height="80">
+
+        <span class="footer-brand-text">
+          <span class="footer-brand-name">AYMAN SAID</span>
+          <span class="footer-brand-role">FULL-STACK DEVELOPER</span>
+        </span>
+      </a>
+
+      <nav data-reveal aria-label="Social and contact links">
+        <ul class="footer-list">
+          @for (item of connect; track item.label) {
+            <li>
+              <a class="footer-link" [href]="item.url" [attr.target]="item.external ? '_blank' : null" [attr.rel]="item.external ? 'noopener noreferrer' : null">
+                <span>{{ item.label }}</span>
+                <span class="footer-link-arrow">↗</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </nav>
+
+    </div>
+
+    <div class="footer-bottom" data-reveal>
+      <p>© {{ year }} · {{ handle }}</p>
+    </div>
+
+  </div>
+</footer>

@@ -1,0 +1,184 @@
+<section class="relative isolate w-full overflow-hidden border-t border-border-subtle" #sectionRoot>
+  <app-animated-background variant="about"></app-animated-background>
+
+  <div class="relative z-10 mx-auto grid w-full max-w-content grid-cols-1 items-center gap-12 px-6 py-24 md:px-8 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
+  <div class="min-w-0 lg:order-1">
+    <span class="mb-6 inline-flex items-center gap-2 rounded-full border border-green-500/20 bg-green-500/5 px-4 py-1.5 text-xs text-green-400" #badge style="opacity: 0">
+      <span class="h-2 w-2 rounded-full bg-green-400 shadow-[0_0_10px_rgba(74,222,128,0.65)]"></span>
+
+      Available for work
+    </span>
+
+    <div #titleGroup style="opacity: 0">
+      <h2 class="origin-left font-display text-5xl font-black italic leading-[1.05] text-text-primary sm:text-6xl" #mainTitle>
+        Full Stack Developer
+      </h2>
+    </div>
+
+    <p class="mb-6 flex min-h-[1.4em] items-center gap-1 font-oswald text-2xl font-semibold text-text-primary md:text-3xl" #typedRoleWrap style="opacity: 0">
+      <span #typedRole=""></span>
+
+      <span class="inline-block h-[0.9em] w-[2px] bg-text-secondary animate-pulse"></span>
+    </p>
+
+    <blockquote class="mb-8 max-w-2xl border-l-2 border-blue-400/60 py-1 pl-5 text-lg leading-relaxed text-text-primary/90" #bioBlock>
+      @for (
+        word of bioWordsText;
+        track $index
+      ) {
+        <span class="mr-[0.28em] inline-block" #bioWord style="opacity: 0">
+          {{ word }}
+        </span>
+      }
+    </blockquote>
+
+    <div class="flex flex-wrap gap-4" #buttonsGroup style="opacity: 0">
+      <a class="group relative overflow-hidden rounded-full bg-text-primary px-6 py-3 text-sm font-oswald text-bg-base" routerLink="/projects" fragment="projects">
+        <span class="absolute inset-0 origin-left scale-x-0 bg-blue-500 transition-transform duration-500 ease-out group-hover:scale-x-100"></span>
+
+        <span class="relative z-10 transition-colors duration-500 group-hover:text-white">
+          Projects
+        </span>
+      </a>
+
+      <a class="group relative overflow-hidden rounded-full border border-border-subtle px-6 py-3 text-sm font-oswald" routerLink="/" fragment="contact">
+        <span class="absolute inset-0 origin-left scale-x-0 bg-text-primary transition-transform duration-500 ease-out group-hover:scale-x-100"></span>
+
+        <span class="relative z-10 transition-colors duration-500 group-hover:text-bg-base">
+          Let's talk
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <div class="relative mx-auto w-full min-w-0 max-w-xl lg:order-2">
+    <div class="w-full rounded-xl bg-[#1e1e1e] p-6 font-mono text-sm shadow-2xl shadow-black/40 sm:p-8 sm:text-base" #codeCard>
+      <div class="[counter-reset:line]" #codeLines>
+        <div class="mb-4 flex items-center justify-between" data-line style="opacity: 0">
+          <div class="flex gap-1.5">
+            <span class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></span>
+
+            <span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></span>
+
+            <span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]"></span>
+          </div>
+
+          <span class="font-sans text-[10px] text-[#5a5a56]">
+            developer.ts
+          </span>
+        </div>
+
+        <p class="relative pl-7 text-[#6a9955] [counter-increment:line] before:absolute before:left-0 before:top-0 before:w-5 before:text-right before:text-xs before:text-[#5a5a56] before:content-[counter(line)]" data-code-line data-line>
+          // developer.ts
+        </p>
+
+        <p class="relative mt-2 pl-7 [counter-increment:line] before:absolute before:left-0 before:top-0 before:w-5 before:text-right before:text-xs before:text-[#5a5a56] before:content-[counter(line)]" data-code-line data-line>
+          <span class="text-[#569cd6]">
+            const
+          </span>
+
+          <span class="text-[#9cdcfe]">
+            developer
+          </span>
+
+          = {{ '{' }}
+        </p>
+
+        <p class="relative pl-7 [counter-increment:line] before:absolute before:left-0 before:top-0 before:w-5 before:text-right before:text-xs before:text-[#5a5a56] before:content-[counter(line)]" data-code-line data-line>
+          <span class="inline-block pl-4">
+            <span class="text-[#9cdcfe]">
+              name
+            </span>
+            :
+
+            <span class="text-[#ce9178]">
+              'Ayman Said'
+            </span>,
+          </span>
+        </p>
+
+        <p class="relative pl-7 [counter-increment:line] before:absolute before:left-0 before:top-0 before:w-5 before:text-right before:text-xs before:text-[#5a5a56] before:content-[counter(line)]" data-code-line data-line>
+          <span class="inline-block pl-4">
+            <span class="text-[#9cdcfe]">
+              role
+            </span>
+            :
+
+            <span class="text-[#ce9178]">
+              'Full Stack Developer'
+            </span>,
+          </span>
+        </p>
+
+        <p class="relative pl-7 [counter-increment:line] before:absolute before:left-0 before:top-0 before:w-5 before:text-right before:text-xs before:text-[#5a5a56] before:content-[counter(line)]" data-code-line data-line>
+          <span class="inline-block pl-4">
+            <span class="text-[#9cdcfe]">
+              background
+            </span>
+            :
+
+            <span class="text-[#ce9178]">
+              'Frontend Development'
+            </span>,
+          </span>
+        </p>
+
+        <p class="relative pl-7 [counter-increment:line] before:absolute before:left-0 before:top-0 before:w-5 before:text-right before:text-xs before:text-[#5a5a56] before:content-[counter(line)]" data-code-line data-line>
+          <span class="inline-block pl-4">
+            <span class="text-[#9cdcfe]">
+              focus
+            </span>
+            :
+
+            <span class="text-[#ce9178]">
+              'Full-Stack .NET'
+            </span>,
+          </span>
+        </p>
+
+        <p class="relative break-words pl-7 [counter-increment:line] before:absolute before:left-0 before:top-0 before:w-5 before:text-right before:text-xs before:text-[#5a5a56] before:content-[counter(line)]" data-code-line data-line>
+          <span class="inline-block pl-4">
+            <span class="text-[#9cdcfe]">
+              skills
+            </span>
+            : [
+
+            @for (
+              name of skillNames;
+              track name;
+              let last = $last
+            ) {
+              <span class="text-[#ce9178]" #skillToken>
+                '{{ name }}'
+              </span>
+
+              {{ last ? '' : ', ' }}
+            }
+
+            ],
+          </span>
+        </p>
+
+        <p class="relative pl-7 [counter-increment:line] before:absolute before:left-0 before:top-0 before:w-5 before:text-right before:text-xs before:text-[#5a5a56] before:content-[counter(line)]" data-code-line data-line>
+          <span class="inline-block pl-4">
+            <span class="text-[#9cdcfe]">
+              basedIn
+            </span>
+            :
+
+            <span class="text-[#ce9178]">
+              'Egypt'
+            </span>,
+          </span>
+        </p>
+
+        <p class="relative pl-7 [counter-increment:line] before:absolute before:left-0 before:top-0 before:w-5 before:text-right before:text-xs before:text-[#5a5a56] before:content-[counter(line)]" data-code-line data-line>
+          {{ '}' }};
+
+          <span class="ml-1 inline-block h-[1em] w-[2px] animate-pulse bg-[#d4d4d4] align-middle"></span>
+        </p>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>

@@ -1,0 +1,42 @@
+<div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-3" #skillsGrid>
+  @for (skill of skills; track skill.name; let i = $index) {
+    <article
+      class="group relative flex min-h-[100px] flex-col items-center justify-center gap-2 p-4 rounded-xl border border-border-subtle bg-bg-raised/85 backdrop-blur-sm overflow-hidden transform-gpu transition-[border-color,background-color] duration-300 hover:border-blue-400/30"
+      #skillCard
+      (mouseenter)="hoveredSkillIndex = i"
+      (mouseleave)="hoveredSkillIndex = null"
+    >
+      <div class="absolute inset-0 bg-gradient-to-br from-blue-500/[0.06] via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
+
+      @if (skill.iconHex && !skill.needsLightChip) {
+        <span
+          class="absolute w-14 h-14 rounded-full blur-2xl opacity-20 pointer-events-none"
+          data-skill-glow
+          [style.backgroundColor]="'#' + skill.iconHex"
+        ></span>
+      }
+
+      @if (skill.iconFile) {
+        <div class="relative z-10 flex items-center justify-center w-10 h-10 rounded-xl bg-bg-raised-2 border border-border-subtle">
+          <img
+            class="relative z-10 w-6 h-6 object-contain"
+            data-skill-icon
+            [src]="'dev-icons/' + skill.iconFile"
+            [alt]="skill.name"
+            loading="lazy"
+            decoding="async"
+            [class.invert]="skill.needsLightChip"
+          >
+        </div>
+      } @else {
+        <div class="relative z-10 flex items-center justify-center w-10 h-10 rounded-xl border border-blue-400/20 bg-blue-500/5 text-blue-300 font-oswald text-sm" data-skill-icon>
+          ؟
+        </div>
+      }
+
+      <span class="relative z-10 text-xs text-text-secondary font-oswald text-center transition-colors duration-300 group-hover:text-text-primary">
+        {{ skill.name }}
+      </span>
+    </article>
+  }
+</div>

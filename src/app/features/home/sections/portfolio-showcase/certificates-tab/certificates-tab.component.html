@@ -1,0 +1,92 @@
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+  @for (cert of certificates; track cert.title; let i = $index) {
+    <article
+      class="[perspective:1200px]"
+      #animatedCard
+      (mouseenter)="onCertificateEnter($any($event.currentTarget))"
+      (mouseleave)="onCertificateLeave($any($event.currentTarget))"
+    >
+      <div
+        class="relative w-full aspect-[4/3] [transform-style:preserve-3d] cursor-pointer"
+        role="button"
+        #certFlipper
+        (click)="toggleCertFlip(i, certFlipper)"
+        tabindex="0"
+        (keydown.enter)="toggleCertFlip(i, certFlipper)"
+        (keydown.space)="$event.preventDefault(); toggleCertFlip(i, certFlipper)"
+        [attr.aria-label]="(isCertFlipped(i) ? 'Show certificate front: ' : 'Show certificate details: ') + cert.title"
+      >
+        <div class="absolute inset-0 [backface-visibility:hidden] rounded-2xl border border-border-subtle bg-bg-raised-2 overflow-hidden shadow-xl shadow-black/20">
+          @if (cert.image) {
+            <img class="absolute inset-0 w-full h-full object-cover" [src]="cert.image" [alt]="cert.title" loading="lazy" decoding="async">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent"></div>
+          } @else {
+            <div class="absolute inset-0 flex items-center justify-center">
+              <app-icon class="text-text-tertiary" name="badgeCheck" [size]="44" [strokeWidth]="1.5"></app-icon>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+          }
+
+          <div class="absolute top-3 right-3 flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/10 text-[10px] font-oswald text-white/80">
+            <app-icon name="refreshCw" [size]="11"></app-icon>
+            Details
+          </div>
+
+          <div class="absolute bottom-4 left-4 right-4">
+            <p class="text-[10px] uppercase tracking-[0.18em] text-blue-300/80 font-oswald mb-1">
+              Certificate
+            </p>
+            <h3 class="font-display font-bold text-base text-text-primary leading-snug">
+              {{ cert.title }}
+            </h3>
+          </div>
+        </div>
+
+        <div class="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-2xl border border-border-subtle bg-bg-raised p-5 flex flex-col shadow-xl shadow-black/25">
+          <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-500/50 to-transparent"></div>
+          <span class="absolute top-3 right-3 flex items-center gap-1 px-2.5 py-1 rounded-full bg-bg-raised-2 text-[10px] font-oswald text-text-tertiary">
+            <app-icon name="refreshCcw" [size]="11"></app-icon>
+            Flip back
+          </span>
+
+          <h3 class="font-display font-bold text-base mb-4 pr-20">
+            {{ cert.title }}
+          </h3>
+          <div class="space-y-2 mb-4">
+            <p class="text-[10px] uppercase tracking-wide text-text-tertiary font-oswald">
+              Issued by
+            </p>
+            <p class="text-text-secondary text-sm">
+              {{ cert.issuer }}
+            </p>
+            <p class="text-text-tertiary text-xs">
+              {{ cert.issueDate }}
+            </p>
+          </div>
+
+          @if (cert.description) {
+            <div class="certificate-description text-text-secondary text-xs leading-relaxed flex-1 overflow-y-auto pr-1" [innerHTML]="cert.description"></div>
+          } @else {
+            <span class="flex-1"></span>
+          }
+
+          @if (cert.credentialUrl) {
+            <a
+              class="group/verify relative overflow-hidden self-start mt-4 flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-oswald border border-border-subtle"
+              [href]="cert.credentialUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              (click)="$event.stopPropagation()"
+            >
+              <span class="absolute inset-0 bg-text-primary origin-left scale-x-0 transition-transform duration-500 ease-out group-hover/verify:scale-x-100"></span>
+              <span class="relative z-10 flex items-center gap-1.5 transition-colors duration-500 group-hover/verify:text-bg-base">
+                Verify Credential
+                <app-icon name="externalLink" [size]="12"></app-icon>
+              </span>
+            </a>
+          }
+        </div>
+      </div>
+    </article>
+  }
+</div>
