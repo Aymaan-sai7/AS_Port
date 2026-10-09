@@ -19,6 +19,7 @@ import { BuildCase, DeviceType } from '../../../../core/models/build.model';
 
 import { AnimatedBackgroundComponent } from '../../../../shared/animated-background/animated-background.component';
 import { CodeCardComponent } from '../../../../shared/code-card/code-card.component';
+import { AppIconComponent } from '../../../../shared/icons';
 
 type BuildDetailTab =
   | 'implementation'
@@ -37,9 +38,12 @@ function extractYouTubeId(url?: string): string | null {
 @Component({
   selector: 'app-what-i-can-build',
   standalone: true,
-  imports: [AnimatedBackgroundComponent, CodeCardComponent],
+  imports: [AnimatedBackgroundComponent, CodeCardComponent, AppIconComponent],
   templateUrl: './what-i-can.component.html',
-  styleUrl: './what-i-can.component.css',
+  styleUrls: [
+    './what-i-can.component.css',
+    './what-i-can-details.component.css',
+  ],
 })
 export class WhatICanBuildComponent implements AfterViewInit, OnDestroy {
   private readonly sanitizer = inject(DomSanitizer);

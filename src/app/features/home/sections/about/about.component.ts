@@ -16,13 +16,14 @@ import { TextPlugin } from 'gsap/TextPlugin';
 import { ContentService } from '../../../../core/services/content.service';
 import { Skill } from '../../../../core/models/skill.model';
 import { AnimatedBackgroundComponent } from '../../../../shared/animated-background/animated-background.component';
+import { AppIconComponent } from '../../../../shared/icons';
 
 gsap.registerPlugin(TextPlugin);
 
 @Component({
   selector: 'app-about',
   standalone: true,
-  imports: [RouterLink, AnimatedBackgroundComponent],
+  imports: [RouterLink, AnimatedBackgroundComponent, AppIconComponent],
   templateUrl: './about.component.html',
 })
 export class AboutComponent implements AfterViewInit, OnDestroy {

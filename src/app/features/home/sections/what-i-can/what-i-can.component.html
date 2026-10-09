@@ -132,9 +132,7 @@
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M16 18l6-6-6-6M8 6l-6 6 6 6" />
-                  </svg>
+                  <app-icon name="chevronsHorizontal" [size]="14" [strokeWidth]="1.8"></app-icon>
                   Source Code
                   <span aria-hidden="true">↗</span>
                 </a>
@@ -362,9 +360,7 @@
                   <img [src]="videoThumb" alt="" loading="lazy" decoding="async" />
 
                   <span class="video-play">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M8 5v14l11-7z" />
-                    </svg>
+                    <app-icon name="play" [size]="26"></app-icon>
                   </span>
                 </button>
               }
@@ -398,24 +394,15 @@
                 >
                   @switch (device) {
                     @case ('mobile') {
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <rect x="7" y="2" width="10" height="20" rx="2" />
-                        <path d="M11 18h2" />
-                      </svg>
+                      <app-icon name="mobile" [size]="15" [strokeWidth]="1.8"></app-icon>
                     }
 
                     @case ('tablet') {
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <rect x="4" y="2" width="16" height="20" rx="2" />
-                        <path d="M11 18h2" />
-                      </svg>
+                      <app-icon name="tablet" [size]="15" [strokeWidth]="1.8"></app-icon>
                     }
 
                     @case ('desktop') {
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <rect x="2" y="4" width="20" height="14" rx="2" />
-                        <path d="M8 21h8M12 18v3" />
-                      </svg>
+                      <app-icon name="desktop" [size]="15" [strokeWidth]="1.8"></app-icon>
                     }
                   }
 

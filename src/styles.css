@@ -3,6 +3,36 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --color-bg-base: 0 0 0;
+  --color-bg-raised: 15 15 15;
+  --color-bg-raised-2: 26 26 26;
+  --color-border-subtle: 42 42 42;
+  --color-text-primary: 245 245 240;
+  --color-text-secondary: 138 138 133;
+  --color-text-tertiary: 90 90 86;
+  --color-brand: 59 130 246;
+  --color-brand-strong: 37 99 235;
+  --color-brand-deep: 29 78 216;
+  --color-brand-light: 96 165 250;
+  --color-surface-code: 30 30 30;
+  --color-surface-warm: 237 233 227;
+  --color-surface-inset: 9 9 10;
+  --color-surface-nav: 5 5 6;
+  --color-ink: 26 26 26;
+  --color-whatsapp: 37 211 102;
+  --color-wine: 122 18 48;
+  --color-syntax-red: 255 95 86;
+  --color-syntax-yellow: 255 189 46;
+  --color-syntax-green: 39 201 63;
+  --color-syntax-comment: 106 153 85;
+  --color-syntax-keyword: 86 156 214;
+  --color-syntax-property: 156 220 254;
+  --color-syntax-string: 206 145 120;
+  --color-syntax-line: 90 90 86;
+  --color-syntax-cursor: 212 212 212;
+}
+
 body {
   @apply bg-bg-base text-text-primary;
 }

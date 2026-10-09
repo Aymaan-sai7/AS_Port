@@ -9,7 +9,7 @@
     class="flex items-center gap-1
            rounded-full
            border border-blue-400/10
-           bg-[#050506]/75 p-1.5
+           bg-surface-nav/75 p-1.5
            shadow-[0_10px_40px_rgba(0,0,0,0.35)]
            backdrop-blur-xl"
   >
@@ -70,7 +70,7 @@
       class="hidden h-9 w-9 shrink-0 items-center justify-center
              rounded-full border border-blue-400/10 text-zinc-400
              transition-all duration-300
-             hover:scale-105 hover:border-[#25D366]/30 hover:bg-[#25D366]/[0.06] hover:text-[#25D366]
+             hover:scale-105 hover:border-whatsapp/30 hover:bg-whatsapp/[0.06] hover:text-whatsapp
              md:flex"
     >
       <app-icon name="whatsapp" [size]="16"></app-icon>
@@ -127,7 +127,7 @@
     <div
       id="mobile-menu"
       class="absolute inset-x-3 top-full mt-2 overflow-hidden rounded-3xl
-             border border-blue-400/10 bg-[#050506]/90 p-2
+             border border-blue-400/10 bg-surface-nav/90 p-2
              shadow-[0_20px_50px_rgba(0,0,0,0.5)] backdrop-blur-xl
              sm:inset-x-4 md:hidden"
     >
@@ -157,7 +157,7 @@
             rel="noopener noreferrer"
             (click)="closeMenu()"
             class="flex h-11 items-center rounded-2xl px-4 text-sm text-zinc-300
-                   transition-colors duration-300 hover:bg-[#25D366]/[0.08] hover:text-[#25D366]"
+                   transition-colors duration-300 hover:bg-whatsapp/[0.08] hover:text-whatsapp"
           >
             WhatsApp
           </a>

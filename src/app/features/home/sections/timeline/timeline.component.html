@@ -6,20 +6,20 @@
   <!-- Heading -->
   <div class="relative z-10 text-center mb-16 md:mb-20" #heading>
     <div class="flex items-center justify-center gap-3 mb-4">
-      <span class="w-8 h-px bg-[#1D4ED8]"></span>
+      <span class="w-8 h-px bg-brand-deep"></span>
 
-      <span class="font-oswald text-[10px] sm:text-xs uppercase tracking-[0.28em] text-[#EDE9E3]/40">
+      <span class="font-oswald text-[10px] sm:text-xs uppercase tracking-[0.28em] text-surface-warm/40">
         The path so far
       </span>
 
-      <span class="w-8 h-px bg-[#1D4ED8]"></span>
+      <span class="w-8 h-px bg-brand-deep"></span>
     </div>
 
-    <h2 class="font-display font-bold text-4xl md:text-5xl lg:text-6xl text-[#EDE9E3] tracking-tight">
+    <h2 class="font-display font-bold text-4xl md:text-5xl lg:text-6xl text-surface-warm tracking-tight">
       My Journey
     </h2>
 
-    <p class="mt-4 max-w-xl mx-auto text-sm md:text-[15px] leading-relaxed text-[#EDE9E3]/45">
+    <p class="mt-4 max-w-xl mx-auto text-sm md:text-[15px] leading-relaxed text-surface-warm/45">
       From learning the fundamentals to building real-world applications and
       moving toward Full-Stack .NET development.
     </p>
@@ -28,45 +28,45 @@
   <!-- Timeline -->
   <div class="relative z-10">
     <!-- Main connector -->
-    <div class="absolute left-[19px] md:left-[31px] top-0 bottom-0 w-px bg-[#EDE9E3]/10">
-      <div class="absolute left-0 top-0 w-full h-full origin-top bg-gradient-to-b from-[#1D4ED8] via-[#3B82F6] to-[#1D4ED8]" #connectorLine style="transform: scaleY(0)"></div>
+    <div class="absolute left-[19px] md:left-[31px] top-0 bottom-0 w-px bg-surface-warm/10">
+      <div class="absolute left-0 top-0 w-full h-full origin-top bg-gradient-to-b from-brand-deep via-brand to-brand-deep" #connectorLine style="transform: scaleY(0)"></div>
 
-      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-[#1D4ED8] shadow-[0_0_16px_rgba(29,78,216,0.8)]"></div>
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-brand-deep shadow-[0_0_16px_rgba(29,78,216,0.8)]"></div>
 
-      <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full border border-[#1D4ED8]/60 bg-[#0a0a0b]"></div>
+      <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full border border-brand-deep/60 bg-[#0a0a0b]"></div>
     </div>
 
     <div class="flex flex-col gap-7 md:gap-9">
       @for (item of items; track item.id; let i = $index) {
         <article class="group relative pl-12 md:pl-20" #card [attr.data-index]="i">
           <!-- Timeline node -->
-          <span class="absolute left-[12px] md:left-[24px] top-9 z-30 flex items-center justify-center w-[15px] h-[15px] rounded-full border border-[#EDE9E3]/20 bg-[#09090a] transition-colors duration-300" #node>
-            <span class="w-1.5 h-1.5 rounded-full bg-[#EDE9E3]/20 transition-all duration-300"></span>
+          <span class="absolute left-[12px] md:left-[24px] top-9 z-30 flex items-center justify-center w-[15px] h-[15px] rounded-full border border-surface-warm/20 bg-surface-inset transition-colors duration-300" #node>
+            <span class="w-1.5 h-1.5 rounded-full bg-surface-warm/20 transition-all duration-300"></span>
           </span>
 
           <!-- Card -->
-          <div class="journey-card relative overflow-hidden rounded-2xl border border-black/[0.06] bg-[#EDE9E3] text-[#1a1a1a] shadow-[0_12px_40px_rgba(0,0,0,0.18)] transition-shadow duration-500 group-hover:shadow-[0_28px_70px_rgba(0,0,0,0.38)]">
+          <div class="journey-card relative overflow-hidden rounded-2xl border border-black/[0.06] bg-surface-warm text-ink shadow-[0_12px_40px_rgba(0,0,0,0.18)] transition-shadow duration-500 group-hover:shadow-[0_28px_70px_rgba(0,0,0,0.38)]">
             <!-- Background number -->
             <span class="absolute -right-4 -bottom-10 z-0 font-display font-bold leading-none text-black/[0.045] select-none pointer-events-none" style="font-size: clamp(10rem, 25vw, 18rem);">
               {{ formatStep(i) }}
             </span>
 
             <!-- Accent line -->
-            <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#1D4ED8]/60 to-transparent opacity-50"></div>
+            <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-deep/60 to-transparent opacity-50"></div>
 
             <!-- Hover glow -->
-            <div class="card-glow absolute -top-24 -right-24 w-52 h-52 rounded-full bg-[#1D4ED8]/10 blur-[55px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+            <div class="card-glow absolute -top-24 -right-24 w-52 h-52 rounded-full bg-brand-deep/10 blur-[55px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
 
             <!-- Step badge -->
             <div class="absolute top-5 right-5 z-20 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-400 pointer-events-none">
-              <span class="inline-flex items-center gap-2 rounded-full bg-[#1D4ED8] px-3 py-1.5 text-[9px] uppercase tracking-[0.16em] text-[#EDE9E3] font-oswald shadow-[0_0_22px_rgba(29,78,216,0.35)]">
-                <span class="w-1 h-1 rounded-full bg-[#EDE9E3]"></span>
+              <span class="inline-flex items-center gap-2 rounded-full bg-brand-deep px-3 py-1.5 text-[9px] uppercase tracking-[0.16em] text-surface-warm font-oswald shadow-[0_0_22px_rgba(29,78,216,0.35)]">
+                <span class="w-1 h-1 rounded-full bg-surface-warm"></span>
                 Step {{ formatStep(i) }}
               </span>
             </div>
 
             <!-- Blue wipe transition -->
-            <div class="absolute inset-0 z-40 bg-[#1D4ED8] pointer-events-none" #wipeOverlay style="transform: scaleY(0); transform-origin: top"></div>
+            <div class="absolute inset-0 z-40 bg-brand-deep pointer-events-none" #wipeOverlay style="transform: scaleY(0); transform-origin: top"></div>
 
             <!-- Click layer -->
             <button class="absolute inset-0 z-30 w-full h-full cursor-pointer" type="button" (click)="toggleCard(i)" [attr.aria-label]="
@@ -118,7 +118,7 @@
                 </div>
 
                 <!-- Arrow -->
-                <span class="flex shrink-0 h-8 w-8 items-center justify-center rounded-full border border-black/10 text-black/35 transition-all duration-400 group-hover:border-[#1D4ED8]/30 group-hover:text-[#1D4ED8] group-hover:translate-x-1" data-arrow>
+                <span class="flex shrink-0 h-8 w-8 items-center justify-center rounded-full border border-black/10 text-black/35 transition-all duration-400 group-hover:border-brand-deep/30 group-hover:text-brand-deep group-hover:translate-x-1" data-arrow>
                   <app-icon name="arrowRight" [size]="15" [strokeWidth]="1.8"></app-icon>
                 </span>
               </div>
@@ -134,7 +134,7 @@
                       <span class="flex h-full w-full items-center justify-center font-display font-bold text-3xl text-black/45" aria-hidden="true">{{ item.name.charAt(0) }}</span>
                     }
 
-                    <div class="absolute inset-0 bg-gradient-to-tr from-[#1D4ED8]/10 to-transparent"></div>
+                    <div class="absolute inset-0 bg-gradient-to-tr from-brand-deep/10 to-transparent"></div>
                   </div>
 
                   <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-black/35 mb-2">
@@ -169,14 +169,14 @@
 
                     <span class="flex-1 h-px bg-black/[0.07]"></span>
 
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#1D4ED8]"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-deep"></span>
                   </div>
 
                   <ul class="flex flex-col gap-3">
                     @for (point of item.highlights; track point) {
                       <li class="flex items-start gap-3 text-sm text-black/70 leading-relaxed" data-reveal>
-                        <span class="flex items-center justify-center shrink-0 mt-0.5 w-5 h-5 rounded-full bg-[#1D4ED8]/10">
-                          <app-icon class="text-[#1D4ED8]" name="check" [size]="11" [strokeWidth]="3"></app-icon>
+                        <span class="flex items-center justify-center shrink-0 mt-0.5 w-5 h-5 rounded-full bg-brand-deep/10">
+                          <app-icon class="text-brand-deep" name="check" [size]="11" [strokeWidth]="3"></app-icon>
                         </span>
 
                         <span>{{ point }}</span>
@@ -201,19 +201,18 @@
 
       <!-- NOW -->
       <article class="relative pl-12 md:pl-20 pt-2" #nowCard>
-        <span class="absolute left-[12px] md:left-[24px] top-9 z-30 flex items-center justify-center w-[15px] h-[15px] rounded-full border border-[#1D4ED8] bg-[#09090a] shadow-[0_0_24px_rgba(29,78,216,0.55)]">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#1D4ED8] animate-pulse"></span>
+        <span class="absolute left-[12px] md:left-[24px] top-9 z-30 flex items-center justify-center w-[15px] h-[15px] rounded-full border border-brand-deep bg-surface-inset shadow-[0_0_24px_rgba(29,78,216,0.55)]">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand-deep animate-pulse"></span>
         </span>
 
-        <div class="relative overflow-hidden rounded-2xl border border-[#1D4ED8]/30 bg-[#EDE9E3] text-[#1a1a1a] shadow-[0_20px_60px_rgba(0,0,0,0.22)]">
-          <div class="absolute inset-0 bg-gradient-to-br from-[#1D4ED8]/[0.08] via-transparent to-transparent pointer-events-none"></div>
-
-          <div class="absolute -right-20 -top-20 w-64 h-64 rounded-full bg-[#1D4ED8]/10 blur-[70px] pointer-events-none"></div>
+        <div class="relative overflow-hidden rounded-2xl border border-brand-deep/30 bg-surface-warm text-ink shadow-[0_20px_60px_rgba(0,0,0,0.22)]">
+          <div class="absolute inset-0 bg-gradient-to-br from-brand-deep/[0.08] via-transparent to-transparent pointer-events-none"></div>
+          <div class="absolute -right-20 -top-20 w-64 h-64 rounded-full bg-brand-deep/10 blur-[70px] pointer-events-none"></div>
 
           <div class="relative z-10 flex flex-col md:flex-row md:items-center gap-6 md:gap-10 p-7 md:p-9">
             <div class="shrink-0">
-              <span class="inline-flex items-center gap-2 rounded-full bg-[#1D4ED8] px-3 py-1.5 text-[9px] uppercase tracking-[0.2em] text-[#EDE9E3] font-oswald shadow-[0_0_22px_rgba(29,78,216,0.3)]">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#EDE9E3] animate-pulse"></span>
+              <span class="inline-flex items-center gap-2 rounded-full bg-brand-deep px-3 py-1.5 text-[9px] uppercase tracking-[0.2em] text-surface-warm font-oswald shadow-[0_0_22px_rgba(29,78,216,0.3)]">
+                <span class="w-1.5 h-1.5 rounded-full bg-surface-warm animate-pulse"></span>
                 NOW
               </span>
             </div>
@@ -240,7 +239,7 @@
 
               <span class="text-black/25">→</span>
 
-              <span class="px-3 py-1.5 rounded-full bg-[#1D4ED8]/10 text-[#1D4ED8] text-[10px] font-mono">
+              <span class="px-3 py-1.5 rounded-full bg-brand-deep/10 text-brand-deep text-[10px] font-mono">
                 C# / .NET
               </span>
             </div>

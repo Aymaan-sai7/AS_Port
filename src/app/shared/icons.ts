@@ -92,6 +92,15 @@ const ICON_DEFINITIONS = {
   arrowUp: {
     content: '<path d="M12 19V5" /><path d="m5 12 7-7 7 7" />',
   },
+  download: {
+    content:
+      '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" />',
+  },
+  play: {
+    fill: 'currentColor',
+    stroke: 'none',
+    content: '<path d="M8 5v14l11-7z" />',
+  },
   mobile: {
     content: '<rect x="7" y="2" width="10" height="20" rx="2" /><path d="M11 18h2" />',
   },
