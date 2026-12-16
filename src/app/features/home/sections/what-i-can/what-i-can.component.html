@@ -145,15 +145,18 @@
 
         <!-- Tabs -->
         <nav class="case-tabs" role="tablist" aria-label="Project details">
-          @for (tab of detailTabs; track tab.id) {
+          @for (tab of detailTabs; track tab.id; let i = $index) {
             <button
               type="button"
               role="tab"
               class="case-tab"
-              [class.active]="activeDetailTab === tab.id"
-              [attr.aria-selected]="activeDetailTab === tab.id"
-              [attr.tabindex]="activeDetailTab === tab.id ? 0 : -1"
-              (click)="selectDetailTab(tab.id)"
+            [id]="'case-tab-' + tab.id"
+            [class.active]="activeDetailTab === tab.id"
+            [attr.aria-selected]="activeDetailTab === tab.id"
+            [attr.aria-controls]="'case-panel-' + tab.id"
+            [attr.tabindex]="activeDetailTab === tab.id ? 0 : -1"
+            (click)="selectDetailTab(tab.id)"
+            (keydown)="onDetailTabKeydown($event, i)"
             >
               {{ tab.label }}
             </button>
@@ -163,7 +166,7 @@
 
         <!-- BUILD -->
         @if (activeDetailTab === 'implementation') {
-          <section class="case-content" role="tabpanel">
+          <section id="case-panel-implementation" class="case-content" role="tabpanel" aria-labelledby="case-tab-implementation">
 
             <div class="content-heading">
               <span>{{ sectionNumber('implementation') }}</span>
@@ -248,7 +251,7 @@
 
         <!-- CHALLENGES -->
         @if (activeDetailTab === 'challenges') {
-          <section class="case-content" role="tabpanel">
+          <section id="case-panel-challenges" class="case-content" role="tabpanel" aria-labelledby="case-tab-challenges">
 
             <div class="content-heading">
               <span>{{ sectionNumber('challenges') }}</span>
@@ -326,7 +329,7 @@
 
         <!-- DEMO -->
         @if (activeDetailTab === 'demo' && videoId) {
-          <section class="case-content" role="tabpanel">
+          <section id="case-panel-demo" class="case-content" role="tabpanel" aria-labelledby="case-tab-demo">
 
             <div class="content-heading">
               <span>{{ sectionNumber('demo') }}</span>
@@ -372,7 +375,7 @@
 
         <!-- RESPONSIVE -->
         @if (activeDetailTab === 'responsive') {
-          <section class="case-content" role="tabpanel">
+          <section id="case-panel-responsive" class="case-content" role="tabpanel" aria-labelledby="case-tab-responsive">
 
             <div class="content-heading">
               <span>{{ sectionNumber('responsive') }}</span>
@@ -458,7 +461,7 @@
 
         <!-- QUESTIONS -->
         @if (activeDetailTab === 'questions') {
-          <section class="case-content" role="tabpanel">
+          <section id="case-panel-questions" class="case-content" role="tabpanel" aria-labelledby="case-tab-questions">
 
             <div class="content-heading">
               <span>{{ sectionNumber('questions') }}</span>

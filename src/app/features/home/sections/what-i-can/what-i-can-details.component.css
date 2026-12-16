@@ -1,16 +1,16 @@
-app-what-i-can-build .challenge-chip:hover {
+.challenge-chip:hover {
   color: #dbeafe;
   border-color: rgba(59, 130, 246, 0.22);
   transform: translateX(3px);
 }
 
-app-what-i-can-build .challenge-chip.active {
+.challenge-chip.active {
   color: #60a5fa;
   background: rgba(37, 99, 235, 0.055);
   border-color: rgba(59, 130, 246, 0.32);
 }
 
-app-what-i-can-build .challenge-content {
+.challenge-content {
   min-width: 0;
   padding: 22px;
   background: linear-gradient(
@@ -22,7 +22,7 @@ app-what-i-can-build .challenge-content {
   border-radius: 10px;
 }
 
-app-what-i-can-build .challenge-content-top {
+.challenge-content-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -30,20 +30,20 @@ app-what-i-can-build .challenge-content-top {
   margin-bottom: 13px;
 }
 
-app-what-i-can-build .challenge-content-label {
+.challenge-content-label {
   color: rgba(96, 165, 250, 0.58);
   font-family: 'Oswald', sans-serif;
   font-size: 9px;
   letter-spacing: 0.16em;
 }
 
-app-what-i-can-build .challenge-content-number {
+.challenge-content-number {
   color: rgba(96, 165, 250, 0.25);
   font-family: 'Oswald', sans-serif;
   font-size: 12px;
 }
 
-app-what-i-can-build .challenge-content h5 {
+.challenge-content h5 {
   margin: 0 0 22px;
   color: #f1f5f9;
   font-family: 'Oswald', sans-serif;
@@ -52,12 +52,12 @@ app-what-i-can-build .challenge-content h5 {
   line-height: 1;
 }
 
-app-what-i-can-build .challenge-block {
+.challenge-block {
   padding: 15px 0;
   border-top: 1px solid rgba(148, 163, 184, 0.08);
 }
 
-app-what-i-can-build .challenge-block > span {
+.challenge-block > span {
   display: block;
   margin-bottom: 7px;
   color: rgba(96, 165, 250, 0.48);
@@ -66,7 +66,7 @@ app-what-i-can-build .challenge-block > span {
   letter-spacing: 0.14em;
 }
 
-app-what-i-can-build .challenge-block p {
+.challenge-block p {
   margin: 0;
   color: rgba(226, 232, 240, 0.62);
   font-family: 'Inter', sans-serif;
@@ -74,7 +74,7 @@ app-what-i-can-build .challenge-block p {
   line-height: 1.8;
 }
 
-app-what-i-can-build .challenge-technologies {
+.challenge-technologies {
   display: flex;
   flex-direction: column;
   gap: 9px;
@@ -83,20 +83,20 @@ app-what-i-can-build .challenge-technologies {
   border-top: 1px solid rgba(148, 163, 184, 0.08);
 }
 
-app-what-i-can-build .challenge-technologies > span {
+.challenge-technologies > span {
   color: rgba(96, 165, 250, 0.45);
   font-family: 'Oswald', sans-serif;
   font-size: 9px;
   letter-spacing: 0.14em;
 }
 
-app-what-i-can-build .challenge-technologies > div {
+.challenge-technologies > div {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
 
-app-what-i-can-build .challenge-technologies > div span {
+.challenge-technologies > div span {
   padding: 5px 8px;
   color: rgba(147, 197, 253, 0.72);
   background: rgba(37, 99, 235, 0.045);
@@ -108,7 +108,7 @@ app-what-i-can-build .challenge-technologies > div span {
 
 /* Video */
 
-app-what-i-can-build .video-stage {
+.video-stage {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -119,7 +119,7 @@ app-what-i-can-build .video-stage {
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.3);
 }
 
-app-what-i-can-build .video-frame {
+.video-frame {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -127,7 +127,7 @@ app-what-i-can-build .video-frame {
   border: 0;
 }
 
-app-what-i-can-build .video-poster {
+.video-poster {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -138,7 +138,7 @@ app-what-i-can-build .video-poster {
   cursor: pointer;
 }
 
-app-what-i-can-build .video-poster img {
+.video-poster img {
   display: block;
   width: 100%;
   height: 100%;
@@ -149,12 +149,12 @@ app-what-i-can-build .video-poster img {
     transform 0.6s ease;
 }
 
-app-what-i-can-build .video-poster:hover img {
+.video-poster:hover img {
   opacity: 0.95;
   transform: scale(1.03);
 }
 
-app-what-i-can-build .video-play {
+.video-play {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -171,29 +171,29 @@ app-what-i-can-build .video-play {
   color: #fff;
 }
 
-app-what-i-can-build .video-play app-icon {
+.video-play app-icon {
   margin-left: 3px;
 }
 
-app-what-i-can-build .video-poster:hover .video-play {
+.video-poster:hover .video-play {
   transform: translate(-50%, -50%) scale(1.08);
 }
 
-app-what-i-can-build .video-poster:focus-visible {
+.video-poster:focus-visible {
   outline: 2px solid #60a5fa;
   outline-offset: -2px;
 }
 
 /* Responsive preview */
 
-app-what-i-can-build .device-switcher {
+.device-switcher {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
   margin-bottom: 18px;
 }
 
-app-what-i-can-build .device-button {
+.device-button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -213,13 +213,13 @@ app-what-i-can-build .device-button {
     background 0.25s ease;
 }
 
-app-what-i-can-build .device-button:hover, app-what-i-can-build .device-button.active {
+.device-button:hover, .device-button.active {
   color: #60a5fa;
   background: rgba(37, 99, 235, 0.05);
   border-color: rgba(59, 130, 246, 0.3);
 }
 
-app-what-i-can-build .responsive-stage {
+.responsive-stage {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -237,7 +237,7 @@ app-what-i-can-build .responsive-stage {
   overflow: hidden;
 }
 
-app-what-i-can-build .responsive-frame {
+.responsive-frame {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -248,7 +248,7 @@ app-what-i-can-build .responsive-frame {
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.3);
 }
 
-app-what-i-can-build .responsive-image {
+.responsive-image {
   display: block;
   width: auto;
   max-width: 100%;
@@ -259,19 +259,19 @@ app-what-i-can-build .responsive-image {
   border-radius: 7px;
 }
 
-app-what-i-can-build .responsive-frame.mobile .responsive-image {
+.responsive-frame.mobile .responsive-image {
   width: min(220px, 100%);
 }
 
-app-what-i-can-build .responsive-frame.tablet .responsive-image {
+.responsive-frame.tablet .responsive-image {
   width: min(500px, 100%);
 }
 
-app-what-i-can-build .responsive-frame.desktop .responsive-image {
+.responsive-frame.desktop .responsive-image {
   width: 100%;
 }
 
-app-what-i-can-build .empty-proof {
+.empty-proof {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -279,14 +279,14 @@ app-what-i-can-build .empty-proof {
   text-align: center;
 }
 
-app-what-i-can-build .empty-proof span {
+.empty-proof span {
   color: rgba(96, 165, 250, 0.48);
   font-family: 'Oswald', sans-serif;
   font-size: 10px;
   letter-spacing: 0.16em;
 }
 
-app-what-i-can-build .empty-proof p {
+.empty-proof p {
   margin: 8px 0 0;
   color: rgba(148, 163, 184, 0.38);
   font-family: 'Inter', sans-serif;
@@ -295,14 +295,14 @@ app-what-i-can-build .empty-proof p {
 
 /* Screenshot switcher */
 
-app-what-i-can-build .shot-thumbs {
+.shot-thumbs {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
   margin-top: 14px;
 }
 
-app-what-i-can-build .shot-thumb {
+.shot-thumb {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -322,11 +322,11 @@ app-what-i-can-build .shot-thumb {
     background 0.25s ease;
 }
 
-app-what-i-can-build .shot-thumb span {
+.shot-thumb span {
   color: rgba(96, 165, 250, 0.45);
 }
 
-app-what-i-can-build .shot-thumb:hover, app-what-i-can-build .shot-thumb.active {
+.shot-thumb:hover, .shot-thumb.active {
   color: #60a5fa;
   background: rgba(37, 99, 235, 0.05);
   border-color: rgba(59, 130, 246, 0.3);
@@ -334,15 +334,15 @@ app-what-i-can-build .shot-thumb:hover, app-what-i-can-build .shot-thumb.active 
 
 /* Questions */
 
-app-what-i-can-build .qa-list {
+.qa-list {
   border-top: 1px solid rgba(148, 163, 184, 0.08);
 }
 
-app-what-i-can-build .qa-item {
+.qa-item {
   border-bottom: 1px solid rgba(148, 163, 184, 0.08);
 }
 
-app-what-i-can-build .qa-question {
+.qa-question {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -361,11 +361,11 @@ app-what-i-can-build .qa-question {
   transition: color 0.25s ease;
 }
 
-app-what-i-can-build .qa-question:hover, app-what-i-can-build .qa-question.active {
+.qa-question:hover, .qa-question.active {
   color: #f1f5f9;
 }
 
-app-what-i-can-build .qa-icon {
+.qa-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -383,13 +383,13 @@ app-what-i-can-build .qa-icon {
     border-color 0.25s ease;
 }
 
-app-what-i-can-build .qa-icon.open {
+.qa-icon.open {
   color: #60a5fa;
   border-color: rgba(59, 130, 246, 0.35);
   transform: rotate(45deg);
 }
 
-app-what-i-can-build .qa-answer {
+.qa-answer {
   max-width: 900px;
   padding: 0 50px 20px 0;
   color: rgba(148, 163, 184, 0.62);
@@ -414,16 +414,16 @@ app-what-i-can-build .qa-answer {
 /* Tablet */
 
 @media (max-width: 1050px) {
-  app-what-i-can-build .what-build-section {
+  .what-build-section {
     padding-inline: 20px;
   }
 
-  app-what-i-can-build .build-layout {
+  .build-layout {
     grid-template-columns: 200px minmax(0, 1fr);
     gap: 28px;
   }
 
-  app-what-i-can-build .implementation-item {
+  .implementation-item {
     grid-template-columns: 30px minmax(180px, 0.7fr) minmax(220px, 1fr);
     gap: 17px;
   }
@@ -432,35 +432,35 @@ app-what-i-can-build .qa-answer {
 /* Smaller tablet */
 
 @media (max-width: 900px) {
-  app-what-i-can-build .what-build-section {
+  .what-build-section {
     padding-top: 80px;
     padding-bottom: 90px;
   }
 
-  app-what-i-can-build .build-layout {
+  .build-layout {
     display: flex;
     flex-direction: column;
     gap: 28px;
   }
 
-  app-what-i-can-build .project-list {
+  .project-list {
     position: static;
     width: 100%;
   }
 
-  app-what-i-can-build .project-list-items {
+  .project-list-items {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
 
-  app-what-i-can-build .project-tab {
+  .project-tab {
     border: 1px solid rgba(148, 163, 184, 0.09);
     border-radius: 7px;
     padding: 15px 12px;
   }
 
-  app-what-i-can-build .project-tab::before {
+  .project-tab::before {
     top: auto;
     right: 12px;
     bottom: -1px;
@@ -469,19 +469,19 @@ app-what-i-can-build .qa-answer {
     height: 2px;
   }
 
-  app-what-i-can-build .project-tab-arrow {
+  .project-tab-arrow {
     display: none;
   }
 
-  app-what-i-can-build .case-panel {
+  .case-panel {
     width: 100%;
   }
 
-  app-what-i-can-build .implementation-item {
+  .implementation-item {
     grid-template-columns: 30px minmax(0, 1fr);
   }
 
-  app-what-i-can-build .implementation-proof {
+  .implementation-proof {
     grid-column: 2;
     width: 100%;
   }
@@ -490,24 +490,24 @@ app-what-i-can-build .qa-answer {
 /* Mobile */
 
 @media (max-width: 640px) {
-  app-what-i-can-build .what-build-section {
+  .what-build-section {
     padding: 70px 14px 80px;
   }
 
-  app-what-i-can-build .section-header {
+  .section-header {
     margin-bottom: 38px;
   }
 
-  app-what-i-can-build .section-title {
+  .section-title {
     font-size: 2.65rem;
   }
 
-  app-what-i-can-build .section-description {
+  .section-description {
     font-size: 13px;
     line-height: 1.75;
   }
 
-  app-what-i-can-build .project-list-items {
+  .project-list-items {
     display: flex;
     flex-direction: row;
     gap: 8px;
@@ -516,165 +516,165 @@ app-what-i-can-build .qa-answer {
     scrollbar-width: none;
   }
 
-  app-what-i-can-build .project-list-items::-webkit-scrollbar {
+  .project-list-items::-webkit-scrollbar {
     display: none;
   }
 
-  app-what-i-can-build .project-tab {
+  .project-tab {
     flex: 0 0 min(240px, 82vw);
   }
 
-  app-what-i-can-build .project-tab-name {
+  .project-tab-name {
     font-size: 17px;
   }
 
-  app-what-i-can-build .case-header {
+  .case-header {
     padding: 22px 18px;
   }
 
-  app-what-i-can-build .case-header-top {
+  .case-header-top {
     align-items: flex-start;
     flex-direction: column;
     gap: 10px;
   }
 
-  app-what-i-can-build .case-meta {
+  .case-meta {
     justify-content: flex-start;
     text-align: left;
     font-size: 10px;
   }
 
-  app-what-i-can-build .case-title {
+  .case-title {
     font-size: clamp(2.45rem, 12vw, 3.6rem);
   }
 
-  app-what-i-can-build .case-tagline {
+  .case-tagline {
     font-size: 12px;
   }
 
-  app-what-i-can-build .case-tech span {
+  .case-tech span {
     font-size: 9px;
   }
 
-  app-what-i-can-build .case-tabs {
+  .case-tabs {
     padding: 0 10px;
   }
 
-  app-what-i-can-build .case-tab {
+  .case-tab {
     padding: 15px 12px;
     font-size: 10px;
   }
 
-  app-what-i-can-build .case-content {
+  .case-content {
     padding: 24px 18px 26px;
   }
 
-  app-what-i-can-build .content-heading {
+  .content-heading {
     grid-template-columns: 28px minmax(0, 1fr);
     gap: 10px;
     margin-bottom: 24px;
   }
 
-  app-what-i-can-build .content-heading h4 {
+  .content-heading h4 {
     font-size: 17px;
   }
 
-  app-what-i-can-build .content-heading p {
+  .content-heading p {
     font-size: 12px;
   }
 
-  app-what-i-can-build .features-grid {
+  .features-grid {
     grid-template-columns: 1fr;
   }
 
-  app-what-i-can-build .info-block p, app-what-i-can-build .features-grid li {
+  .info-block p, .features-grid li {
     font-size: 12px;
   }
 
-  app-what-i-can-build .implementation-item {
+  .implementation-item {
     grid-template-columns: 24px minmax(0, 1fr);
     gap: 10px;
     padding: 22px 0;
   }
 
-  app-what-i-can-build .implementation-copy h5 {
+  .implementation-copy h5 {
     font-size: 17px;
   }
 
-  app-what-i-can-build .implementation-copy p {
+  .implementation-copy p {
     font-size: 12px;
   }
 
-  app-what-i-can-build .implementation-proof {
+  .implementation-proof {
     grid-column: 2;
     margin-top: 4px;
   }
 
-  app-what-i-can-build .challenge-layout {
+  .challenge-layout {
     grid-template-columns: 1fr;
     gap: 14px;
   }
 
-  app-what-i-can-build .challenge-list {
+  .challenge-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
   }
 
-  app-what-i-can-build .challenge-chip {
+  .challenge-chip {
     min-height: 44px;
     padding: 9px;
     font-size: 9px;
   }
 
-  app-what-i-can-build .challenge-content {
+  .challenge-content {
     padding: 17px;
   }
 
-  app-what-i-can-build .challenge-content h5 {
+  .challenge-content h5 {
     font-size: 21px;
   }
 
-  app-what-i-can-build .challenge-block p {
+  .challenge-block p {
     font-size: 12px;
   }
 
-  app-what-i-can-build .video-play {
+  .video-play {
     width: 54px;
     height: 54px;
   }
 
-  app-what-i-can-build .responsive-stage {
+  .responsive-stage {
     min-height: 260px;
     padding: 15px;
   }
 
-  app-what-i-can-build .responsive-frame {
+  .responsive-frame {
     max-height: 430px;
   }
 
-  app-what-i-can-build .responsive-image {
+  .responsive-image {
     max-height: 400px;
   }
 
-  app-what-i-can-build .responsive-frame.mobile .responsive-image {
+  .responsive-frame.mobile .responsive-image {
     width: min(190px, 100%);
   }
 
-  app-what-i-can-build .responsive-frame.tablet .responsive-image {
+  .responsive-frame.tablet .responsive-image {
     width: 100%;
   }
 
-  app-what-i-can-build .responsive-frame.desktop .responsive-image {
+  .responsive-frame.desktop .responsive-image {
     width: 100%;
   }
 
-  app-what-i-can-build .qa-question {
+  .qa-question {
     font-size: 13px;
     padding: 16px 0;
   }
 
-  app-what-i-can-build .qa-answer {
+  .qa-answer {
     padding-right: 35px;
     font-size: 12px;
   }
@@ -683,24 +683,24 @@ app-what-i-can-build .qa-answer {
 /* Very small phones */
 
 @media (max-width: 420px) {
-  app-what-i-can-build .project-tab {
+  .project-tab {
     flex-basis: 225px;
   }
 
-  app-what-i-can-build .challenge-list {
+  .challenge-list {
     grid-template-columns: 1fr;
   }
 
-  app-what-i-can-build .case-tab {
+  .case-tab {
     padding-inline: 10px;
     font-size: 9px;
   }
 
-  app-what-i-can-build .case-content {
+  .case-content {
     padding-inline: 15px;
   }
 
-  app-what-i-can-build .responsive-stage {
+  .responsive-stage {
     min-height: 220px;
     padding: 10px;
   }
@@ -709,11 +709,11 @@ app-what-i-can-build .qa-answer {
 /* Reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
-  app-what-i-can-build .case-content, app-what-i-can-build .qa-answer {
+  .case-content, .qa-answer {
     animation: none;
   }
 
-  app-what-i-can-build .project-tab, app-what-i-can-build .challenge-chip, app-what-i-can-build .case-tab, app-what-i-can-build .device-button, app-what-i-can-build .case-live, app-what-i-can-build .case-repo, app-what-i-can-build .shot-thumb, app-what-i-can-build .video-poster img, app-what-i-can-build .video-play {
+  .project-tab, .challenge-chip, .case-tab, .device-button, .case-live, .case-repo, .shot-thumb, .video-poster img, .video-play {
     transition: none;
   }
 }

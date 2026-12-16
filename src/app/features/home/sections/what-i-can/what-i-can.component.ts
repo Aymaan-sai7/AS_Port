@@ -227,7 +227,8 @@ export class WhatICanBuildComponent implements AfterViewInit, OnDestroy {
         }
       },
       {
-        threshold: 0.12,
+        threshold: 0.01,
+        rootMargin: '100px 0px',
       },
     );
 
@@ -388,6 +389,25 @@ export class WhatICanBuildComponent implements AfterViewInit, OnDestroy {
         ease: 'power2.out',
       },
     );
+  }
+
+  onDetailTabKeydown(event: KeyboardEvent, index: number): void {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') {
+      return;
+    }
+
+    event.preventDefault();
+
+    const offset = event.key === 'ArrowRight' ? 1 : -1;
+    const nextIndex =
+      (index + offset + this.detailTabs.length) % this.detailTabs.length;
+    const nextTab = this.detailTabs[nextIndex];
+
+    this.selectDetailTab(nextTab.id);
+
+    requestAnimationFrame(() => {
+      document.getElementById(`case-tab-${nextTab.id}`)?.focus();
+    });
   }
 
   onProjectEnter(element: HTMLElement): void {

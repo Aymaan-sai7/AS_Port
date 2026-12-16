@@ -4,7 +4,7 @@
   min-width: 0;
 }
 
-app-what-i-can-build .what-build-section {
+.what-build-section {
   position: relative;
   width: 100%;
   min-width: 0;
@@ -13,7 +13,7 @@ app-what-i-can-build .what-build-section {
   overflow: hidden;
 }
 
-app-what-i-can-build .what-build-inner {
+.what-build-inner {
   position: relative;
   z-index: 1;
   width: min(100%, 1280px);
@@ -23,13 +23,13 @@ app-what-i-can-build .what-build-inner {
 
 /* Header */
 
-app-what-i-can-build .section-header {
+.section-header {
   max-width: 760px;
   margin: 0 auto 54px;
   text-align: center;
 }
 
-app-what-i-can-build .section-eyebrow {
+.section-eyebrow {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -37,13 +37,13 @@ app-what-i-can-build .section-eyebrow {
   margin-bottom: 16px;
 }
 
-app-what-i-can-build .section-divider-line {
+.section-divider-line {
   width: 32px;
   height: 1px;
   background: #1d4ed8;
 }
 
-app-what-i-can-build .section-kicker {
+.section-kicker {
   color: rgba(148, 163, 184, 0.52);
   font-family: 'Oswald', sans-serif;
   font-size: 11px;
@@ -51,7 +51,7 @@ app-what-i-can-build .section-kicker {
   letter-spacing: 0.2em;
 }
 
-app-what-i-can-build .section-title {
+.section-title {
   margin: 0;
   color: #f1f5f9;
   font-family: 'Oswald', sans-serif;
@@ -61,7 +61,7 @@ app-what-i-can-build .section-title {
   letter-spacing: -0.035em;
 }
 
-app-what-i-can-build .section-description {
+.section-description {
   max-width: 650px;
   margin: 18px auto 0;
   color: rgba(226, 232, 240, 0.58);
@@ -72,7 +72,7 @@ app-what-i-can-build .section-description {
 
 /* Main layout */
 
-app-what-i-can-build .build-layout {
+.build-layout {
   display: grid;
   grid-template-columns: minmax(220px, 250px) minmax(0, 1fr);
   gap: 42px;
@@ -82,13 +82,13 @@ app-what-i-can-build .build-layout {
 
 /* Project list */
 
-app-what-i-can-build .project-list {
+.project-list {
   position: sticky;
   top: 100px;
   min-width: 0;
 }
 
-app-what-i-can-build .project-list-header {
+.project-list-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -101,17 +101,17 @@ app-what-i-can-build .project-list-header {
   letter-spacing: 0.18em;
 }
 
-app-what-i-can-build .project-list-header span:last-child {
+.project-list-header span:last-child {
   color: rgba(96, 165, 250, 0.5);
 }
 
-app-what-i-can-build .project-list-items {
+.project-list-items {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
 
-app-what-i-can-build .project-tab {
+.project-tab {
   position: relative;
   display: grid;
   grid-template-columns: 32px minmax(0, 1fr) 22px;
@@ -130,7 +130,7 @@ app-what-i-can-build .project-tab {
     background 0.25s ease;
 }
 
-app-what-i-can-build .project-tab::before {
+.project-tab::before {
   content: '';
   position: absolute;
   top: 16px;
@@ -144,22 +144,22 @@ app-what-i-can-build .project-tab::before {
     box-shadow 0.25s ease;
 }
 
-app-what-i-can-build .project-tab:hover {
+.project-tab:hover {
   color: #dbeafe;
   background: linear-gradient(90deg, rgba(37, 99, 235, 0.05), transparent);
 }
 
-app-what-i-can-build .project-tab.active {
+.project-tab.active {
   color: #f8fafc;
   border-color: rgba(96, 165, 250, 0.22);
 }
 
-app-what-i-can-build .project-tab.active::before {
+.project-tab.active::before {
   background: #3b82f6;
   box-shadow: 0 0 16px rgba(59, 130, 246, 0.65);
 }
 
-app-what-i-can-build .project-tab-number {
+.project-tab-number {
   padding-top: 3px;
   color: rgba(96, 165, 250, 0.38);
   font-family: 'Oswald', sans-serif;
@@ -167,17 +167,17 @@ app-what-i-can-build .project-tab-number {
   letter-spacing: 0.08em;
 }
 
-app-what-i-can-build .project-tab.active .project-tab-number {
+.project-tab.active .project-tab-number {
   color: #60a5fa;
 }
 
-app-what-i-can-build .project-tab-content {
+.project-tab-content {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
 
-app-what-i-can-build .project-tab-name {
+.project-tab-name {
   color: inherit;
   font-family: 'Oswald', sans-serif;
   font-size: 18px;
@@ -187,7 +187,7 @@ app-what-i-can-build .project-tab-name {
 }
 
 /* Tagline: clamped to two lines in the sidebar */
-app-what-i-can-build .project-tab-tagline {
+.project-tab-tagline {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -201,7 +201,7 @@ app-what-i-can-build .project-tab-tagline {
   text-overflow: ellipsis;
 }
 
-app-what-i-can-build .project-tab-tech {
+.project-tab-tech {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -214,12 +214,12 @@ app-what-i-can-build .project-tab-tech {
   text-transform: uppercase;
 }
 
-app-what-i-can-build .project-tab-tech i {
+.project-tab-tech i {
   color: rgba(59, 130, 246, 0.45);
   font-style: normal;
 }
 
-app-what-i-can-build .project-tab-arrow {
+.project-tab-arrow {
   align-self: center;
   color: rgba(96, 165, 250, 0.22);
   font-size: 17px;
@@ -228,17 +228,17 @@ app-what-i-can-build .project-tab-arrow {
     transform 0.25s ease;
 }
 
-app-what-i-can-build .project-tab:hover .project-tab-arrow, app-what-i-can-build .project-tab.active .project-tab-arrow {
+.project-tab:hover .project-tab-arrow, .project-tab.active .project-tab-arrow {
   color: #60a5fa;
 }
 
-app-what-i-can-build .project-tab.active .project-tab-arrow {
+.project-tab.active .project-tab-arrow {
   transform: translate(3px, -3px);
 }
 
 /* Case panel */
 
-app-what-i-can-build .case-panel {
+.case-panel {
   min-width: 0;
   background: linear-gradient(
     145deg,
@@ -254,13 +254,13 @@ app-what-i-can-build .case-panel {
 
 /* Case header */
 
-app-what-i-can-build .case-header {
+.case-header {
   padding: 30px 32px 28px;
   min-width: 0;
   border-bottom: 1px solid rgba(148, 163, 184, 0.08);
 }
 
-app-what-i-can-build .case-header-top {
+.case-header-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -268,7 +268,7 @@ app-what-i-can-build .case-header-top {
   margin-bottom: 20px;
 }
 
-app-what-i-can-build .case-number {
+.case-number {
   display: flex;
   align-items: center;
   gap: 7px;
@@ -278,11 +278,11 @@ app-what-i-can-build .case-number {
   letter-spacing: 0.12em;
 }
 
-app-what-i-can-build .case-number span {
+.case-number span {
   color: rgba(148, 163, 184, 0.25);
 }
 
-app-what-i-can-build .case-meta {
+.case-meta {
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -296,15 +296,15 @@ app-what-i-can-build .case-meta {
   text-align: right;
 }
 
-app-what-i-can-build .case-role {
+.case-role {
   color: #60a5fa;
 }
 
-app-what-i-can-build .case-meta-separator {
+.case-meta-separator {
   color: rgba(148, 163, 184, 0.2);
 }
 
-app-what-i-can-build .case-title {
+.case-title {
   margin: 0;
   color: #f8fafc;
   font-family: 'Oswald', sans-serif;
@@ -314,7 +314,7 @@ app-what-i-can-build .case-title {
   letter-spacing: -0.035em;
 }
 
-app-what-i-can-build .case-tagline {
+.case-tagline {
   max-width: 720px;
   margin: 14px 0 0;
   color: rgba(226, 232, 240, 0.58);
@@ -323,14 +323,14 @@ app-what-i-can-build .case-tagline {
   line-height: 1.75;
 }
 
-app-what-i-can-build .case-tech {
+.case-tech {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
   margin-top: 21px;
 }
 
-app-what-i-can-build .case-tech span {
+.case-tech span {
   padding: 6px 10px;
   color: rgba(147, 197, 253, 0.85);
   background: rgba(37, 99, 235, 0.06);
@@ -344,14 +344,14 @@ app-what-i-can-build .case-tech span {
 
 /* Header actions: Live Demo + Source Code */
 
-app-what-i-can-build .case-actions {
+.case-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   margin-top: 18px;
 }
 
-app-what-i-can-build .case-live, app-what-i-can-build .case-repo {
+.case-live, .case-repo {
   display: inline-flex;
   align-items: center;
   gap: 9px;
@@ -368,36 +368,36 @@ app-what-i-can-build .case-live, app-what-i-can-build .case-repo {
     border-color 0.25s ease;
 }
 
-app-what-i-can-build .case-live {
+.case-live {
   color: #60a5fa;
   background: rgba(37, 99, 235, 0.08);
   border: 1px solid rgba(59, 130, 246, 0.3);
 }
 
-app-what-i-can-build .case-live:hover {
+.case-live:hover {
   color: #dbeafe;
   background: rgba(37, 99, 235, 0.16);
   border-color: rgba(59, 130, 246, 0.55);
 }
 
-app-what-i-can-build .case-repo {
+.case-repo {
   color: rgba(226, 232, 240, 0.65);
   background: transparent;
   border: 1px solid rgba(148, 163, 184, 0.18);
 }
 
-app-what-i-can-build .case-repo:hover {
+.case-repo:hover {
   color: #f1f5f9;
   background: rgba(148, 163, 184, 0.07);
   border-color: rgba(148, 163, 184, 0.38);
 }
 
-app-what-i-can-build .case-live:focus-visible, app-what-i-can-build .case-repo:focus-visible {
+.case-live:focus-visible, .case-repo:focus-visible {
   outline: 2px solid #60a5fa;
   outline-offset: 2px;
 }
 
-app-what-i-can-build .live-dot {
+.live-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -407,7 +407,7 @@ app-what-i-can-build .live-dot {
 
 /* Tabs */
 
-app-what-i-can-build .case-tabs {
+.case-tabs {
   display: flex;
   align-items: stretch;
   min-width: 0;
@@ -417,11 +417,11 @@ app-what-i-can-build .case-tabs {
   border-bottom: 1px solid rgba(148, 163, 184, 0.08);
 }
 
-app-what-i-can-build .case-tabs::-webkit-scrollbar {
+.case-tabs::-webkit-scrollbar {
   display: none;
 }
 
-app-what-i-can-build .case-tab {
+.case-tab {
   position: relative;
   flex: 0 0 auto;
   padding: 17px 18px;
@@ -440,7 +440,7 @@ app-what-i-can-build .case-tab {
     background 0.25s ease;
 }
 
-app-what-i-can-build .case-tab::after {
+.case-tab::after {
   content: '';
   position: absolute;
   right: 15px;
@@ -453,22 +453,22 @@ app-what-i-can-build .case-tab::after {
   transition: transform 0.25s ease;
 }
 
-app-what-i-can-build .case-tab:hover {
+.case-tab:hover {
   color: #e2e8f0;
   background: rgba(37, 99, 235, 0.025);
 }
 
-app-what-i-can-build .case-tab.active {
+.case-tab.active {
   color: #60a5fa;
 }
 
-app-what-i-can-build .case-tab.active::after {
+.case-tab.active::after {
   transform: scaleX(1);
 }
 
 /* Content */
 
-app-what-i-can-build .case-content {
+.case-content {
   min-width: 0;
   padding: 32px;
   animation: caseContentIn 0.3s ease both;
@@ -486,14 +486,14 @@ app-what-i-can-build .case-content {
   }
 }
 
-app-what-i-can-build .content-heading {
+.content-heading {
   display: grid;
   grid-template-columns: 34px minmax(0, 1fr);
   gap: 14px;
   margin-bottom: 30px;
 }
 
-app-what-i-can-build .content-heading > span {
+.content-heading > span {
   padding-top: 3px;
   color: rgba(96, 165, 250, 0.6);
   font-family: 'Oswald', sans-serif;
@@ -501,7 +501,7 @@ app-what-i-can-build .content-heading > span {
   letter-spacing: 0.1em;
 }
 
-app-what-i-can-build .content-heading h4 {
+.content-heading h4 {
   margin: 0;
   color: #e2e8f0;
   font-family: 'Oswald', sans-serif;
@@ -512,7 +512,7 @@ app-what-i-can-build .content-heading h4 {
   text-transform: uppercase;
 }
 
-app-what-i-can-build .content-heading p {
+.content-heading p {
   margin: 7px 0 0;
   color: rgba(148, 163, 184, 0.5);
   font-family: 'Inter', sans-serif;
@@ -522,13 +522,13 @@ app-what-i-can-build .content-heading p {
 
 /* Overview + features */
 
-app-what-i-can-build .info-block {
+.info-block {
   margin-bottom: 28px;
   padding-bottom: 28px;
   border-bottom: 1px solid rgba(148, 163, 184, 0.08);
 }
 
-app-what-i-can-build .block-label {
+.block-label {
   display: block;
   margin-bottom: 10px;
   color: rgba(96, 165, 250, 0.52);
@@ -537,7 +537,7 @@ app-what-i-can-build .block-label {
   letter-spacing: 0.16em;
 }
 
-app-what-i-can-build .info-block p {
+.info-block p {
   max-width: 820px;
   margin: 0;
   color: rgba(226, 232, 240, 0.62);
@@ -546,7 +546,7 @@ app-what-i-can-build .info-block p {
   line-height: 1.85;
 }
 
-app-what-i-can-build .features-grid {
+.features-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px 28px;
@@ -555,7 +555,7 @@ app-what-i-can-build .features-grid {
   list-style: none;
 }
 
-app-what-i-can-build .features-grid li {
+.features-grid li {
   position: relative;
   padding-left: 16px;
   color: rgba(226, 232, 240, 0.62);
@@ -564,7 +564,7 @@ app-what-i-can-build .features-grid li {
   line-height: 1.7;
 }
 
-app-what-i-can-build .features-grid li::before {
+.features-grid li::before {
   content: '';
   position: absolute;
   top: 0.75em;
@@ -578,13 +578,13 @@ app-what-i-can-build .features-grid li::before {
 
 /* Implementation */
 
-app-what-i-can-build .implementation-list {
+.implementation-list {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
 
-app-what-i-can-build .implementation-item {
+.implementation-item {
   display: grid;
   grid-template-columns: 34px minmax(200px, 0.72fr) minmax(280px, 1fr);
   gap: 22px;
@@ -593,22 +593,22 @@ app-what-i-can-build .implementation-item {
   border-top: 1px solid rgba(148, 163, 184, 0.08);
 }
 
-app-what-i-can-build .implementation-item:first-child {
+.implementation-item:first-child {
   padding-top: 0;
   border-top: 0;
 }
 
-app-what-i-can-build .implementation-index {
+.implementation-index {
   color: rgba(96, 165, 250, 0.42);
   font-family: 'Oswald', sans-serif;
   font-size: 11px;
 }
 
-app-what-i-can-build .implementation-copy {
+.implementation-copy {
   min-width: 0;
 }
 
-app-what-i-can-build .implementation-label {
+.implementation-label {
   margin-bottom: 8px;
   color: rgba(96, 165, 250, 0.48);
   font-family: 'Oswald', sans-serif;
@@ -616,7 +616,7 @@ app-what-i-can-build .implementation-label {
   letter-spacing: 0.16em;
 }
 
-app-what-i-can-build .implementation-copy h5 {
+.implementation-copy h5 {
   margin: 0;
   color: #f1f5f9;
   font-family: 'Oswald', sans-serif;
@@ -626,7 +626,7 @@ app-what-i-can-build .implementation-copy h5 {
   letter-spacing: 0.02em;
 }
 
-app-what-i-can-build .implementation-copy p {
+.implementation-copy p {
   margin: 10px 0 0;
   color: rgba(148, 163, 184, 0.62);
   font-family: 'Inter', sans-serif;
@@ -634,12 +634,12 @@ app-what-i-can-build .implementation-copy p {
   line-height: 1.8;
 }
 
-app-what-i-can-build .implementation-proof {
+.implementation-proof {
   min-width: 0;
   align-self: start;
 }
 
-app-what-i-can-build .proof-image {
+.proof-image {
   display: block;
   width: 100%;
   max-width: 100%;
@@ -650,7 +650,7 @@ app-what-i-can-build .proof-image {
 
 /* Architecture note (now under the Build tab) */
 
-app-what-i-can-build .architecture-note {
+.architecture-note {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -661,12 +661,12 @@ app-what-i-can-build .architecture-note {
   line-height: 1.6;
 }
 
-app-what-i-can-build .architecture-note span {
+.architecture-note span {
   color: rgba(96, 165, 250, 0.48);
   letter-spacing: 0.1em;
 }
 
-app-what-i-can-build .implementation-list + .architecture-note {
+.implementation-list + .architecture-note {
   margin-top: 28px;
   padding-top: 20px;
   border-top: 1px solid rgba(148, 163, 184, 0.08);
@@ -674,7 +674,7 @@ app-what-i-can-build .implementation-list + .architecture-note {
 
 /* Challenges */
 
-app-what-i-can-build .challenge-intro {
+.challenge-intro {
   max-width: 820px;
   margin: 0 0 28px;
   color: rgba(148, 163, 184, 0.62);
@@ -683,21 +683,21 @@ app-what-i-can-build .challenge-intro {
   line-height: 1.85;
 }
 
-app-what-i-can-build .challenge-layout {
+.challenge-layout {
   display: grid;
   grid-template-columns: minmax(170px, 210px) minmax(0, 1fr);
   gap: 22px;
   min-width: 0;
 }
 
-app-what-i-can-build .challenge-list {
+.challenge-list {
   display: flex;
   flex-direction: column;
   gap: 7px;
   min-width: 0;
 }
 
-app-what-i-can-build .challenge-chip {
+.challenge-chip {
   display: flex;
   align-items: center;
   justify-content: space-between;

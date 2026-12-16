@@ -14,7 +14,7 @@ export const PROJECTS: Project[] = [
       'Created a complete Arabic-first marketplace experience that allows clients to discover tradespeople, request services, manage bookings, and communicate with workers through a structured workflow.',
     stack: ['Angular 19', 'TypeScript', 'Express.js', 'JWT', 'Socket.IO', 'Tailwind CSS'],
     keyFeatures: [
-      'Real-time messaging with Socket.IO between customers and tradespeople',
+      'In-app messaging with unread indicators and periodic message updates',
       'Fuzzy Arabic search engine using Levenshtein distance',
       'Multi-step registration and booking system',
       'Admin dashboard with analytics and audit logging',
@@ -40,9 +40,9 @@ export const PROJECTS: Project[] = [
       'Built the frontend dashboard from scratch with React and TypeScript, including a consistent design system, multi-step authentication, role-based access control, company management, transaction tracking, fraud risk visualization, reports, notifications, audit logs, and interactive data charts.',
     outcome:
       'Delivered a complete administrative dashboard connected to a Laravel API, giving different user roles dedicated workflows for managing companies, monitoring transactions, reviewing fraud risks, and analyzing platform activity.',
-    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Axios', 'Chart.js'],
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Axios', 'ApexCharts'],
     keyFeatures: [
-      'Multi-step authentication with Login, OTP/MFA, and password reset',
+      'Login, OTP-based password recovery, and protected role-based navigation',
       'Role-based access control for Admins and Super Admins',
       'Company and financial transaction management',
       'Fraud risk visualization connected to the AI system',
