@@ -1,5 +1,12 @@
 import { Component, isDevMode, signal } from '@angular/core';
-import { Router, RouterOutlet } from '@angular/router';
+import {
+  NavigationCancel,
+  NavigationEnd,
+  NavigationError,
+  Router,
+  RouterOutlet,
+} from '@angular/router';
+import { filter, take } from 'rxjs';
 import { NavComponent } from './shared/components/nav/nav.component';
 import { FooterComponent } from './shared/components/footer/footer.component';
 import { BackToTopComponent } from './shared/back-to-top/back-to-top.component';
@@ -20,19 +27,37 @@ const PRELOADER_KEY = 'portfolio-preloader-seen';
   templateUrl: './app.component.html',
 })
 export class AppComponent {
-  /** البريلودر بيظهر أول زيارة في الـsession (وفي الـdev مع كل ريفرش) */
+  /** البريلودر بيظهر أول زيارة في الـ session (وفي الـ dev مع كل ريفرش) */
   readonly showPreloader = signal(this.shouldShowPreloader());
 
   /** لو مفيش بريلودر، التطبيق جاهز من الأول */
   readonly appReady = signal(!this.showPreloader());
 
-  constructor(private readonly router: Router) {}
+  /**
+    بتبقى true بعد أول navigation. الصفحة بتتحمل lazy، فمن غير ده الفوتر
+     بيظهر لوحده في الأول ويتزقّ لتحت لما الهيرو يوصل.
+   */
+  readonly routeReady = signal(false);
+
+  constructor(private readonly router: Router) {
+    this.router.events
+      .pipe(
+        filter(
+          (event) =>
+            event instanceof NavigationEnd ||
+            event instanceof NavigationCancel ||
+            event instanceof NavigationError,
+        ),
+        take(1),
+      )
+      .subscribe(() => this.routeReady.set(true));
+  }
 
   /** الشاشة لسه مغطية: ركّب الناف والهيرو دلوقتي */
   onPreloaderReady(): void {
     this.appReady.set(true);
 
-    // لينك فيه #fragment على أول زيارة: الـoutlet ماكانش متركب وقت الـnavigation
+    // لينك فيه #fragment: الـ outlet ماكانش متركب وقت الـ navigation
     const id = window.location.hash.slice(1);
 
     if (id) {

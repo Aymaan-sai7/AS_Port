@@ -9,20 +9,17 @@ import {
   Output,
   ViewChild,
   inject,
-  isDevMode,
 } from '@angular/core';
 import gsap from 'gsap';
 
-/** 1 = المدة الأساسية (~5 ثواني). 1.25 = أسرع، 0.85 = أبطأ */
-const SPEED = 1;
+/** 1 = حوالي 5 ثواني، 2 = حوالي 2.5 ثانية. الرقم الأعلى أسرع */
+const SPEED = 2;
 
-/** صورة الهيرو (نفس الـsrc اللي في الهيرو) بتتحمل مسبقاً */
+/** نفس src صورة الهيرو، بتتحمل مسبقاً */
 const HERO_IMAGE = 'portfolio2.webp';
 
 /** أقصى وقت بنستناه للخطوط وصورة الهيرو */
 const MAX_ASSET_WAIT_MS = 2500;
-
-const SESSION_KEY = 'portfolio:intro-seen';
 
 @Component({
   selector: 'app-preloader',
@@ -31,7 +28,7 @@ const SESSION_KEY = 'portfolio:intro-seen';
   styleUrl: './preloader.component.css',
 })
 export class PreloaderComponent implements AfterViewInit, OnDestroy {
-  /** التطبيق يتركّب دلوقتي: الشاشة لسه مغطية فمفيش حد هيشوف التركيب */
+  /** التطبيق يتركّب دلوقتي (الشاشة لسه مغطية) */
   @Output() ready = new EventEmitter<void>();
 
   /** البريلودر خلص ويتشال */
@@ -40,7 +37,6 @@ export class PreloaderComponent implements AfterViewInit, OnDestroy {
   readonly nameLetters = Array.from('AYMAN SAID');
 
   @ViewChild('preloader') preloaderRef!: ElementRef<HTMLElement>;
-  @ViewChild('content') contentRef!: ElementRef<HTMLElement>;
   @ViewChild('logoWrap') logoWrapRef!: ElementRef<HTMLElement>;
   @ViewChild('logoImg') logoImgRef!: ElementRef<HTMLImageElement>;
   @ViewChild('nameWrap') nameWrapRef!: ElementRef<HTMLElement>;
@@ -95,7 +91,7 @@ export class PreloaderComponent implements AfterViewInit, OnDestroy {
     this.skip();
   }
 
-  /** تخطي المقدمة: بيروح للخروج على طول بسرعة */
+  /** تخطي المقدمة: يروح للخروج على طول بسرعة */
   skip(): void {
     if (this.completed) {
       return;
@@ -103,7 +99,7 @@ export class PreloaderComponent implements AfterViewInit, OnDestroy {
 
     // الخروج شغال بالفعل: بس سرّعه
     if (this.exiting) {
-      this.exitTimeline?.timeScale(3);
+      this.exitTimeline?.timeScale(SPEED * 3);
       return;
     }
 
@@ -125,25 +121,11 @@ export class PreloaderComponent implements AfterViewInit, OnDestroy {
     });
   }
 
-  /* ------------------------------------------------------------------ */
-  /* Start                                                              */
-  /* ------------------------------------------------------------------ */
+  /* Start */
 
+  /** الـ AppComponent هو اللي بيقرر يعرض البريلودر ولا لأ (sessionStorage) */
   private shouldSkip(): boolean {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return true;
-    }
-
-    // في الـdev بيظهر مع كل ريفرش عشان تجرب. في الـproduction مرة في الـsession
-    if (isDevMode()) {
-      return false;
-    }
-
-    try {
-      return sessionStorage.getItem(SESSION_KEY) === '1';
-    } catch {
-      return false;
-    }
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 
   private async start(): Promise<void> {
@@ -151,8 +133,8 @@ export class PreloaderComponent implements AfterViewInit, OnDestroy {
 
     this.setupInitialState();
 
-    // استنى اللوجو يتفك عشان ما يظهرش فاضي (بحد أقصى 600ms)
-    await Promise.race([this.decodeLogo(), this.wait(600)]);
+    // استنى اللوجو يتفك عشان ما يظهرش فاضي (بحد أقصى 300ms)
+    await Promise.race([this.decodeLogo(), this.wait(300)]);
 
     if (this.destroyed || this.exiting) {
       return;
@@ -188,9 +170,7 @@ export class PreloaderComponent implements AfterViewInit, OnDestroy {
     return new Promise((resolve) => setTimeout(resolve, ms));
   }
 
-  /* ------------------------------------------------------------------ */
-  /* Intro                                                              */
-  /* ------------------------------------------------------------------ */
+  /* Intro */
 
   private letters(): NodeListOf<Element> {
     return this.nameWrapRef.nativeElement.querySelectorAll(
@@ -261,9 +241,7 @@ export class PreloaderComponent implements AfterViewInit, OnDestroy {
       },
     });
 
-    tl
-      // الخلفية واللوجو
-      .to(ambient, { opacity: 1, duration: 0.7, stagger: 0.1 }, 0)
+    tl.to(ambient, { opacity: 1, duration: 0.7, stagger: 0.1 }, 0)
       .to(
         this.logoWrapRef.nativeElement,
         {
@@ -277,7 +255,7 @@ export class PreloaderComponent implements AfterViewInit, OnDestroy {
         0.2,
       )
 
-      // الاسم: حرف حرف
+      // الاسم حرف حرف
       .to(
         this.nameWrapRef.nativeElement,
         { opacity: 1, y: 0, duration: 0.01 },
@@ -297,7 +275,7 @@ export class PreloaderComponent implements AfterViewInit, OnDestroy {
         0.9,
       )
 
-      // الـprogress بيتحرك مع الاسم (لحد 82%، والباقي بعد تحميل الأصول)
+      // الـ progress لحد 82%، والباقي بعد ما الأصول تتحمل
       .to(
         this.statusRef.nativeElement,
         { opacity: 1, y: 0, duration: 0.5 },
@@ -315,12 +293,11 @@ export class PreloaderComponent implements AfterViewInit, OnDestroy {
         1.1,
       )
 
-      // تفاصيل
       .to(fragments, { opacity: 0.55, y: 0, duration: 0.5, stagger: 0.12 }, 1.3)
       .to(this.skipRef.nativeElement, { opacity: 1, duration: 0.5 }, 1.2)
       .to(this.techsRef.nativeElement, { opacity: 1, y: 0, duration: 0.5 }, 2.1)
 
-      // مسح أزرق على الاسم بعد ما يكتمل
+      // مسح أزرق على الاسم
       .to(
         this.scanRef.nativeElement,
         {
@@ -332,7 +309,6 @@ export class PreloaderComponent implements AfterViewInit, OnDestroy {
         2.45,
       )
 
-      // لحظة هدوء قبل الخروج
       .to({}, { duration: 0.15 });
 
     tl.timeScale(SPEED);
@@ -347,6 +323,9 @@ export class PreloaderComponent implements AfterViewInit, OnDestroy {
     if (this.destroyed || this.exiting) {
       return;
     }
+
+    // ركّب التطبيق تحت البريلودر قبل الخروج، عشان الزوم يبقى سلس والهيرو يبدأ بدري
+    this.emitReady();
 
     gsap.to(this.progressState, {
       value: 1,
@@ -365,9 +344,7 @@ export class PreloaderComponent implements AfterViewInit, OnDestroy {
     this.counterRef.nativeElement.textContent = `${Math.round(value * 100)}%`;
   }
 
-  /* ------------------------------------------------------------------ */
-  /* Exit: اللوجو بيتكبّر لحد ما يغطي الشاشة، والهيرو يظهر               */
-  /* ------------------------------------------------------------------ */
+  /* Exit: اللوجو يتكبّر لحد ما يغطي الشاشة والهيرو يظهر */
 
   private startExit(fast: boolean): void {
     if (this.exiting || this.destroyed) {
@@ -402,15 +379,13 @@ export class PreloaderComponent implements AfterViewInit, OnDestroy {
       onComplete: () => this.complete(),
     });
 
-    tl
-      // باقي العناصر تختفي
-      .to(
-        others,
-        { opacity: 0, y: -8, duration: 0.35, stagger: 0.03, ease: 'power2.in' },
-        0,
-      )
+    tl.to(
+      others,
+      { opacity: 0, y: -8, duration: 0.35, stagger: 0.03, ease: 'power2.in' },
+      0,
+    )
 
-      // شق ضوء أفقي في نص الشاشة
+      // شق ضوء أفقي
       .fromTo(
         this.exitLineRef.nativeElement,
         { scaleX: 0, opacity: 1 },
@@ -419,7 +394,6 @@ export class PreloaderComponent implements AfterViewInit, OnDestroy {
       )
       .to(this.exitLineRef.nativeElement, { opacity: 0, duration: 0.2 }, 0.4)
 
-      // إطار اللوجو يختفي
       .to(
         frame,
         {
@@ -447,13 +421,12 @@ export class PreloaderComponent implements AfterViewInit, OnDestroy {
       )
       .to(logo, { opacity: 0, duration: 0.35, ease: 'power1.in' }, 0.75)
 
-      // الشاشة اتغطت تقريباً: ركّب التطبيق (الناف والهيرو)
+      // احتياطي لحالة skip (في الحالة العادية اتبعت قبل كده)
       .add(() => this.emitReady(), 0.5)
 
-      // البريلودر يتلاشى والهيرو ظاهر تحته
       .to(root, { opacity: 0, duration: 0.5, ease: 'power2.inOut' }, 0.85);
 
-    tl.timeScale(fast ? 2.2 : SPEED);
+    tl.timeScale(fast ? SPEED * 2 : SPEED);
 
     this.exitTimeline = tl;
   }
@@ -477,7 +450,6 @@ export class PreloaderComponent implements AfterViewInit, OnDestroy {
 
     this.emitReady();
     this.unlockScroll();
-    this.markSeen();
 
     gsap.set(this.preloaderRef.nativeElement, {
       pointerEvents: 'none',
@@ -493,13 +465,11 @@ export class PreloaderComponent implements AfterViewInit, OnDestroy {
     root.style.visibility = 'hidden';
     root.style.pointerEvents = 'none';
 
-    // بعد الـchange detection الحالي، عشان الـparent ما يتغيرش في نصه
+    // بعد الـ change detection الحالي، عشان الـ parent ما يتغيرش في نصه
     queueMicrotask(() => this.complete());
   }
 
-  /* ------------------------------------------------------------------ */
-  /* Helpers                                                            */
-  /* ------------------------------------------------------------------ */
+  /* Helpers */
 
   private lockScroll(): void {
     document.documentElement.style.overflow = 'hidden';
@@ -507,13 +477,5 @@ export class PreloaderComponent implements AfterViewInit, OnDestroy {
 
   private unlockScroll(): void {
     document.documentElement.style.removeProperty('overflow');
-  }
-
-  private markSeen(): void {
-    try {
-      sessionStorage.setItem(SESSION_KEY, '1');
-    } catch {
-      /* private mode: مش مشكلة */
-    }
   }
 }

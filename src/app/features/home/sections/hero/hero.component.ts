@@ -83,7 +83,6 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
-    // مدارات الباكجروند بتتمركز على الصورة على أي مقاس شاشة
     this.zone.runOutsideAngular(() => this.trackImageCenter());
 
     const reduceMotion = window.matchMedia(
@@ -95,7 +94,7 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
       return;
     }
 
-    // GSAP بيشتغل برا الـzone عشان كل frame ما يشغّل change detection
+    // GSAP برا الـ zone عشان كل frame ما يشغّل change detection
     this.zone.runOutsideAngular(() => this.runSequence());
   }
 
@@ -105,13 +104,9 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
   }
 
   /**
-   * بيكتب مركز الصورة الرأسي في --cy على السكشن،
-   * والباكجروند بيقراه، فالدواير بتمشي مع الصورة.
-   *
-   * offsetTop/offsetHeight بدل getBoundingClientRect:
-   * مش بيتأثروا بـtransform بتاع GSAP (الطفو والـscale)،
-   * فالقياس ثابت. (الـoffsetParent هنا هو الـdiv اللي
-   * absolute inset-0، فمتحطش relative على #heroContent)
+   * بيكتب مركز الصورة الرأسي في --cy عشان الباكجروند يتمركز عليها.
+   * offsetTop/offsetHeight مش بيتأثروا بـ transform بتاع GSAP
+   * (متحطش relative على #heroContent).
    */
   private trackImageCenter(): void {
     const root = this.heroRootRef.nativeElement;
@@ -124,8 +119,6 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
 
     update();
 
-    // بيتنادى لما حجم السكشن أو المحتوى أو الصورة يتغير
-    // (اتجاه الشاشة، تحميل الخط، تقسيم النص بـGSAP...)
     this.resizeObserver = new ResizeObserver(update);
     this.resizeObserver.observe(root);
     this.resizeObserver.observe(this.heroContentRef.nativeElement);
@@ -172,14 +165,10 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
 
       const nameSpans = this.buildAnimatedWords(nameEl, this.name);
 
-      // الـrole دايماً على سطرين: كلمة في كل سطر
+      // الـ role دايماً على سطرين: كلمة في كل سطر
       const roleSpans = this.buildAnimatedWords(roleEl, this.roleLine, true);
 
       const techEl = this.techTextRef.nativeElement;
-
-      /*
-       * Initial states
-       */
 
       gsap.set(this.helloTextRef.nativeElement, {
         opacity: 0,
@@ -224,10 +213,6 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
         y: 10,
       });
 
-      /*
-       * Rings initial state
-       */
-
       const ringEls = this.rings.map((ring) => ring.nativeElement);
 
       gsap.set(ringEls, {
@@ -236,13 +221,10 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
         rotation: 0,
       });
 
-      /*
-       * Entrance animation
-       */
-
       gsap
+        // الهيرو بيتركّب والبريلودر لسه مغطيه، فمحتاجش delay طويل
         .timeline({
-          delay: 0.9,
+          delay: 0.3,
         })
 
         .to(this.helloTextRef.nativeElement, {
@@ -334,12 +316,7 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
           '<',
         )
 
-        /*
-         * Continuous animations
-         * جوه animationContext.add عشان تتسجل في الـcontext
-         * وتتقفل لما الهيرو يتشال (revert)
-         */
-
+        // الأنيميشنز المستمرة جوه الـ context عشان تتقفل مع revert()
         .add(() => {
           this.animationContext?.add(() => {
             this.startBlueLightSweep(nameSpans);
@@ -351,8 +328,7 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
   }
 
   /**
-   * Splits text into words and characters so GSAP can animate each character.
-   * كل كلمة whitespace-nowrap: المتصفح مش هيكسر الكلمة في النص.
+   * بيقسّم النص لكلمات وحروف عشان GSAP يحرّك كل حرف.
    * alwaysStack: كل كلمة في سطر لوحدها في كل الشاشات.
    */
   private buildAnimatedWords(
@@ -383,9 +359,7 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
     return Array.from(el.querySelectorAll('.name-char')) as HTMLElement[];
   }
 
-  /**
-   * Occasional blue light sweep across the name.
-   */
+  /** لمعة زرقا بتعدّي على الاسم كل فترة */
   private startBlueLightSweep(spans: HTMLElement[]): void {
     if (!spans.length) {
       return;
@@ -420,9 +394,7 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
       });
   }
 
-  /**
-   * Slow expanding rings behind the profile image.
-   */
+  /** دواير بتتوسّع ببطء ورا الصورة */
   private startRingsPulse(): void {
     const ringEls = this.rings.map((ring) => ring.nativeElement);
 
@@ -455,9 +427,7 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
     });
   }
 
-  /**
-   * Very subtle vertical floating effect.
-   */
+  /** طفو خفيف جداً للصورة */
   private startImageFloat(el: HTMLElement): void {
     gsap.to(el, {
       y: -7,
