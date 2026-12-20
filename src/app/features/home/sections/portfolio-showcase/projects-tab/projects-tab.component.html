@@ -1,7 +1,7 @@
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
   @for (project of visibleProjects; track project.slug) {
     <article
-      class="group relative overflow-hidden rounded-2xl border border-border-subtle bg-bg-raised/85 backdrop-blur-sm flex flex-col transform-gpu"
+      class="group relative overflow-hidden rounded-2xl border border-border-subtle bg-bg-raised/85 backdrop-blur-sm max-md:backdrop-blur-none flex flex-col transform-gpu"
       #animatedCard
       (mouseenter)="onProjectEnter($any($event.currentTarget), project)"
       (mousemove)="onProjectMove($event, $any($event.currentTarget))"

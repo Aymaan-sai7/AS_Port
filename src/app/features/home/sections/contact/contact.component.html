@@ -60,7 +60,7 @@
             track channel.id;
             let i = $index
           ) {
-            <button class="group relative z-10 flex min-h-[82px] flex-col items-center justify-center gap-1.5 rounded-xl px-2 py-3 font-oswald text-sm text-text-tertiary transition-colors duration-300 hover:text-text-primary sm:min-h-[88px] sm:px-3 sm:py-4" type="button" role="tab" aria-controls="contact-panel" [id]="'contact-tab-' + channel.id" [attr.aria-selected]="activeChannel === channel.id" [attr.tabindex]="activeChannel === channel.id ? 0 : -1" (keydown)="onTabKeydown($event, i)" #channelTabBtn [class.text-blue-300]="activeChannel === channel.id" (click)="setChannel(channel.id, i)" (mouseenter)="onTabEnter($any($event.currentTarget))" (mouseleave)="onTabLeave($any($event.currentTarget))">
+            <button role="tab" [id]="'contact-tab-' + channel.id" aria-controls="contact-panel" [attr.aria-selected]="activeChannel === channel.id" [attr.tabindex]="activeChannel === channel.id ? 0 : -1" (keydown)="onTabKeydown($event, i)" class="group relative z-10 flex min-h-[82px] flex-col items-center justify-center gap-1.5 rounded-xl px-2 py-3 font-oswald text-sm text-text-tertiary transition-colors duration-300 hover:text-text-primary sm:min-h-[88px] sm:px-3 sm:py-4" type="button" #channelTabBtn [class.text-blue-300]="activeChannel === channel.id" (click)="setChannel(channel.id, i)" (mouseenter)="onTabEnter($any($event.currentTarget))" (mouseleave)="onTabLeave($any($event.currentTarget))">
               <span class="inline-flex items-center justify-center transition-colors duration-300" #tabIcon [class.text-blue-400]="activeChannel === channel.id">
                 @switch (channel.id) {
 
@@ -239,7 +239,7 @@
                 </span>
               </div>
 
-              <input class="w-full border-b border-border-subtle bg-transparent px-0 py-3 text-sm text-text-primary outline-none transition-colors duration-300 placeholder:text-text-tertiary focus:border-blue-500" id="contact-name" name="name" type="text" [attr.aria-invalid]="invalidField === 'name'" [style.border-bottom-color]="invalidField === 'name' ? '#f87171' : null" autocomplete="name" required [(ngModel)]="formData.name" (ngModelChange)="saveDraft()" (focus)="onFieldFocus($any($event.currentTarget))" (blur)="onFieldBlur($any($event.currentTarget))" placeholder="Your name">
+              <input class="w-full border-b border-border-subtle bg-transparent px-0 py-3 text-sm text-text-primary outline-none transition-colors duration-300 placeholder:text-text-tertiary focus:border-blue-500" id="contact-name" name="name" [attr.aria-invalid]="invalidField === 'name'" [style.border-bottom-color]="invalidField === 'name' ? '#f87171' : null" type="text" autocomplete="name" required [(ngModel)]="formData.name" (ngModelChange)="saveDraft()" (focus)="onFieldFocus($any($event.currentTarget))" (blur)="onFieldBlur($any($event.currentTarget))" placeholder="Your name">
             </div>
 
             <!-- Email -->
@@ -254,7 +254,7 @@
                 </span>
               </div>
 
-              <input class="w-full border-b border-border-subtle bg-transparent px-0 py-3 text-sm text-text-primary outline-none transition-colors duration-300 placeholder:text-text-tertiary focus:border-blue-500" id="contact-email" name="email" type="email" [attr.aria-invalid]="invalidField === 'email'" [style.border-bottom-color]="invalidField === 'email' ? '#f87171' : null" autocomplete="email" required [(ngModel)]="formData.email" (ngModelChange)="saveDraft()" (focus)="onFieldFocus($any($event.currentTarget))" (blur)="onFieldBlur($any($event.currentTarget))" placeholder="you@gmail.com">
+              <input class="w-full border-b border-border-subtle bg-transparent px-0 py-3 text-sm text-text-primary outline-none transition-colors duration-300 placeholder:text-text-tertiary focus:border-blue-500" id="contact-email" name="email" [attr.aria-invalid]="invalidField === 'email'" [style.border-bottom-color]="invalidField === 'email' ? '#f87171' : null" type="email" autocomplete="email" required [(ngModel)]="formData.email" (ngModelChange)="saveDraft()" (focus)="onFieldFocus($any($event.currentTarget))" (blur)="onFieldBlur($any($event.currentTarget))" placeholder="you@gmail.com">
             </div>
 
             <!-- Message -->
@@ -303,7 +303,7 @@
         </form>
 
         <!-- Success -->
-        <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-blue-400/15 bg-bg-raised/95 p-8 text-center opacity-0 backdrop-blur-md" role="status" [attr.aria-hidden]="!sent" #successPanel>
+        <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-blue-400/15 bg-bg-raised/95 p-8 text-center opacity-0 backdrop-blur-md max-md:backdrop-blur-none" role="status" [attr.aria-hidden]="!sent" #successPanel>
           <div class="relative mb-5">
 
             <div class="flex h-16 w-16 items-center justify-center rounded-full border border-blue-400/30 bg-blue-500/10 shadow-[0_0_30px_rgba(59,130,246,0.14)]" data-success-circle>

@@ -2,10 +2,12 @@ import {
   AfterViewInit,
   Component,
   ElementRef,
+  NgZone,
   OnDestroy,
   QueryList,
   ViewChild,
   ViewChildren,
+  inject,
 } from '@angular/core';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -58,10 +60,16 @@ export class TimelineComponent implements AfterViewInit, OnDestroy {
 
   expandedIndex: number | null = null;
 
+  private readonly zone = inject(NgZone);
+
   private triggers: ScrollTrigger[] = [];
+  private revealObservers: IntersectionObserver[] = [];
+  private layoutObserver?: ResizeObserver;
+  private refreshTimer?: ReturnType<typeof setTimeout>;
   private timelines: gsap.core.Timeline[] = [];
 
   private reduceMotion = false;
+  private readonly isPhone = window.matchMedia('(max-width: 767px)').matches;
   private pendingHeightAnim: PendingHeightAnim | null = null;
   private isAnimating = false;
   private initialized = false;
@@ -81,18 +89,55 @@ export class TimelineComponent implements AfterViewInit, OnDestroy {
       return;
     }
 
-    this.initHeading();
-    this.initCardInitialState();
-    this.initCardEntrance();
-    this.initConnectorLine();
-    this.initNodeAnimations();
-    this.initCardHover();
-    this.initNowCard();
+    // Outside Angular so scroll events don't trigger change detection.
+    this.zone.runOutsideAngular(() => {
+      this.initHeading();
+      this.initCardInitialState();
+      this.initCardEntrance();
+      this.initConnectorLine();
+      this.initNodeAnimations();
+      this.initCardHover();
+      this.initNowCard();
 
-    ScrollTrigger.refresh();
+      ScrollTrigger.refresh();
+      this.refreshOnLayoutChange();
+    });
+  }
+
+  /** Re-measure trigger positions when page height changes (fonts, images, tabs). */
+  private refreshOnLayoutChange(): void {
+    this.layoutObserver = new ResizeObserver(() => {
+      clearTimeout(this.refreshTimer);
+      this.refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 250);
+    });
+
+    this.layoutObserver.observe(document.body);
+  }
+
+  /** One-shot reveal driven by IntersectionObserver, so it can't go stale like cached scroll positions. */
+  private revealOnce(
+    el: HTMLElement,
+    bottomOffsetPercent: number,
+    play: () => void,
+  ): void {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+
+        observer.disconnect();
+        play();
+      },
+      { rootMargin: `0px 0px -${bottomOffsetPercent}% 0px` },
+    );
+
+    observer.observe(el);
+    this.revealObservers.push(observer);
   }
 
   ngOnDestroy(): void {
+    clearTimeout(this.refreshTimer);
+    this.layoutObserver?.disconnect();
+    this.revealObservers.forEach((observer) => observer.disconnect());
     this.triggers.forEach((trigger) => trigger.kill());
 
     this.timelines.forEach((timeline) => timeline.kill());
@@ -138,7 +183,10 @@ export class TimelineComponent implements AfterViewInit, OnDestroy {
           fromHeight,
           opening,
         };
-        this.expandedIndex = opening ? index : null;
+
+        this.zone.run(() => {
+          this.expandedIndex = opening ? index : null;
+        });
 
         requestAnimationFrame(() => this.finishCardTransition());
       },
@@ -273,28 +321,21 @@ export class TimelineComponent implements AfterViewInit, OnDestroy {
       filter: 'blur(7px)',
     });
 
-    const trigger = ScrollTrigger.create({
-      trigger: this.sectionRootRef.nativeElement,
-      start: 'top 82%',
-      once: true,
-      onEnter: () => {
-        const tl = gsap.timeline();
+    this.revealOnce(this.sectionRootRef.nativeElement, 18, () => {
+      const tl = gsap.timeline();
 
-        this.timelines.push(tl);
+      this.timelines.push(tl);
 
-        tl.to(children, {
-          opacity: 1,
-          y: 0,
-          filter: 'blur(0px)',
-          clearProps: 'filter',
-          duration: 0.7,
-          stagger: 0.12,
-          ease: 'power3.out',
-        });
-      },
+      tl.to(children, {
+        opacity: 1,
+        y: 0,
+        filter: 'blur(0px)',
+        clearProps: 'filter',
+        duration: 0.7,
+        stagger: 0.12,
+        ease: 'power3.out',
+      });
     });
-
-    this.triggers.push(trigger);
   }
 
   private initCardInitialState(): void {
@@ -311,29 +352,22 @@ export class TimelineComponent implements AfterViewInit, OnDestroy {
   private initCardEntrance(): void {
     const cards = this.cards.map((card) => card.nativeElement);
 
-    const trigger = ScrollTrigger.create({
-      trigger: this.sectionRootRef.nativeElement,
-      start: 'top 72%',
-      once: true,
-      onEnter: () => {
-        const tl = gsap.timeline();
+    this.revealOnce(this.sectionRootRef.nativeElement, 28, () => {
+      const tl = gsap.timeline();
 
-        this.timelines.push(tl);
+      this.timelines.push(tl);
 
-        tl.to(cards, {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          filter: 'blur(0px)',
-          clearProps: 'filter',
-          duration: 0.7,
-          stagger: 0.11,
-          ease: 'power3.out',
-        });
-      },
+      tl.to(cards, {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        filter: 'blur(0px)',
+        clearProps: 'filter',
+        duration: 0.7,
+        stagger: 0.11,
+        ease: 'power3.out',
+      });
     });
-
-    this.triggers.push(trigger);
   }
 
   private initConnectorLine(): void {
@@ -544,20 +578,23 @@ export class TimelineComponent implements AfterViewInit, OnDestroy {
       card.addEventListener('mouseenter', enter);
       card.addEventListener('mouseleave', leave);
 
-      this.triggers.push(
-        ScrollTrigger.create({
-          trigger: card,
-          start: 'top bottom',
-          end: 'bottom top',
-          onUpdate: (self) => {
-            if (self.isActive) {
-              gsap.set(number ?? [], {
-                y: self.progress * -10,
-              });
-            }
-          },
-        }),
-      );
+      // Tiny parallax on the step number; skipped on phones to save scroll work.
+      if (!this.isPhone) {
+        this.triggers.push(
+          ScrollTrigger.create({
+            trigger: card,
+            start: 'top bottom',
+            end: 'bottom top',
+            onUpdate: (self) => {
+              if (self.isActive) {
+                gsap.set(number ?? [], {
+                  y: self.progress * -10,
+                });
+              }
+            },
+          }),
+        );
+      }
     });
   }
 
@@ -572,22 +609,15 @@ export class TimelineComponent implements AfterViewInit, OnDestroy {
       scale: 0.97,
     });
 
-    const trigger = ScrollTrigger.create({
-      trigger: card,
-      start: 'top 82%',
-      once: true,
-      onEnter: () => {
-        gsap.to(card, {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.8,
-          ease: 'power3.out',
-        });
-      },
+    this.revealOnce(card, 18, () => {
+      gsap.to(card, {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        duration: 0.8,
+        ease: 'power3.out',
+      });
     });
-
-    this.triggers.push(trigger);
   }
 
   private animateLogo(index: number): void {
