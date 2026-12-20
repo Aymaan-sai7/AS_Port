@@ -49,6 +49,8 @@ export function animateCardsIn(
         rotationX: 0,
         rotationY: 0,
         filter: 'blur(0px)',
+        // بيشيل الـ filter بعد الدخول: المظهر نفسه من غير effect دايم على الكارت
+        clearProps: 'filter',
         duration: 0.65,
         delay: index * 0.065,
         ease: 'power3.out',

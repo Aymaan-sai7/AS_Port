@@ -30,9 +30,15 @@
         <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/10 text-[10px] font-oswald text-white/80">
           Project
         </div>
-        <div class="absolute bottom-3 right-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/10 text-[10px] font-oswald text-white/80 opacity-0 translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+        <div class="absolute bottom-3 right-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/10 text-[10px] font-oswald text-white/80 opacity-0 translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0 [@media(hover:none)]:opacity-100 [@media(hover:none)]:translate-y-0">
           View details
         </div>
+        <a
+          class="absolute inset-0 z-10"
+          [routerLink]="['/projects', project.slug]"
+          [attr.aria-label]="'View details: ' + project.title"
+          tabindex="-1"
+        ></a>
       </div>
 
       <div class="relative p-5 flex flex-col flex-1">

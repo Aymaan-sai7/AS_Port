@@ -3,6 +3,7 @@ import {
   Component,
   ElementRef,
   Input,
+  NgZone,
   OnDestroy,
   QueryList,
   ViewChild,
@@ -40,12 +41,16 @@ export class SkillsTabComponent implements OnDestroy {
 
   private readonly content = inject(ContentService);
   private readonly cdr = inject(ChangeDetectorRef);
+  private readonly zone = inject(NgZone);
   skills: SkillWithIcon[] = [];
   hoveredSkillIndex: number | null = null;
 
   private skillsWaveTicker?: (time: number) => void;
+  private waveActive = false;
   private skillsCarouselTimer?: ReturnType<typeof setInterval>;
   private skillsGridOriginalHeight = '';
+  private gridObserver?: IntersectionObserver;
+  private gridVisible = true;
 
   constructor() {
     this.skills = this.orderSkillsIconsFirst(
@@ -62,6 +67,7 @@ export class SkillsTabComponent implements OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.gridObserver?.disconnect();
     this.stopSkillsWave();
     this.stopSkillsCarousel();
     this.unlockSkillsGridHeight();
@@ -80,8 +86,13 @@ export class SkillsTabComponent implements OnDestroy {
     }
 
     this.lockSkillsGridHeight();
-    this.startSkillsWave();
-    this.startSkillsCarousel();
+
+    // برا الـ zone عشان الـ ticker والـ interval ما يشغّلوش change detection
+    this.zone.runOutsideAngular(() => {
+      this.startSkillsWave();
+      this.startSkillsCarousel();
+      this.observeGrid();
+    });
   }
 
   private orderSkillsIconsFirst(skills: SkillWithIcon[]): SkillWithIcon[] {
@@ -110,6 +121,24 @@ export class SkillsTabComponent implements OnDestroy {
     this.skillsGridOriginalHeight = '';
   }
 
+  /** الـ wave والـ carousel بيقفوا لما الشبكة تخرج من الشاشة */
+  private observeGrid(): void {
+    const grid = this.skillsGridRef?.nativeElement;
+    if (!grid || this.gridObserver) {
+      return;
+    }
+
+    this.gridObserver = new IntersectionObserver(
+      ([entry]) => {
+        this.gridVisible = entry.isIntersecting;
+        this.setWaveActive(this.gridVisible);
+      },
+      { rootMargin: '100px' },
+    );
+
+    this.gridObserver.observe(grid);
+  }
+
   private startSkillsWave(): void {
     if (this.reduceMotion || this.skillsWaveTicker) {
       return;
@@ -126,26 +155,61 @@ export class SkillsTabComponent implements OnDestroy {
       card.querySelector<HTMLElement>('[data-skill-glow]'),
     );
 
+    // طبقة مستقلة لكل أيقونة وتوهّج: الحركة مش بتعيد رسم الـ blur
+    for (const icon of icons) {
+      if (icon) {
+        icon.style.willChange = 'transform';
+      }
+    }
+    for (const glow of glows) {
+      if (glow) {
+        glow.style.willChange = 'opacity';
+      }
+    }
+
     this.skillsWaveTicker = (time: number) => {
-      cards.forEach((_card, index) => {
+      // الكارت اللي الماوس عليه (حسب ترتيبه الحالي بعد الـ carousel)
+      const hovered =
+        this.hoveredSkillIndex === null
+          ? null
+          : this.skillCards.get(this.hoveredSkillIndex)?.nativeElement;
+
+      cards.forEach((card, index) => {
         const phase = index * 0.38;
         const wave = Math.sin(time * 1.25 + phase);
-        const multiplier = this.hoveredSkillIndex === index ? 1.8 : 1;
+        const multiplier = card === hovered ? 1.8 : 1;
+
         const icon = icons[index];
         if (icon) {
-          gsap.set(icon, {
-            y: wave * 5 * multiplier,
-            rotation: Math.sin(time * 0.8 + phase) * 4 * multiplier,
-            scale: 1 + wave * 0.035 * multiplier,
-          });
+          const y = wave * 5 * multiplier;
+          const rotation = Math.sin(time * 0.8 + phase) * 4 * multiplier;
+          const scale = 1 + wave * 0.035 * multiplier;
+          // كتابة مباشرة على الـ style: أرخص بكتير من gsap.set كل frame
+          icon.style.transform = `translate3d(0, ${y}px, 0) rotate(${rotation}deg) scale(${scale})`;
         }
+
         const glow = glows[index];
         if (glow) {
-          gsap.set(glow, { opacity: 0.12 + (wave + 1) * 0.1 });
+          glow.style.opacity = String(0.12 + (wave + 1) * 0.1);
         }
       });
     };
-    gsap.ticker.add(this.skillsWaveTicker);
+
+    this.setWaveActive(true);
+  }
+
+  private setWaveActive(active: boolean): void {
+    const tick = this.skillsWaveTicker;
+    if (!tick || this.waveActive === active) {
+      return;
+    }
+    this.waveActive = active;
+
+    if (active) {
+      gsap.ticker.add(tick);
+    } else {
+      gsap.ticker.remove(tick);
+    }
   }
 
   private stopSkillsWave(): void {
@@ -154,6 +218,7 @@ export class SkillsTabComponent implements OnDestroy {
     }
     gsap.ticker.remove(this.skillsWaveTicker);
     this.skillsWaveTicker = undefined;
+    this.waveActive = false;
   }
 
   private startSkillsCarousel(): void {
@@ -172,6 +237,9 @@ export class SkillsTabComponent implements OnDestroy {
   }
 
   private rotateSkillsCarousel(): void {
+    if (!this.gridVisible || document.hidden) {
+      return;
+    }
     if (!this.skillCards?.length) {
       return;
     }

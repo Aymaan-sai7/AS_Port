@@ -286,6 +286,7 @@ export class TimelineComponent implements AfterViewInit, OnDestroy {
           opacity: 1,
           y: 0,
           filter: 'blur(0px)',
+          clearProps: 'filter',
           duration: 0.7,
           stagger: 0.12,
           ease: 'power3.out',
@@ -324,6 +325,7 @@ export class TimelineComponent implements AfterViewInit, OnDestroy {
           y: 0,
           scale: 1,
           filter: 'blur(0px)',
+          clearProps: 'filter',
           duration: 0.7,
           stagger: 0.11,
           ease: 'power3.out',
@@ -582,20 +584,6 @@ export class TimelineComponent implements AfterViewInit, OnDestroy {
           duration: 0.8,
           ease: 'power3.out',
         });
-
-        const badge = card.querySelector(
-          '.rounded-full.bg-\\[\\#1D4ED8\\]',
-        ) as HTMLElement | null;
-
-        if (badge) {
-          gsap.to(badge, {
-            boxShadow: '0 0 25px rgba(29,78,216,0.25)',
-            duration: 1.5,
-            repeat: -1,
-            yoyo: true,
-            ease: 'sine.inOut',
-          });
-        }
       },
     });
 

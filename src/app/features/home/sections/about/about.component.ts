@@ -2,6 +2,7 @@ import {
   AfterViewInit,
   Component,
   ElementRef,
+  NgZone,
   OnDestroy,
   QueryList,
   ViewChild,
@@ -110,11 +111,21 @@ export class AboutComponent implements AfterViewInit, OnDestroy {
 
   private observer?: IntersectionObserver;
 
+  private visibilityObserver?: IntersectionObserver;
+
+  /** الأنيميشنز المستمرة: بتقف لما السكشن يخرج من الشاشة */
+  private ambient: gsap.core.Animation[] = [];
+
+  private sectionVisible = true;
+
   private hasAnimated = false;
 
   private reducedMotion = false;
 
-  constructor(private readonly content: ContentService) {
+  constructor(
+    private readonly content: ContentService,
+    private readonly zone: NgZone,
+  ) {
     this.skills = this.content.getSkills();
 
     this.skillNames = ['Angular', 'React', 'TypeScript', 'C#', '.NET', 'SQL'];
@@ -137,7 +148,8 @@ export class AboutComponent implements AfterViewInit, OnDestroy {
         if (entry.isIntersecting && !this.hasAnimated) {
           this.hasAnimated = true;
 
-          this.runSequence();
+          // GSAP برا الـ zone عشان كل frame ما يشغّل change detection
+          this.zone.runOutsideAngular(() => this.runSequence());
 
           this.observer?.disconnect();
         }
@@ -148,10 +160,23 @@ export class AboutComponent implements AfterViewInit, OnDestroy {
     );
 
     this.observer.observe(this.sectionRootRef.nativeElement);
+
+    this.zone.runOutsideAngular(() => {
+      this.visibilityObserver = new IntersectionObserver(
+        ([entry]) => {
+          this.sectionVisible = entry.isIntersecting;
+          this.syncAmbient();
+        },
+        { rootMargin: '100px' },
+      );
+
+      this.visibilityObserver.observe(this.sectionRootRef.nativeElement);
+    });
   }
 
   ngOnDestroy(): void {
     this.observer?.disconnect();
+    this.visibilityObserver?.disconnect();
     this.animationContext?.revert();
   }
 
@@ -352,17 +377,30 @@ export class AboutComponent implements AfterViewInit, OnDestroy {
         )
 
         .add(() => {
-          this.startBadgeGlow();
-          this.startTitleLightSweep();
-          this.startTypewriter();
-          this.startCodeCardFloat();
-          this.startBioHighlight();
+          // جوه الـ context عشان الـ loops تتقفل مع revert() لما الصفحة تتشال
+          this.animationContext?.add(() => {
+            this.ambient = [
+              this.startBadgeGlow(),
+              this.startTitleLightSweep(),
+              this.startTypewriter(),
+              this.startCodeCardFloat(),
+              ...this.startBioHighlight(),
+            ];
+
+            this.syncAmbient();
+          });
         });
     }, this.sectionRootRef.nativeElement);
   }
 
-  private startBadgeGlow(): void {
-    gsap.to(this.badgeRef.nativeElement, {
+  private syncAmbient(): void {
+    this.ambient.forEach((a) =>
+      this.sectionVisible ? a.resume() : a.pause(),
+    );
+  }
+
+  private startBadgeGlow(): gsap.core.Tween {
+    return gsap.to(this.badgeRef.nativeElement, {
       boxShadow:
         '0 0 0 3px rgba(34,197,94,0.10), 0 0 22px rgba(34,197,94,0.08)',
       duration: 1.8,
@@ -373,7 +411,7 @@ export class AboutComponent implements AfterViewInit, OnDestroy {
     });
   }
 
-  private startTitleLightSweep(): void {
+  private startTitleLightSweep(): gsap.core.Timeline {
     gsap.set(this.mainTitleRef.nativeElement, {
       color: '#F5F5F0',
     });
@@ -394,9 +432,11 @@ export class AboutComponent implements AfterViewInit, OnDestroy {
         duration: 1.1,
         ease: 'power2.out',
       });
+
+    return timeline;
   }
 
-  private startTypewriter(): void {
+  private startTypewriter(): gsap.core.Timeline {
     const el = this.typedRoleRef.nativeElement;
 
     const timeline = gsap.timeline({
@@ -453,37 +493,41 @@ export class AboutComponent implements AfterViewInit, OnDestroy {
           duration: 0.5,
         },
       );
+
+    return timeline;
   }
 
-  private startBioHighlight(): void {
+  private startBioHighlight(): gsap.core.Tween[] {
     const words = this.bioWords.toArray().map((word) => word.nativeElement);
 
     if (!words.length) {
-      return;
+      return [];
     }
 
     const importantWords = ['Angular', 'React.', 'C#,', '.NET,'];
 
-    importantWords.forEach((word) => {
+    return importantWords.flatMap((word) => {
       const element = words.find((item) => item.textContent?.trim() === word);
 
       if (!element) {
-        return;
+        return [];
       }
 
-      gsap.to(element, {
-        color: '#60A5FA',
-        duration: 0.8,
-        repeat: -1,
-        yoyo: true,
-        repeatDelay: 4,
-        ease: 'sine.inOut',
-      });
+      return [
+        gsap.to(element, {
+          color: '#60A5FA',
+          duration: 0.8,
+          repeat: -1,
+          yoyo: true,
+          repeatDelay: 4,
+          ease: 'sine.inOut',
+        }),
+      ];
     });
   }
 
-  private startCodeCardFloat(): void {
-    gsap.to(this.codeCardRef.nativeElement, {
+  private startCodeCardFloat(): gsap.core.Tween {
+    return gsap.to(this.codeCardRef.nativeElement, {
       y: -4,
       duration: 4.5,
       repeat: -1,

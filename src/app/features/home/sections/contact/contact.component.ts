@@ -2,11 +2,13 @@ import {
   AfterViewInit,
   Component,
   ElementRef,
+  NgZone,
   OnDestroy,
   OnInit,
   QueryList,
   ViewChild,
   ViewChildren,
+  inject,
 } from '@angular/core';
 
 import { FormsModule } from '@angular/forms';
@@ -45,9 +47,18 @@ export class ContactComponent implements OnInit, AfterViewInit, OnDestroy {
     return `https://wa.me/${this.whatsappNumber}`;
   }
 
+  get telLink(): string {
+    return `tel:+${this.whatsappNumber}`;
+  }
+
   get mailtoLink(): string {
     return `mailto:${this.email}`;
   }
+
+  private readonly zone = inject(NgZone);
+  private idleActive = false;
+  private visibilityObserver?: IntersectionObserver;
+  private resizeObserver?: ResizeObserver;
 
   @ViewChild('sectionRoot')
   sectionRootRef!: ElementRef<HTMLElement>;
@@ -116,7 +127,9 @@ export class ContactComponent implements OnInit, AfterViewInit, OnDestroy {
   };
 
   sending = false;
+  sent = false;
   errorMessage = '';
+  invalidField: keyof ContactFormData | null = null;
 
   private readonly DRAFT_KEY = 'contact-draft';
 
@@ -157,7 +170,25 @@ export class ContactComponent implements OnInit, AfterViewInit, OnDestroy {
       return;
     }
 
-    this.startTabsIdleMotion();
+    // Idle float runs outside Angular and only while the section is on screen.
+    this.zone.runOutsideAngular(() => {
+      this.startTabsIdleMotion();
+
+      this.visibilityObserver = new IntersectionObserver(
+        (entries) => this.setIdleActive(entries[0].isIntersecting),
+        { rootMargin: '100px' },
+      );
+      this.visibilityObserver.observe(this.sectionRootRef.nativeElement);
+
+      // Keep the tab indicator aligned on resize / rotation.
+      const tabsGrid = this.activeIndicatorRef.nativeElement.parentElement;
+      if (tabsGrid) {
+        this.resizeObserver = new ResizeObserver(() =>
+          this.positionIndicator(this.activeIndex, false),
+        );
+        this.resizeObserver.observe(tabsGrid);
+      }
+    });
 
     this.observer = new IntersectionObserver(
       (entries) => {
@@ -184,9 +215,9 @@ export class ContactComponent implements OnInit, AfterViewInit, OnDestroy {
       clearInterval(this.clockTimer);
     }
 
-    if (this.tabsIdleTicker) {
-      gsap.ticker.remove(this.tabsIdleTicker);
-    }
+    this.visibilityObserver?.disconnect();
+    this.resizeObserver?.disconnect();
+    this.setIdleActive(false);
 
     this.observer?.disconnect();
 
@@ -341,17 +372,36 @@ export class ContactComponent implements OnInit, AfterViewInit, OnDestroy {
       return;
     }
 
+    icons.forEach((icon) => (icon.style.willChange = 'transform'));
+
+    // Writes transform directly; gsap.set every frame was the cost.
     this.tabsIdleTicker = (time: number) => {
-      icons.forEach((icon, index) => {
-        const phase = index * 1.35;
-
-        gsap.set(icon, {
-          y: Math.sin(time * 1.05 + phase) * 2,
-        });
-      });
+      for (let i = 0; i < icons.length; i++) {
+        const y = Math.sin(time * 1.05 + i * 1.35) * 2;
+        icons[i].style.transform = `translate3d(0, ${y}px, 0)`;
+      }
     };
+  }
 
-    gsap.ticker.add(this.tabsIdleTicker);
+  private setIdleActive(active: boolean): void {
+    if (!this.tabsIdleTicker || active === this.idleActive) {
+      return;
+    }
+
+    this.idleActive = active;
+
+    if (active) {
+      gsap.ticker.add(this.tabsIdleTicker);
+    } else {
+      gsap.ticker.remove(this.tabsIdleTicker);
+    }
+  }
+
+  private get activeIndex(): number {
+    return Math.max(
+      0,
+      this.channels.findIndex((c) => c.id === this.activeChannel),
+    );
   }
 
   private positionIndicator(
@@ -432,11 +482,27 @@ export class ContactComponent implements OnInit, AfterViewInit, OnDestroy {
           opacity: 1,
           y: 0,
           filter: 'blur(0px)',
+          clearProps: 'filter',
           duration: 0.35,
           ease: 'power3.out',
         },
       );
     });
+  }
+
+  onTabKeydown(event: KeyboardEvent, index: number): void {
+    const last = this.channels.length - 1;
+    let next = index;
+
+    if (event.key === 'ArrowRight') next = index === last ? 0 : index + 1;
+    else if (event.key === 'ArrowLeft') next = index === 0 ? last : index - 1;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = last;
+    else return;
+
+    event.preventDefault();
+    this.setChannel(this.channels[next].id, next);
+    this.channelTabBtns.toArray()[next]?.nativeElement.focus();
   }
 
   onTabEnter(element: HTMLElement): void {
@@ -488,6 +554,11 @@ export class ContactComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   saveDraft(): void {
+    if (this.invalidField) {
+      this.invalidField = null;
+      this.errorMessage = '';
+    }
+
     try {
       sessionStorage.setItem(
         this.DRAFT_KEY,
@@ -560,16 +631,43 @@ export class ContactComponent implements OnInit, AfterViewInit, OnDestroy {
     this.clockTimer = setInterval(update, 30_000);
   }
 
+  private validate(): { field: keyof ContactFormData; message: string } | null {
+    const { name, email, message } = this.formData;
+
+    if (!name.trim()) {
+      return { field: 'name', message: 'Please enter your name.' };
+    }
+    if (!email.trim()) {
+      return { field: 'email', message: 'Please enter your email.' };
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) {
+      return {
+        field: 'email',
+        message: 'That email address doesn\'t look right. Please check it.',
+      };
+    }
+    if (!message.trim()) {
+      return { field: 'message', message: 'Please write a short message.' };
+    }
+
+    return null;
+  }
+
   async onSubmit(): Promise<void> {
-    if (
-      !this.formData.name.trim() ||
-      !this.formData.email.trim() ||
-      !this.formData.message.trim()
-    ) {
-      this.errorMessage = 'Please fill in all fields.';
+    if (this.sending) {
       return;
     }
 
+    const problem = this.validate();
+
+    if (problem) {
+      this.invalidField = problem.field;
+      this.errorMessage = problem.message;
+      document.getElementById(`contact-${problem.field}`)?.focus();
+      return;
+    }
+
+    this.invalidField = null;
     this.errorMessage = '';
     this.sending = true;
 
@@ -582,9 +680,9 @@ export class ContactComponent implements OnInit, AfterViewInit, OnDestroy {
         this.EMAILJS_SERVICE_ID,
         this.EMAILJS_TEMPLATE_ID,
         {
-          from_name: this.formData.name,
-          from_email: this.formData.email,
-          message: this.formData.message,
+          from_name: this.formData.name.trim(),
+          from_email: this.formData.email.trim(),
+          message: this.formData.message.trim(),
         },
       );
 
@@ -659,6 +757,7 @@ export class ContactComponent implements OnInit, AfterViewInit, OnDestroy {
 
     const finish = () => {
       this.sending = false;
+      this.sent = true;
 
       this.formData = {
         name: '',
@@ -705,16 +804,49 @@ export class ContactComponent implements OnInit, AfterViewInit, OnDestroy {
       .add(finish);
   }
 
+  sendAnother(): void {
+    const wrapper = this.envelopeWrapRef.nativeElement;
+    const form = this.envelopeFormRef.nativeElement;
+    const success = this.successPanelRef.nativeElement;
+
+    const showForm = () => {
+      this.sent = false;
+      wrapper.style.minHeight = '';
+      gsap.set(success, { pointerEvents: 'none' });
+      gsap.set(form, { clearProps: 'display' });
+      document.getElementById('contact-name')?.focus();
+    };
+
+    if (this.reducedMotion) {
+      gsap.set(success, { opacity: 0 });
+      gsap.set(form, { clearProps: 'opacity,transform' });
+      showForm();
+      return;
+    }
+
+    gsap
+      .timeline()
+      .to(success, { opacity: 0, duration: 0.25, ease: 'power2.out' })
+      .add(showForm)
+      .fromTo(
+        form,
+        { opacity: 0, y: 10 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.35,
+          ease: 'power2.out',
+          clearProps: 'opacity,transform',
+        },
+      );
+  }
+
   private playSuccessCelebration(): void {
     const success = this.successPanelRef.nativeElement;
 
     const circle = success.querySelector(
       '[data-success-circle]',
     ) as HTMLElement | null;
-
-    const check = success.querySelector(
-      '[data-success-check]',
-    ) as SVGPathElement | null;
 
     const heading = success.querySelector(
       '[data-success-heading]',
@@ -757,17 +889,6 @@ export class ContactComponent implements OnInit, AfterViewInit, OnDestroy {
       });
     }
 
-    let checkLength = 0;
-
-    if (check) {
-      checkLength = check.getTotalLength();
-
-      gsap.set(check, {
-        strokeDasharray: checkLength,
-        strokeDashoffset: checkLength,
-      });
-    }
-
     const timeline = gsap.timeline();
 
     if (circle) {
@@ -776,18 +897,6 @@ export class ContactComponent implements OnInit, AfterViewInit, OnDestroy {
         duration: 0.45,
         ease: 'back.out(2.4)',
       });
-    }
-
-    if (check) {
-      timeline.to(
-        check,
-        {
-          strokeDashoffset: 0,
-          duration: 0.35,
-          ease: 'power2.out',
-        },
-        '-=0.15',
-      );
     }
 
     if (sparks.length) {

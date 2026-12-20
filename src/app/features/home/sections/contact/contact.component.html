@@ -21,7 +21,7 @@
       </h2>
 
       <p class="mx-auto max-w-2xl text-base leading-relaxed text-text-secondary md:text-lg">
-        Have a project in mind, an opportunity to work together?
+        Have a project in mind, or an opportunity to work together?
         Choose a channel below or send me a message directly.
       </p>
 
@@ -52,15 +52,15 @@
         </div>
 
         <!-- Channel Tabs -->
-        <div class="relative mb-6 grid grid-cols-3 gap-1.5 rounded-2xl border border-blue-400/10 bg-bg-raised/45 p-1.5 backdrop-blur-md">
-          <div class="pointer-events-none absolute bottom-1.5 left-1.5 top-1.5 rounded-xl border border-blue-400/25 bg-blue-500/[0.08] shadow-[0_0_24px_rgba(59,130,246,0.08)]" #activeIndicator style="width: 0"></div>
+        <div class="relative mb-6 grid grid-cols-3 gap-1.5 rounded-2xl border border-blue-400/10 bg-bg-raised/45 p-1.5 backdrop-blur-md" role="tablist" aria-label="Contact channel">
+          <div class="pointer-events-none absolute bottom-1.5 left-0 top-1.5 rounded-xl border border-blue-400/25 bg-blue-500/[0.08] shadow-[0_0_24px_rgba(59,130,246,0.08)]" #activeIndicator style="width: 0"></div>
 
           @for (
             channel of channels;
             track channel.id;
             let i = $index
           ) {
-            <button class="group relative z-10 flex min-h-[82px] flex-col items-center justify-center gap-1.5 rounded-xl px-2 py-3 font-oswald text-sm text-text-tertiary transition-colors duration-300 hover:text-text-primary sm:min-h-[88px] sm:px-3 sm:py-4" type="button" #channelTabBtn [class.text-blue-300]="activeChannel === channel.id" (click)="setChannel(channel.id, i)" (mouseenter)="onTabEnter($any($event.currentTarget))" (mouseleave)="onTabLeave($any($event.currentTarget))">
+            <button class="group relative z-10 flex min-h-[82px] flex-col items-center justify-center gap-1.5 rounded-xl px-2 py-3 font-oswald text-sm text-text-tertiary transition-colors duration-300 hover:text-text-primary sm:min-h-[88px] sm:px-3 sm:py-4" type="button" role="tab" aria-controls="contact-panel" [id]="'contact-tab-' + channel.id" [attr.aria-selected]="activeChannel === channel.id" [attr.tabindex]="activeChannel === channel.id ? 0 : -1" (keydown)="onTabKeydown($event, i)" #channelTabBtn [class.text-blue-300]="activeChannel === channel.id" (click)="setChannel(channel.id, i)" (mouseenter)="onTabEnter($any($event.currentTarget))" (mouseleave)="onTabLeave($any($event.currentTarget))">
               <span class="inline-flex items-center justify-center transition-colors duration-300" #tabIcon [class.text-blue-400]="activeChannel === channel.id">
                 @switch (channel.id) {
 
@@ -108,7 +108,7 @@
         <div class="relative min-h-[178px]">
 
           @if (activeChannel === 'email') {
-            <div class="rounded-2xl border border-blue-400/10 bg-bg-raised/55 p-6 backdrop-blur-md transition-colors duration-300 md:p-7" #channelPanel>
+            <div class="rounded-2xl border border-blue-400/10 bg-bg-raised/55 p-6 backdrop-blur-md transition-colors duration-300 md:p-7" id="contact-panel" role="tabpanel" aria-labelledby="contact-tab-email" #channelPanel>
               <div class="mb-6 flex items-start justify-between gap-5">
                 <div>
                   <p class="mb-2 text-xs font-oswald uppercase tracking-[0.18em] text-text-tertiary">
@@ -140,7 +140,7 @@
           }
 
           @if (activeChannel === 'phone') {
-            <div class="rounded-2xl border border-blue-400/10 bg-bg-raised/55 p-6 backdrop-blur-md md:p-7" #channelPanel>
+            <div class="rounded-2xl border border-blue-400/10 bg-bg-raised/55 p-6 backdrop-blur-md md:p-7" id="contact-panel" role="tabpanel" aria-labelledby="contact-tab-phone" #channelPanel>
               <div class="mb-6 flex items-start justify-between gap-5">
                 <div>
                   <p class="mb-2 text-xs font-oswald uppercase tracking-[0.18em] text-text-tertiary">
@@ -157,9 +157,9 @@
                 </span>
               </div>
 
-              <p class="mb-5 font-mono text-lg text-text-primary">
+              <a class="mb-5 inline-block font-mono text-lg text-text-primary transition-colors hover:text-blue-300" [href]="telLink" [attr.aria-label]="'Call ' + phoneDisplay">
                 {{ phoneDisplay }}
-              </p>
+              </a>
 
               <a class="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-text-primary px-5 py-2.5 text-sm font-oswald text-bg-base" [href]="whatsappLink" target="_blank" rel="noopener noreferrer">
                 <span class="absolute inset-0 origin-left scale-x-0 bg-whatsapp transition-transform duration-500 ease-out group-hover:scale-x-100"></span>
@@ -174,7 +174,7 @@
           }
 
           @if (activeChannel === 'location') {
-            <div class="rounded-2xl border border-blue-400/10 bg-bg-raised/55 p-6 backdrop-blur-md md:p-7" #channelPanel>
+            <div class="rounded-2xl border border-blue-400/10 bg-bg-raised/55 p-6 backdrop-blur-md md:p-7" id="contact-panel" role="tabpanel" aria-labelledby="contact-tab-location" #channelPanel>
               <div class="mb-6 flex items-start justify-between gap-5">
                 <div>
                   <p class="mb-2 text-xs font-oswald uppercase tracking-[0.18em] text-text-tertiary">
@@ -208,7 +208,7 @@
 
       <!-- Message Console -->
       <div class="relative" #envelopeWrap style="opacity: 0">
-        <form class="relative overflow-hidden rounded-2xl border border-blue-400/10 bg-bg-raised/55 backdrop-blur-md" #envelopeForm (ngSubmit)="onSubmit()">
+        <form class="relative overflow-hidden rounded-2xl border border-blue-400/10 bg-bg-raised/55 backdrop-blur-md" #envelopeForm novalidate (ngSubmit)="onSubmit()">
           <div class="flex items-center justify-between border-b border-border-subtle px-6 py-4 md:px-8">
             <div>
               <p class="text-xs font-oswald uppercase tracking-[0.18em] text-text-tertiary">
@@ -239,7 +239,7 @@
                 </span>
               </div>
 
-              <input class="w-full border-b border-border-subtle bg-transparent px-0 py-3 text-sm text-text-primary outline-none transition-colors duration-300 placeholder:text-text-tertiary focus:border-blue-500" id="contact-name" name="name" type="text" autocomplete="name" required [(ngModel)]="formData.name" (ngModelChange)="saveDraft()" (focus)="onFieldFocus($any($event.currentTarget))" (blur)="onFieldBlur($any($event.currentTarget))" placeholder="Your name">
+              <input class="w-full border-b border-border-subtle bg-transparent px-0 py-3 text-sm text-text-primary outline-none transition-colors duration-300 placeholder:text-text-tertiary focus:border-blue-500" id="contact-name" name="name" type="text" [attr.aria-invalid]="invalidField === 'name'" [style.border-bottom-color]="invalidField === 'name' ? '#f87171' : null" autocomplete="name" required [(ngModel)]="formData.name" (ngModelChange)="saveDraft()" (focus)="onFieldFocus($any($event.currentTarget))" (blur)="onFieldBlur($any($event.currentTarget))" placeholder="Your name">
             </div>
 
             <!-- Email -->
@@ -254,7 +254,7 @@
                 </span>
               </div>
 
-              <input class="w-full border-b border-border-subtle bg-transparent px-0 py-3 text-sm text-text-primary outline-none transition-colors duration-300 placeholder:text-text-tertiary focus:border-blue-500" id="contact-email" name="email" type="email" autocomplete="email" required [(ngModel)]="formData.email" (ngModelChange)="saveDraft()" (focus)="onFieldFocus($any($event.currentTarget))" (blur)="onFieldBlur($any($event.currentTarget))" placeholder="you@gmail.com">
+              <input class="w-full border-b border-border-subtle bg-transparent px-0 py-3 text-sm text-text-primary outline-none transition-colors duration-300 placeholder:text-text-tertiary focus:border-blue-500" id="contact-email" name="email" type="email" [attr.aria-invalid]="invalidField === 'email'" [style.border-bottom-color]="invalidField === 'email' ? '#f87171' : null" autocomplete="email" required [(ngModel)]="formData.email" (ngModelChange)="saveDraft()" (focus)="onFieldFocus($any($event.currentTarget))" (blur)="onFieldBlur($any($event.currentTarget))" placeholder="you@gmail.com">
             </div>
 
             <!-- Message -->
@@ -269,11 +269,11 @@
                 </span>
               </div>
 
-              <textarea class="w-full resize-none border-b border-border-subtle bg-transparent px-0 py-3 text-sm leading-relaxed text-text-primary outline-none transition-colors duration-300 placeholder:text-text-tertiary focus:border-blue-500" id="contact-message" name="message" rows="5" required [(ngModel)]="formData.message" (ngModelChange)="saveDraft()" (focus)="onFieldFocus($any($event.currentTarget))" (blur)="onFieldBlur($any($event.currentTarget))" placeholder="Tell me a little about your project , opportunity..."></textarea>
+              <textarea class="w-full resize-none border-b border-border-subtle bg-transparent px-0 py-3 text-sm leading-relaxed text-text-primary outline-none transition-colors duration-300 placeholder:text-text-tertiary focus:border-blue-500" id="contact-message" name="message" [attr.aria-invalid]="invalidField === 'message'" [style.border-bottom-color]="invalidField === 'message' ? '#f87171' : null" rows="5" required [(ngModel)]="formData.message" (ngModelChange)="saveDraft()" (focus)="onFieldFocus($any($event.currentTarget))" (blur)="onFieldBlur($any($event.currentTarget))" placeholder="Tell me a little about your project or opportunity..."></textarea>
             </div>
 
             @if (errorMessage) {
-              <div class="rounded-xl border border-red-400/20 bg-red-400/5 px-4 py-3">
+              <div class="rounded-xl border border-red-400/20 bg-red-400/5 px-4 py-3" role="alert">
                 <p class="text-sm leading-relaxed text-red-400">
                   {{ errorMessage }}
                 </p>
@@ -303,7 +303,7 @@
         </form>
 
         <!-- Success -->
-        <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-blue-400/15 bg-bg-raised/95 p-8 text-center opacity-0 backdrop-blur-md" #successPanel>
+        <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-blue-400/15 bg-bg-raised/95 p-8 text-center opacity-0 backdrop-blur-md" role="status" [attr.aria-hidden]="!sent" #successPanel>
           <div class="relative mb-5">
 
             <div class="flex h-16 w-16 items-center justify-center rounded-full border border-blue-400/30 bg-blue-500/10 shadow-[0_0_30px_rgba(59,130,246,0.14)]" data-success-circle>
@@ -324,6 +324,12 @@
             Thank you for reaching out — I'd genuinely love the chance
             to work with you. I'll get back to you soon.
           </p>
+
+          @if (sent) {
+            <button class="mt-6 rounded-full border border-border-subtle px-5 py-2 text-xs font-oswald text-text-secondary transition-colors duration-300 hover:border-blue-400/40 hover:text-blue-300" type="button" (click)="sendAnother()">
+              Send another message
+            </button>
+          }
         </div>
       </div>
 

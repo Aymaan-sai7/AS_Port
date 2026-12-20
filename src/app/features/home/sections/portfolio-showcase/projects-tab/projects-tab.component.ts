@@ -45,6 +45,7 @@ export class ProjectsTabComponent implements OnInit, OnDestroy {
   visibleProjectsCount = 6;
 
   private readonly galleryStates = new Map<string, GalleryState>();
+  private readonly preloaded = new Set<string>();
   private readonly galleryTimers = new Map<
     string,
     ReturnType<typeof setInterval>
@@ -131,6 +132,14 @@ export class ProjectsTabComponent implements OnInit, OnDestroy {
     ) as HTMLElement[];
 
     gsap.killTweensOf([card, ...siblings]);
+
+    // Explicit start value so GSAP can interpolate the filter.
+    for (const sibling of siblings) {
+      if (!sibling.style.filter) {
+        sibling.style.filter = 'blur(0px) brightness(1)';
+      }
+    }
+
     gsap.to(card, {
       scale: 1.035,
       zIndex: 20,
@@ -175,7 +184,7 @@ export class ProjectsTabComponent implements OnInit, OnDestroy {
       transformPerspective: 900,
       duration: 0.35,
       ease: 'power2.out',
-      overwrite: true,
+      overwrite: 'auto',
     });
   }
 
@@ -203,6 +212,7 @@ export class ProjectsTabComponent implements OnInit, OnDestroy {
       scale: 1,
       opacity: 1,
       filter: 'blur(0px) brightness(1)',
+      clearProps: 'filter',
       duration: 0.45,
       ease: 'power2.out',
     });
@@ -247,10 +257,21 @@ export class ProjectsTabComponent implements OnInit, OnDestroy {
       return;
     }
     this.stopGalleryCycle(project.slug);
+    this.preloadImages(project);
     this.galleryTimers.set(
       project.slug,
       setInterval(() => this.advanceGallery(project, card), 1800),
     );
+  }
+
+  // Warm the cache so the crossfade never reveals an unloaded image.
+  private preloadImages(project: Project): void {
+    for (const url of this.getProjectImages(project)) {
+      if (!this.preloaded.has(url)) {
+        this.preloaded.add(url);
+        new Image().src = url;
+      }
+    }
   }
 
   private advanceGallery(project: Project, card: HTMLElement): void {

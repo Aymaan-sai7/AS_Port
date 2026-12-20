@@ -67,11 +67,18 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
 
   readonly roleLine = 'Full-stack developer';
 
-  readonly techLine = 'Angular · .Net core';
+  readonly techLine = 'Angular · .NET Core';
 
   private animationContext?: gsap.Context;
 
   private resizeObserver?: ResizeObserver;
+
+  private visibilityObserver?: IntersectionObserver;
+
+  /** الأنيميشنز المستمرة (لمعة الاسم، الدواير، الطفو): بتقف لما الهيرو يخرج من الشاشة */
+  private ambient: gsap.core.Animation[] = [];
+
+  private heroVisible = true;
 
   constructor(private readonly zone: NgZone) {
     this.socials = SOCIAL_LINKS.map((s) => ({
@@ -95,11 +102,13 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
     }
 
     // GSAP برا الـ zone عشان كل frame ما يشغّل change detection
+    this.zone.runOutsideAngular(() => this.pauseWhenOffscreen());
     this.zone.runOutsideAngular(() => this.runSequence());
   }
 
   ngOnDestroy(): void {
     this.resizeObserver?.disconnect();
+    this.visibilityObserver?.disconnect();
     this.animationContext?.revert();
   }
 
@@ -123,6 +132,23 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
     this.resizeObserver.observe(root);
     this.resizeObserver.observe(this.heroContentRef.nativeElement);
     this.resizeObserver.observe(image);
+  }
+
+  /** بيوقف الأنيميشنز المستمرة لما الهيرو يخرج من الشاشة ويكمّلها لما يرجع */
+  private pauseWhenOffscreen(): void {
+    this.visibilityObserver = new IntersectionObserver(
+      ([entry]) => {
+        this.heroVisible = entry.isIntersecting;
+        this.syncAmbient();
+      },
+      { rootMargin: '100px' },
+    );
+
+    this.visibilityObserver.observe(this.heroRootRef.nativeElement);
+  }
+
+  private syncAmbient(): void {
+    this.ambient.forEach((a) => (this.heroVisible ? a.resume() : a.pause()));
   }
 
   private setReducedMotionState(): void {
@@ -240,6 +266,7 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
             opacity: 1,
             y: 0,
             filter: 'blur(0px)',
+            clearProps: 'filter',
             duration: 0.6,
             stagger: 0.055,
             ease: 'power3.out',
@@ -276,6 +303,7 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
             opacity: 1,
             y: 0,
             filter: 'blur(0px)',
+            clearProps: 'filter',
             duration: 0.5,
             stagger: 0.035,
             ease: 'power3.out',
@@ -319,9 +347,15 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
         // الأنيميشنز المستمرة جوه الـ context عشان تتقفل مع revert()
         .add(() => {
           this.animationContext?.add(() => {
-            this.startBlueLightSweep(nameSpans);
-            this.startRingsPulse();
-            this.startImageFloat(this.imageWrapRef.nativeElement);
+            const sweep = this.startBlueLightSweep(nameSpans);
+
+            this.ambient = [
+              ...(sweep ? [sweep] : []),
+              ...this.startRingsPulse(),
+              this.startImageFloat(this.imageWrapRef.nativeElement),
+            ];
+
+            this.syncAmbient();
           });
         });
     });
@@ -360,9 +394,11 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
   }
 
   /** لمعة زرقا بتعدّي على الاسم كل فترة */
-  private startBlueLightSweep(spans: HTMLElement[]): void {
+  private startBlueLightSweep(
+    spans: HTMLElement[],
+  ): gsap.core.Timeline | undefined {
     if (!spans.length) {
-      return;
+      return undefined;
     }
 
     const baseColor = '#F5F5F0';
@@ -392,20 +428,22 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
         stagger: 0.035,
         ease: 'power2.out',
       });
+
+    return timeline;
   }
 
   /** دواير بتتوسّع ببطء ورا الصورة */
-  private startRingsPulse(): void {
+  private startRingsPulse(): gsap.core.Tween[] {
     const ringEls = this.rings.map((ring) => ring.nativeElement);
 
     if (!ringEls.length) {
-      return;
+      return [];
     }
 
-    ringEls.forEach((ring, index) => {
+    return ringEls.map((ring, index) => {
       const delay = index * 1.7;
 
-      gsap.fromTo(
+      return gsap.fromTo(
         ring,
         {
           opacity: 0,
@@ -428,8 +466,8 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
   }
 
   /** طفو خفيف جداً للصورة */
-  private startImageFloat(el: HTMLElement): void {
-    gsap.to(el, {
+  private startImageFloat(el: HTMLElement): gsap.core.Tween {
+    return gsap.to(el, {
       y: -7,
       duration: 4.5,
       repeat: -1,

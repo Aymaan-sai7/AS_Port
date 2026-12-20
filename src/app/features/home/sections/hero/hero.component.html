@@ -1,38 +1,35 @@
-<section
-  #heroRoot
-  class="relative h-screen min-h-[600px] overflow-hidden
+<section class="relative h-screen min-h-[600px] overflow-hidden
          [--gap:clamp(2rem,6vw,6rem)]
          [--img:clamp(190px,min(30vh,62vw),300px)]
          md:[--img:clamp(260px,min(40vh,50vw),420px)]
          lg:[--img:clamp(300px,min(58vh,34vw),500px)]
          [--fs:clamp(2rem,6vw,3.25rem)]
          lg:[--fs:clamp(1.9rem,3.6vw,3.5rem)]
-         [--clear:calc(var(--img)_/_2_+_var(--gap))]"
->
+         [--clear:calc(var(--img)_/_2_+_var(--gap))]" #heroRoot>
 
-  <!-- =========================================================
+  <!--
        Animated Background
        (بيقرأ --img و --clear من السكشن،
         و --cy بيتكتب من الـTS حسب مركز الصورة الفعلي)
-       ========================================================= -->
+       -->
 
   <app-animated-background variant="hero"></app-animated-background>
 
 
-  <!-- =========================================================
+  <!-- 
        Hero Content
-       ========================================================= -->
+        -->
 
   <div class="absolute inset-0 z-10 flex items-center justify-center px-4 pt-20 sm:px-8 sm:pt-24 lg:pt-20">
 
-    <div #heroContent class="flex w-full max-w-[1400px] flex-col items-center justify-center gap-5 lg:flex-row lg:gap-[var(--gap)]">
+    <div class="flex w-full max-w-[1400px] flex-col items-center justify-center gap-5 lg:flex-row lg:gap-[var(--gap)]" #heroContent>
 
 
-      <!-- =====================================================
+      <!-- 
            LEFT SIDE
            Hello + Name
            (أول حاجة على الموبايل، شمال على lg+)
-           ===================================================== -->
+            -->
 
       <div class="order-1 flex min-w-0 flex-col items-center text-center lg:flex-1 lg:items-end lg:text-right">
 
@@ -40,7 +37,7 @@
             font-size: clamp(1.1rem, 2.5vw, 1.6rem);
             opacity: 0;
           ">
-          Hallo, I'm
+          Hello, I'm
         </p>
 
         <h1 class="w-full font-fraunces font-bold leading-tight text-text-primary lg:leading-[0.95]" #headline style="font-size: var(--fs);">
@@ -50,11 +47,11 @@
       </div>
 
 
-      <!-- =====================================================
+      <!-- 
            CENTER
            Profile Image + Rings
            (تاني حاجة على الموبايل، في النص على lg+)
-           ===================================================== -->
+            -->
 
       <div class="relative isolate order-2 h-[var(--img)] shrink-0" #imageWrap style="opacity: 0">
 
@@ -89,23 +86,16 @@
 
         </div>
 
-        <img
-          class="relative z-10 h-full w-auto object-contain"
-          ngSrc="portfolio2.webp"
-          width="600"
-          height="600"
-          priority
-          alt="Ayman Said"
-        >
+        <img class="relative z-10 h-full w-auto object-contain" alt="Ayman Said" ngSrc="portfolio2.webp" width="600" height="600" priority>
 
       </div>
 
 
-      <!-- =====================================================
+      <!-- 
            RIGHT SIDE
            Creative + Role + Stack
            (التخصص: تالت حاجة على الموبايل، يمين على lg+)
-           ===================================================== -->
+            -->
 
       <div class="order-3 min-w-0 text-center lg:flex-1 lg:text-left">
 
@@ -130,9 +120,9 @@
       </div>
 
 
-      <!-- =====================================================
+      <!-- 
            Social Row (موبايل وتابلت فقط، تحت lg)
-           ===================================================== -->
+            -->
 
       <div class="order-4 mt-1 flex items-center gap-1.5 lg:hidden" #socialRow style="opacity: 0">
 
@@ -151,10 +141,10 @@
   </div>
 
 
-  <!-- =========================================================
+  <!-- 
        Social Dock (lg+ فقط)
        fixed: بيفضل ثابت على الشاشة وانت بتعمل scroll
-       ========================================================= -->
+        -->
 
   <div class="pointer-events-none fixed inset-y-0 right-3 z-40 hidden items-center lg:flex" #socialDock style="opacity: 0">
 
