@@ -38,22 +38,22 @@ module.exports = {
           cursor: 'rgb(var(--color-syntax-cursor) / <alpha-value>)',
         },
       },
-fontFamily: {
-  oswald: ['Oswald', 'sans-serif'],
-  fraunces: ['Fraunces', 'serif'],
-  mono: ['"JetBrains Mono"', 'monospace'],
-},
+      fontFamily: {
+        oswald: ['"Oswald Variable"', 'Oswald', 'sans-serif'],
+        fraunces: ['"Fraunces Variable"', 'Fraunces', 'serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
+      },
       maxWidth: { content: '1200px' },
-  width: { 'nav-full': '80%', 'nav-shrink': '60%' },
-  keyframes: {
-    marquee: {
-      '0%': { transform: 'translateX(0%)' },
-      '100%': { transform: 'translateX(-50%)' },
-    },
-  },
-  animation: {
-    marquee: 'marquee 22s linear infinite',
-  },
+      width: { 'nav-full': '80%', 'nav-shrink': '60%' },
+      keyframes: {
+        marquee: {
+          '0%': { transform: 'translateX(0%)' },
+          '100%': { transform: 'translateX(-50%)' },
+        },
+      },
+      animation: {
+        marquee: 'marquee 22s linear infinite',
+      },
     },
   },
   plugins: [],

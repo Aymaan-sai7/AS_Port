@@ -27,6 +27,9 @@
               }
             ],
             "styles": [
+              "@fontsource-variable/fraunces/wght.css",
+              "@fontsource-variable/fraunces/wght-italic.css",
+              "@fontsource-variable/oswald/wght.css",
               "src/styles.css"
             ],
             "scripts": []
