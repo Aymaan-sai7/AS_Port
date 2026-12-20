@@ -39,8 +39,8 @@ module.exports = {
         },
       },
       fontFamily: {
-        oswald: ['"Oswald Variable"', 'Oswald', 'sans-serif'],
-        fraunces: ['"Fraunces Variable"', 'Fraunces', 'serif'],
+        oswald: ['Oswald', 'sans-serif'],
+        fraunces: ['Fraunces', 'serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
       },
       maxWidth: { content: '1200px' },

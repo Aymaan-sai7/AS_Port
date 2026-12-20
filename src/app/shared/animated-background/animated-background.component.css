@@ -602,6 +602,7 @@
   .stage { justify-content: center; padding-right: 0; }
   .floor-grid { background-size: 56px 56px; }
   .frag { display: none; }
+  .cell:nth-child(2n) { display: none; }
 }
 
 /* ---------- Reduced motion ---------- */

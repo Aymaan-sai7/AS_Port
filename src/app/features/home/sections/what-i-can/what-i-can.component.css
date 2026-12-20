@@ -252,6 +252,13 @@
   box-shadow: 0 20px 70px rgba(0, 0, 0, 0.2);
 }
 
+@media (max-width: 768px) {
+  .case-panel {
+    backdrop-filter: none;
+    background: linear-gradient(145deg, rgba(7, 10, 15, 0.93), rgba(3, 5, 7, 0.84));
+  }
+}
+
 /* Case header */
 
 .case-header {
