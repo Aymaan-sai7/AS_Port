@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { siFacebook, siGithub, siInstagram } from 'simple-icons';
 
@@ -167,9 +167,13 @@ export function getSkillIcon(skillName: string): SkillIconInfo | null {
   return SKILL_ICONS[skillName] ?? null;
 }
 
+// One SafeHtml per icon, so [innerHTML] gets the same object every change detection.
+const SAFE_CONTENT_CACHE = new Map<string, SafeHtml>();
+
 @Component({
   selector: 'app-icon',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <svg
       [attr.viewBox]="viewBox"
@@ -214,6 +218,11 @@ export class AppIconComponent {
   }
 
   get content(): SafeHtml {
-    return this.sanitizer.bypassSecurityTrustHtml(this.definition.content);
+    let safe = SAFE_CONTENT_CACHE.get(this.name);
+    if (!safe) {
+      safe = this.sanitizer.bypassSecurityTrustHtml(this.definition.content);
+      SAFE_CONTENT_CACHE.set(this.name, safe);
+    }
+    return safe;
   }
 }

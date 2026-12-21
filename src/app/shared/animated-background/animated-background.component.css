@@ -104,8 +104,9 @@
 .hero-core {
   --w: calc(var(--img, 22rem) * 2.2);
   left: 50%;
-  top: var(--cy, 50%);
-  translate: -50% -50%;
+  top: 0;
+  /* --cy بيتطبّق بـ translate مش top، فتغيّره ما بيتحسبش layout shift */
+  translate: -50% calc(var(--cy, 50vh) - 50%);
   background: radial-gradient(
     circle,
     rgba(37, 99, 235, 0.3) 0%,
@@ -123,10 +124,10 @@
   --s: calc(var(--img, 22rem) * (1 + var(--i) * 0.22));
   position: absolute;
   left: 50%;
-  top: var(--cy, 50%);
+  top: 0;
   width: var(--s);
   height: var(--s);
-  translate: -50% -50%;
+  translate: -50% calc(var(--cy, 50vh) - 50%);
   overflow: visible;
   animation: spin calc(34s + var(--i) * 20s) linear infinite;
 }

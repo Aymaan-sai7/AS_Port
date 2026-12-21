@@ -108,10 +108,25 @@ export class TimelineComponent implements AfterViewInit, OnDestroy {
   private refreshOnLayoutChange(): void {
     this.layoutObserver = new ResizeObserver(() => {
       clearTimeout(this.refreshTimer);
-      this.refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 250);
+      this.refreshTimer = setTimeout(() => this.refreshKeepingScroll(), 400);
     });
 
     this.layoutObserver.observe(document.body);
+  }
+
+  /** refresh() بيرجّع الـ scroll لفوق مؤقتًا، ومع scroll-behavior: smooth ممكن ما يرجعش. */
+  private refreshKeepingScroll(): void {
+    const root = document.documentElement;
+    const y = window.scrollY;
+
+    root.style.scrollBehavior = 'auto';
+    ScrollTrigger.refresh();
+
+    if (Math.abs(window.scrollY - y) > 2) {
+      window.scrollTo(0, y);
+    }
+
+    root.style.removeProperty('scroll-behavior');
   }
 
   /** One-shot reveal driven by IntersectionObserver, so it can't go stale like cached scroll positions. */
@@ -341,11 +356,12 @@ export class TimelineComponent implements AfterViewInit, OnDestroy {
   private initCardInitialState(): void {
     const cards = this.cards.map((card) => card.nativeElement);
 
+    // Blurring many large cards at once is costly on phones; fade + slide only there.
     gsap.set(cards, {
       opacity: 0,
       y: 55,
       scale: 0.97,
-      filter: 'blur(5px)',
+      ...(this.isPhone ? {} : { filter: 'blur(5px)' }),
     });
   }
 
@@ -361,8 +377,7 @@ export class TimelineComponent implements AfterViewInit, OnDestroy {
         opacity: 1,
         y: 0,
         scale: 1,
-        filter: 'blur(0px)',
-        clearProps: 'filter',
+        ...(this.isPhone ? {} : { filter: 'blur(0px)', clearProps: 'filter' }),
         duration: 0.7,
         stagger: 0.11,
         ease: 'power3.out',

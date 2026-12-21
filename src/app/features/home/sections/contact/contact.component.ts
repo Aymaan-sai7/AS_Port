@@ -203,7 +203,8 @@ export class ContactComponent implements OnInit, AfterViewInit, OnDestroy {
         }
       },
       {
-        threshold: 0.2,
+        // A ratio threshold never fires on a tall section in a short phone viewport.
+        rootMargin: '0px 0px -15% 0px',
       },
     );
 
@@ -860,6 +861,19 @@ export class ContactComponent implements OnInit, AfterViewInit, OnDestroy {
       success.querySelectorAll('[data-success-spark]'),
     ) as HTMLElement[];
 
+    const check = success.querySelector(
+      '[data-success-check]',
+    ) as SVGPathElement | null;
+
+    if (check) {
+      // Hide the stroke first so the tick can draw itself in.
+      const checkLength = check.getTotalLength();
+      gsap.set(check, {
+        strokeDasharray: checkLength,
+        strokeDashoffset: checkLength,
+      });
+    }
+
     if (circle) {
       gsap.set(circle, {
         scale: 0,
@@ -928,6 +942,14 @@ export class ContactComponent implements OnInit, AfterViewInit, OnDestroy {
           },
           '-=0.05',
         );
+    }
+
+    if (check) {
+      timeline.to(
+        check,
+        { strokeDashoffset: 0, duration: 0.35, ease: 'power2.out' },
+        '-=0.15',
+      );
     }
 
     if (heading) {
