@@ -37,6 +37,7 @@ export class AnimatedBackgroundComponent implements AfterViewInit, OnDestroy {
 
   private readonly zone = inject(NgZone);
   private observer?: IntersectionObserver;
+  private travelerAnimations: Animation[] = [];
 
   // hero
   readonly stars = Array.from({ length: 16 }, (_, i) => ({
@@ -102,6 +103,10 @@ export class AnimatedBackgroundComponent implements AfterViewInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.observer?.disconnect();
+
+    // Infinite WAAPI animations keep a removed DOM tree alive (and running) unless cancelled.
+    this.travelerAnimations.forEach((animation) => animation.cancel());
+    this.travelerAnimations = [];
   }
 
   // النقط بتمشي على مسار الخيوط نفسه: بناخد عينات من المسار مرة واحدة
@@ -122,12 +127,14 @@ export class AnimatedBackgroundComponent implements AfterViewInit, OnDestroy {
         };
       });
 
-      el.animate(frames, {
+      const animation = el.animate(frames, {
         duration: Number(el.dataset['dur']) * 1000,
         delay: -Number(el.dataset['off']) * 1000,
         iterations: Infinity,
         easing: 'linear',
       });
+
+      this.travelerAnimations.push(animation);
     });
   }
 }
