@@ -5,7 +5,7 @@ export const CERTIFICATES: Certificate[] = [
     title: 'Front-End Development with Angular',
     issuer: 'Digital Egypt Pioneers Initiative (DEPI) — MCIT',
     issueDate: '2026-07-31',
-    image: 'images-certificates/DEPI_Track.png',
+    image: 'images-certificates/DEPI_Track.webp',
     description: `
       <ul>
         <li>Intensive front-end track of more than six months, sponsored by MCIT Egypt.</li>
@@ -22,7 +22,7 @@ export const CERTIFICATES: Certificate[] = [
     title: 'English for Freelancers',
     issuer: 'Digital Egypt Pioneers Initiative (DEPI) — MCIT',
     issueDate: '2026-07-31',
-    image: 'images-certificates/DEPI_English.png',
+    image: 'images-certificates/DEPI_English.webp',
     description: `
       <ul>
         <li>Professional English course for communicating with international clients.</li>
@@ -39,7 +39,7 @@ export const CERTIFICATES: Certificate[] = [
     title: 'Team Leader',
     issuer: 'Digital Egypt Pioneers Initiative (DEPI) — MCIT',
     issueDate: '2026-07-31', 
-    image: 'images-certificates/DEPI_TeamLeader.png',
+    image: 'images-certificates/DEPI_TeamLeader.webp',
     description: `
       <ul>
         <li>Served as Team Leader in the DEPI program from November 2025 to July 2026.</li>
@@ -54,7 +54,7 @@ export const CERTIFICATES: Certificate[] = [
     title: 'UI/UX Program',
     issuer: 'AMIT Learning — ITIDA, TIEC & Creativa',
     issueDate: '2025-09-25',
-    image: 'images-certificates/UI.jpeg',
+    image: 'images-certificates/UI.webp',
     description: `
       <ul>
         <li>35-hour UI/UX training program.</li>
@@ -71,7 +71,7 @@ export const CERTIFICATES: Certificate[] = [
     title: 'MEAN-Stack Web Development',
     issuer: 'National Telecommunication Institute (NTI) — ITIDA',
     issueDate: '2025-09-25',
-    image: 'images-certificates/NTI_summer.jpeg',
+    image: 'images-certificates/NTI_summer.webp',
     description: `
       <ul>
         <li>120-hour summer training program.</li>
@@ -89,7 +89,7 @@ export const CERTIFICATES: Certificate[] = [
     title: 'Web Designer',
     issuer: 'National Telecommunication Institute (NTI) — MCIT',
     issueDate: '2025-06-26',
-    image: 'images-certificates/NTI.jpeg',
+    image: 'images-certificates/NTI.webp',
     description: `
       <ul>
         <li>120-hour training program.</li>
@@ -109,7 +109,7 @@ export const CERTIFICATES: Certificate[] = [
     title: 'InnovEgypt Program',
     issuer: 'ITIDA — TIEC — InnovEgypt',
     issueDate: '2025-02-08',
-    image: 'images-certificates/Innovegypt.jpeg',
+    image: 'images-certificates/Innovegypt.webp',
     description: `
       <ul>
         <li>45-hour training program focused on innovation and entrepreneurship.</li>

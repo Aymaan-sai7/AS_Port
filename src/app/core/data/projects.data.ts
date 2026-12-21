@@ -72,9 +72,9 @@ export const PROJECTS: Project[] = [
       'Clean typography and visual hierarchy',
       'Responsive layouts across screen sizes',
     ],
-    coverImage: '/images-Projects/angora/angora_1.png',
+    coverImage: '/images-Projects/angora/angora_1.webp',
     liveUrl: 'https://lnkd.in/eyc_s48M',
-    gallery: ['/images-Projects/angora/angora_2.png'],
+    gallery: ['/images-Projects/angora/angora_2.webp'],
   },
 
   {
@@ -94,9 +94,9 @@ export const PROJECTS: Project[] = [
       'Professional visual hierarchy',
       'Responsive design using CSS',
     ],
-    coverImage: '/images-Projects/globaly/globaly_1.png',
+    coverImage: '/images-Projects/globaly/globaly_1.webp',
     liveUrl: 'https://lnkd.in/eVav5BKE',
-    gallery: ['/images-Projects/globaly/globaly_2.png'],
+    gallery: ['/images-Projects/globaly/globaly_2.webp'],
   },
 
   {
@@ -116,8 +116,8 @@ export const PROJECTS: Project[] = [
       'Visual hierarchy and content organization',
       'Clean HTML and CSS implementation',
     ],
-    coverImage: '/images-Projects/lo_1.png',
+    coverImage: '/images-Projects/lo_1.webp',
     liveUrl: 'https://lnkd.in/eWbZdG5e',
-    gallery: ['/images-Projects/lo_1.png'],
+    gallery: ['/images-Projects/lo_1.webp'],
   },
 ];
