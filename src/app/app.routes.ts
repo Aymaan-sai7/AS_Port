@@ -6,12 +6,14 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/home/home.component').then((m) => m.HomeComponent),
     title: 'AS _ Full-Stack Developer',
+    data: { sharedHome: true },
   },
   {
     path: 'projects',
     loadComponent: () =>
       import('./features/home/home.component').then((m) => m.HomeComponent),
     title: 'Projects — Ayman',
+    data: { sharedHome: true },
   },
   {
     path: 'projects/:slug',
@@ -21,17 +23,7 @@ export const routes: Routes = [
       ),
     title: 'Project — Ayman',
   },
-  {
-    path: 'case-portfolio/:id',
-    redirectTo: 'projects/:id',
-  },
-  {
-    path: 'case-portfolio',
-    redirectTo: 'projects',
-    pathMatch: 'full',
-  },
-  {
-    path: '**',
-    redirectTo: '',
-  },
+  { path: 'case-portfolio/:id', redirectTo: 'projects/:id' },
+  { path: 'case-portfolio', redirectTo: 'projects', pathMatch: 'full' },
+  { path: '**', redirectTo: '' },
 ];
