@@ -380,14 +380,14 @@ export class AboutComponent implements AfterViewInit, OnDestroy {
         .add(() => {
           // جوه الـ context عشان الـ loops تتقفل مع revert() لما الصفحة تتشال
           this.animationContext?.add(() => {
-            // على الموبايل: بنوقف التأثيرات اللي بتعمل repaint كل فريم (ضل وألوان)
+            // على الموبايل: بنوقف وهج الـ badge ولمعة العنوان بس (ضل كبير وألوان بتعمل repaint)
             const phone = window.matchMedia('(max-width: 767px)').matches;
 
             this.ambient = [
               ...(phone ? [] : [this.startBadgeGlow(), this.startTitleLightSweep()]),
               this.startTypewriter(),
               this.startCodeCardFloat(),
-              ...(phone ? [] : this.startBioHighlight()),
+              ...this.startBioHighlight(),
             ];
 
             this.syncAmbient();
