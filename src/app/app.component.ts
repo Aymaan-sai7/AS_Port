@@ -6,6 +6,7 @@ import {
   NavigationStart,
   Router,
   RouterOutlet,
+  Scroll,
 } from '@angular/router';
 import { filter, take } from 'rxjs';
 import { NavComponent } from './shared/components/nav/nav.component';
@@ -14,7 +15,7 @@ import { BackToTopComponent } from './shared/back-to-top/back-to-top.component';
 import { PreloaderComponent } from './shared/preloader/preloader.component';
 
 const PRELOADER_KEY = 'portfolio-preloader-seen';
-const TAB_FRAGMENTS = new Set(['projects', 'certificates', 'skills']);
+const PORTFOLIO_TAB_FRAGMENTS = new Set(['projects', 'certificates', 'skills']);
 
 @Component({
   selector: 'app-root',
@@ -41,6 +42,8 @@ export class AppComponent {
    */
   readonly routeReady = signal(false);
 
+  private portfolioTabAnchorOnBack: string | null = null;
+
   constructor(private readonly router: Router) {
     this.router.events
       .pipe(
@@ -55,92 +58,43 @@ export class AppComponent {
       .subscribe(() => this.routeReady.set(true));
 
     this.keepPageChangesInstant();
-    this.holdAnchorAfterNavigation();
+    this.restorePortfolioTabAnchorOnBack();
   }
 
-  private lastUrl = '';
-  private stopHoldingAnchor?: () => void;
-
-  /**
-   * الأنكور بيتحسب قبل ما الصفحة تستقر (صور وقياسات وpin). هنا بنعيد
-   * المحاذاة لو الصفحة اتحركت بعده، ونبطل أول ما اليوزر يلمس الشاشة.
-   */
-  private holdAnchorAfterNavigation(): void {
+  private restorePortfolioTabAnchorOnBack(): void {
     this.router.events
-      .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
-      .subscribe((e) => {
-        const next = this.router.parseUrl(e.urlAfterRedirects);
-        const prev = this.router.parseUrl(this.lastUrl || '/');
-        const path = (t: { root: { children: object } }) =>
-          JSON.stringify(t.root.children);
-        const isTabSync =
-          !!this.lastUrl &&
-          path(next) === path(prev) &&
-          TAB_FRAGMENTS.has(prev.fragment ?? '') &&
-          TAB_FRAGMENTS.has(next.fragment ?? '');
-
-        this.lastUrl = e.urlAfterRedirects;
-
-        if (next.fragment && !isTabSync) {
-          this.holdAnchor(next.fragment);
-        }
+      .pipe(filter((event): event is NavigationStart => event instanceof NavigationStart))
+      .subscribe((event) => {
+        const fragment = this.router.parseUrl(event.url).fragment;
+        this.portfolioTabAnchorOnBack =
+          event.navigationTrigger === 'popstate' &&
+          fragment &&
+          PORTFOLIO_TAB_FRAGMENTS.has(fragment)
+            ? fragment
+            : null;
       });
-  }
 
-  private holdAnchor(id: string): void {
-    this.stopHoldingAnchor?.();
+    this.router.events
+      .pipe(filter((event): event is Scroll => event instanceof Scroll))
+      .subscribe(() => {
+        const anchor = this.portfolioTabAnchorOnBack;
+        if (!anchor) {
+          return;
+        }
 
-    const root = document.documentElement;
-    let lastScroll = 0;
-    let userMoved = false;
-    let timer: ReturnType<typeof setTimeout> | undefined;
+        this.portfolioTabAnchorOnBack = null;
 
-    const align = () => {
-      const el = document.getElementById(id);
-      if (!el || userMoved) return;
+        const element = document.getElementById(anchor);
+        if (!element) {
+          return;
+        }
 
-      // لسه في scroll شغال: استنى يخلص بدل ما نتخانق معاه
-      if (Date.now() - lastScroll < 150) {
-        schedule();
-        return;
-      }
-
-      const top = el.getBoundingClientRect().top;
-      if (Math.abs(top) > 4) {
-        const previous = root.style.scrollBehavior;
+        const root = document.documentElement;
+        const previousBehavior = root.style.scrollBehavior;
         root.style.scrollBehavior = 'auto';
-        window.scrollBy(0, top);
-        root.style.scrollBehavior = previous;
-      }
-    };
-
-    const schedule = () => {
-      clearTimeout(timer);
-      timer = setTimeout(align, 150);
-    };
-
-    const onScroll = () => (lastScroll = Date.now());
-    const onUser = () => (userMoved = true);
-    const resize = new ResizeObserver(schedule);
-
-    resize.observe(document.body);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    for (const type of ['wheel', 'touchstart', 'keydown', 'pointerdown']) {
-      window.addEventListener(type, onUser, { passive: true });
-    }
-    schedule();
-
-    const stop = () => {
-      clearTimeout(timer);
-      clearTimeout(limit);
-      resize.disconnect();
-      window.removeEventListener('scroll', onScroll);
-      for (const type of ['wheel', 'touchstart', 'keydown', 'pointerdown']) {
-        window.removeEventListener(type, onUser);
-      }
-    };
-    const limit = setTimeout(stop, 2500);
-    this.stopHoldingAnchor = stop;
+        window.scrollTo(0, window.scrollY + element.getBoundingClientRect().top);
+        root.style.scrollBehavior = previousBehavior;
+      });
   }
 
   /**
@@ -176,7 +130,6 @@ export class AppComponent {
 
     if (id) {
       setTimeout(() => document.getElementById(id)?.scrollIntoView(), 0);
-      this.holdAnchor(id);
     }
   }
 

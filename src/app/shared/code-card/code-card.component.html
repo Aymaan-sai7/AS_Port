@@ -26,28 +26,13 @@
 
   </div>
 
-
   <div class="code-body">
-
-    <div
-      class="line-numbers"
-      aria-hidden="true"
-    >
-      @for (
-        line of code.split('\n');
-        track $index
-      ) {
-        <span>
-          {{ $index + 1 }}
-        </span>
-      }
-    </div>
-
-
-    <pre><code
-      [innerHTML]="highlightedCode"
-    ></code></pre>
-
+    @for (line of highlightedLines; track $index) {
+      <div class="code-line">
+        <span class="line-numbers" aria-hidden="true">{{ $index + 1 }}</span>
+        <pre><code [innerHTML]="line"></code></pre>
+      </div>
+    }
   </div>
 
 </div>

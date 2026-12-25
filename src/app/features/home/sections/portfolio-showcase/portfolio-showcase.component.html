@@ -23,32 +23,29 @@
     </header>
 
     <div class="flex justify-center mb-12" #tabsContainer>
-      <div class="relative flex items-center gap-1.5 p-1.5 rounded-full border border-border-subtle bg-bg-base/70 backdrop-blur-md" data-tabs-inner>
+      <div class="relative flex items-center gap-1.5 p-1.5 rounded-full border border-border-subtle bg-bg-base/70 backdrop-blur-md" data-tabs-inner role="tablist" aria-label="Portfolio content">
         <div class="absolute top-1.5 bottom-1.5 left-0 rounded-full bg-blue-500/10 border border-blue-400/30 shadow-[0_0_22px_rgba(37,99,235,0.18)] pointer-events-none" #tabIndicator></div>
 
-        <button class="relative z-10 flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-sm font-oswald border border-transparent transition-colors duration-300" type="button" aria-label="Show projects" #tabButton (click)="setTab('projects')" [class.text-text-primary]="activeTab === 'projects'" [class.text-text-secondary]="activeTab !== 'projects'" [class.hover:text-text-primary]="activeTab !== 'projects'">
+        <button class="relative z-10 flex items-center gap-2 px-2.5 sm:px-5 py-2.5 rounded-full text-sm font-oswald border border-transparent transition-colors duration-300" type="button" role="tab" id="portfolio-tab-projects" aria-controls="portfolio-tabpanel" aria-label="Show projects" [attr.aria-selected]="activeTab === 'projects'" [attr.tabindex]="activeTab === 'projects' ? 0 : -1" #tabButton (click)="setTab('projects')" (keydown)="onTabKeydown($event, 0)" [class.text-text-primary]="activeTab === 'projects'" [class.text-text-secondary]="activeTab !== 'projects'" [class.hover:text-text-primary]="activeTab !== 'projects'">
           <app-icon name="grid" [size]="16"></app-icon>
           Projects
         </button>
 
-        <button class="relative z-10 flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-sm font-oswald border border-transparent transition-colors duration-300" type="button" aria-label="Show certificates" #tabButton (click)="setTab('certificates')" [class.text-text-primary]="activeTab === 'certificates'" [class.text-text-secondary]="activeTab !== 'certificates'" [class.hover:text-text-primary]="activeTab !== 'certificates'">
+        <button class="relative z-10 flex items-center gap-2 px-2.5 sm:px-5 py-2.5 rounded-full text-sm font-oswald border border-transparent transition-colors duration-300" type="button" role="tab" id="portfolio-tab-certificates" aria-controls="portfolio-tabpanel" aria-label="Show certificates" [attr.aria-selected]="activeTab === 'certificates'" [attr.tabindex]="activeTab === 'certificates' ? 0 : -1" #tabButton (click)="setTab('certificates')" (keydown)="onTabKeydown($event, 1)" [class.text-text-primary]="activeTab === 'certificates'" [class.text-text-secondary]="activeTab !== 'certificates'" [class.hover:text-text-primary]="activeTab !== 'certificates'">
           <app-icon name="badgeCheck" [size]="16"></app-icon>
           Certificates
         </button>
 
-        <button class="relative z-10 flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-sm font-oswald border border-transparent transition-colors duration-300" type="button" aria-label="Show technical skills" #tabButton (click)="setTab('skills')" [class.text-text-primary]="activeTab === 'skills'" [class.text-text-secondary]="activeTab !== 'skills'" [class.hover:text-text-primary]="activeTab !== 'skills'">
+        <button class="relative z-10 flex items-center gap-2 px-2.5 sm:px-5 py-2.5 rounded-full text-sm font-oswald border border-transparent transition-colors duration-300" type="button" role="tab" id="portfolio-tab-skills" aria-controls="portfolio-tabpanel" aria-label="Show technical skills" [attr.aria-selected]="activeTab === 'skills'" [attr.tabindex]="activeTab === 'skills' ? 0 : -1" #tabButton (click)="setTab('skills')" (keydown)="onTabKeydown($event, 2)" [class.text-text-primary]="activeTab === 'skills'" [class.text-text-secondary]="activeTab !== 'skills'" [class.hover:text-text-primary]="activeTab !== 'skills'">
           <app-icon name="chevronsHorizontal" [size]="16"></app-icon>
           Tech Skills
         </button>
       </div>
     </div>
 
-    <div class="relative min-h-[420px]" #contentStage>
+    <div class="relative min-h-[420px]" id="portfolio-tabpanel" role="tabpanel" [attr.aria-labelledby]="'portfolio-tab-' + activeTab" #contentStage>
       @if (activeTab === 'projects') {
-        <app-projects-tab
-          [reduceMotion]="reduceMotion"
-          [shuffleOnInit]="shuffleProjectsOnInit"
-        ></app-projects-tab>
+        <app-projects-tab [reduceMotion]="reduceMotion"></app-projects-tab>
       }
 
       @if (activeTab === 'certificates') {

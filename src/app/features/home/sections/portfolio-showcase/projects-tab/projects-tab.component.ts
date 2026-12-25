@@ -3,7 +3,6 @@ import {
   Component,
   ElementRef,
   Input,
-  OnInit,
   OnDestroy,
   QueryList,
   ViewChildren,
@@ -30,9 +29,8 @@ interface GalleryState {
   imports: [AppIconComponent, RouterLink],
   templateUrl: './projects-tab.component.html',
 })
-export class ProjectsTabComponent implements OnInit, OnDestroy {
+export class ProjectsTabComponent implements OnDestroy {
   @Input() reduceMotion = false;
-  @Input() shuffleOnInit = false;
 
   @ViewChildren('animatedCard')
   private cards!: QueryList<ElementRef<HTMLElement>>;
@@ -53,14 +51,6 @@ export class ProjectsTabComponent implements OnInit, OnDestroy {
 
   constructor() {
     this.initializeGalleryStates();
-  }
-
-  ngOnInit(): void {
-    if (this.shuffleOnInit) {
-      this.projects = this.shuffle([...this.originalProjects]);
-    }
-
-    this.visibleProjectsCount = Math.min(6, this.projects.length);
   }
 
   ngOnDestroy(): void {
@@ -352,11 +342,4 @@ export class ProjectsTabComponent implements OnInit, OnDestroy {
     });
   }
 
-  private shuffle<T>(array: T[]): T[] {
-    for (let index = array.length - 1; index > 0; index--) {
-      const randomIndex = Math.floor(Math.random() * (index + 1));
-      [array[index], array[randomIndex]] = [array[randomIndex], array[index]];
-    }
-    return array;
-  }
 }

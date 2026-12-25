@@ -52,14 +52,10 @@ export class CodeCardComponent {
     }
   }
 
-  get highlightedCode(): string {
-    const escaped =
-      this.escapeHtml(this.code);
-
-    return this.highlight(
-      escaped,
-      this.language,
-    );
+  get highlightedLines(): string[] {
+    return this.code
+      .split(/\r?\n/)
+      .map((line) => this.highlight(this.escapeHtml(line), this.language));
   }
 
   private escapeHtml(

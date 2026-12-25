@@ -67,7 +67,6 @@ export class PortfolioShowcaseComponent
   private readonly destroyRef = inject(DestroyRef);
 
   activeTab: TabId = 'projects';
-  shuffleProjectsOnInit = false;
 
   private sectionObserver?: IntersectionObserver;
   private sectionHasEntered = false;
@@ -181,16 +180,35 @@ export class PortfolioShowcaseComponent
     this.changeTab(tab, true);
   }
 
+  onTabKeydown(event: KeyboardEvent, index: number): void {
+    let next = index;
+
+    if (event.key === 'ArrowRight') {
+      next = (index + 1) % this.tabButtons.length;
+    } else if (event.key === 'ArrowLeft') {
+      next = (index - 1 + this.tabButtons.length) % this.tabButtons.length;
+    } else if (event.key === 'Home') {
+      next = 0;
+    } else if (event.key === 'End') {
+      next = this.tabButtons.length - 1;
+    } else {
+      return;
+    }
+
+    event.preventDefault();
+
+    const tabs: TabId[] = ['projects', 'certificates', 'skills'];
+    const tab = tabs[next];
+    this.setTab(tab);
+    this.tabButtons.toArray()[next]?.nativeElement.focus();
+  }
+
   private changeTab(tab: TabId, updateFragment: boolean): void {
     if (tab === this.activeTab) {
       if (updateFragment) {
         this.updateFragment(tab);
       }
       return;
-    }
-
-    if (tab === 'projects') {
-      this.shuffleProjectsOnInit = true;
     }
 
     if (!this.sectionHasEntered) {
