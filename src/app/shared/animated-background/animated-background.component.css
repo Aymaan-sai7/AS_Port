@@ -604,6 +604,8 @@
   .floor-grid { background-size: 56px 56px; }
   .frag { display: none; }
   .cell:nth-child(2n) { display: none; }
+  /* About: كل خط بيتعمله repaint كل فريم (SVG مش composited) فنكتفي بـ4 */
+  .wave:nth-of-type(n+5) { display: none; }
 }
 
 /* ---------- Reduced motion ---------- */

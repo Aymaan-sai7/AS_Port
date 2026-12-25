@@ -155,7 +155,8 @@ export class AboutComponent implements AfterViewInit, OnDestroy {
         }
       },
       {
-        threshold: 0.25,
+        // A ratio threshold never fires on a tall section in a short phone viewport.
+        rootMargin: '0px 0px -15% 0px',
       },
     );
 
@@ -379,12 +380,14 @@ export class AboutComponent implements AfterViewInit, OnDestroy {
         .add(() => {
           // جوه الـ context عشان الـ loops تتقفل مع revert() لما الصفحة تتشال
           this.animationContext?.add(() => {
+            // على الموبايل: بنوقف التأثيرات اللي بتعمل repaint كل فريم (ضل وألوان)
+            const phone = window.matchMedia('(max-width: 767px)').matches;
+
             this.ambient = [
-              this.startBadgeGlow(),
-              this.startTitleLightSweep(),
+              ...(phone ? [] : [this.startBadgeGlow(), this.startTitleLightSweep()]),
               this.startTypewriter(),
               this.startCodeCardFloat(),
-              ...this.startBioHighlight(),
+              ...(phone ? [] : this.startBioHighlight()),
             ];
 
             this.syncAmbient();
@@ -452,7 +455,7 @@ export class AboutComponent implements AfterViewInit, OnDestroy {
       .to(el, {
         text: this.typedRoles[0],
         duration: 0.85,
-        ease: 'none',
+        ease: `steps(${this.typedRoles[0].length})`,
       })
 
       .to(
@@ -465,13 +468,13 @@ export class AboutComponent implements AfterViewInit, OnDestroy {
       .to(el, {
         text: '',
         duration: 0.55,
-        ease: 'none',
+        ease: `steps(${this.typedRoles[0].length})`,
       })
 
       .to(el, {
         text: this.typedRoles[1],
         duration: 0.7,
-        ease: 'none',
+        ease: `steps(${this.typedRoles[1].length})`,
       })
 
       .to(
@@ -484,7 +487,7 @@ export class AboutComponent implements AfterViewInit, OnDestroy {
       .to(el, {
         text: '',
         duration: 0.5,
-        ease: 'none',
+        ease: `steps(${this.typedRoles[1].length})`,
       })
 
       .to(
